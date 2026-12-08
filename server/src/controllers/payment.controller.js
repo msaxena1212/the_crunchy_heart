@@ -70,7 +70,7 @@ export async function getPaymentStatus(
         // or a provider_order_id (e.g. TCH-20261017-ABCDEF-R1).
         const orderResult = await query(
             `
-            SELECT o.id, o.order_number, o.phone, o.created_at
+            SELECT o.id, o.order_number, o.phone, o.customer_id, o.created_at
             FROM orders o
             LEFT JOIN payments p ON p.order_id = o.id
             WHERE o.order_number = $1 OR p.provider_order_id = $1

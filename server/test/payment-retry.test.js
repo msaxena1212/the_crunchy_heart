@@ -911,7 +911,7 @@ describe('Phase 2B: Safe Cashfree Payment Retry Suite', () => {
         const resMissing = await fetch(`${baseUrl}/api/payments/status/${orderRes.order.order_number}`);
         assert.equal(resMissing.status, 401);
         const missingJson = await resMissing.json();
-        assert.match(missingJson.message, /valid guest access token is required/i);
+        assert.match(missingJson.message, /valid guest access token(?: or customer session)? is required/i);
 
         // 2. Invalid token
         const resBad = await fetch(`${baseUrl}/api/payments/status/${orderRes.order.order_number}`, {
