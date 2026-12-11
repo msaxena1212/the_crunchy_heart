@@ -32,6 +32,11 @@ export interface ProductDetail {
 }
 
 
+/** Production API origin (AWS, separate subdomain). */
+export const PRODUCTION_API_BASE_URL = 'https://api.thecrunchyheart.com/api';
+
+const PRODUCTION_STOREFRONT_HOSTS = ['thecrunchyheart.com', 'www.thecrunchyheart.com'];
+
 export function getApiBaseUrl(): string {
   if (typeof window !== 'undefined' && (window as any).__API_BASE_URL__) {
     return (window as any).__API_BASE_URL__;
@@ -41,7 +46,11 @@ export function getApiBaseUrl(): string {
     if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]') {
       return 'http://localhost:5000/api';
     }
+    if (PRODUCTION_STOREFRONT_HOSTS.includes(hostname)) {
+      return PRODUCTION_API_BASE_URL;
+    }
   }
+  // Staging and any other host keep a same-origin /api proxy.
   return '/api';
 }
 
