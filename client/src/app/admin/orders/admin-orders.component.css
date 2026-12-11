@@ -318,7 +318,8 @@
   background: #ffffff;
   border: 1px solid #e2d9cd;
   border-radius: 16px;
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 0 4px 16px rgba(48, 34, 20, 0.05);
 }
 
@@ -551,4 +552,9 @@
 .page-title { font-family: "Playfair Display", Georgia, serif; color: #0f3d2a; }
 @media (max-width: 720px) {
   .dashboard-main { padding-bottom: 8px; }
+  .orders-table { min-width: 860px; }
+  .orders-table th,
+  .orders-table td { padding: 12px 14px; }
+  .cell-order-number,
+  .cell-date { white-space: nowrap; }
 }

@@ -59,3 +59,7 @@
   padding: 7px 14px;
   text-decoration: none;
 }
+
+@media (max-width: 720px) {
+  .products-table { min-width: 760px; }
+}
