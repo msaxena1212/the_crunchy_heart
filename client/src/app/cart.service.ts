@@ -536,9 +536,10 @@ export class CartService {
      ======================================================= */
 
   clearCart(): void {
-
+    if (this.items.length > 0) {
+      this.saveCartSnapshot();
+    }
     this.saveCart([]);
-
   }
 
 

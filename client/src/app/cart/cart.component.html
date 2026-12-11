@@ -1,4 +1,4 @@
-<section class="cart-page">
+<main class="cart-page">
 
     <div class="cart-shell">
 
@@ -271,7 +271,7 @@
                         </span>
 
                         <span *ngIf="amountNeededForFreeShipping > 0" class="muted">
-                            ₹49 (FREE above ₹499)
+                            ₹{{ FLAT_SHIPPING_AMOUNT }} (FREE above ₹{{ FREE_SHIPPING_THRESHOLD }})
                         </span>
 
                     </div>
@@ -287,7 +287,7 @@
                         </span>
 
                         <strong>
-                            ₹{{ subtotal | number:'1.0-0' }}
+                            ₹{{ estimatedTotal | number:'1.0-0' }}
                         </strong>
 
                     </div>
@@ -328,9 +328,10 @@
         <!-- MOBILE STICKY CHECKOUT BAR -->
         <div class="cart-mobile-sticky-bar" *ngIf="items.length > 0">
             <div class="mobile-sticky-total">
-                <span class="sticky-label">Total</span>
-                <strong class="sticky-amount">₹{{ subtotal | number:'1.0-0' }}</strong>
+                <span class="sticky-label">Total (incl. delivery)</span>
+                <strong class="sticky-amount">₹{{ estimatedTotal | number:'1.0-0' }}</strong>
                 <span *ngIf="amountNeededForFreeShipping === 0" class="sticky-free-ship">Free Delivery Unlocked!</span>
+                <span *ngIf="amountNeededForFreeShipping > 0" class="sticky-free-ship">Add ₹{{ amountNeededForFreeShipping }} for FREE delivery</span>
             </div>
             <a routerLink="/checkout" class="sticky-checkout-btn">
                 Proceed to Checkout →
@@ -339,4 +340,4 @@
 
     </div>
 
-</section>
+</main>

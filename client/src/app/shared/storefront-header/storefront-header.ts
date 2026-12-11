@@ -119,11 +119,19 @@ export class StorefrontHeader implements OnDestroy {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
-    const clickedInside = this.elementRef.nativeElement.contains(target);
-    if (!clickedInside) {
+    if (!target) {
       this.closeMenus();
-    } else {
+      return;
+    }
+
+    const clickedInsideDropdown = !!target.closest('.nav-dropdown');
+    if (!clickedInsideDropdown) {
       this.shopMenuOpen = false;
+    }
+
+    const clickedInsideMobileNav = !!target.closest('.mobile-navigation') || !!target.closest('.mobile-menu-toggle');
+    if (this.mobileMenuOpen && !clickedInsideMobileNav) {
+      this.setMobileMenuOpen(false);
     }
   }
 

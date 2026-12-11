@@ -329,6 +329,19 @@
   color: #b54728;
 }
 
+.drawer-savings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  color: #2d7a46;
+  margin-bottom: 0.3rem;
+}
+
+.drawer-savings strong {
+  font-weight: 700;
+}
+
 .drawer-tax-note {
   font-size: 0.75rem;
   color: #8c8078;

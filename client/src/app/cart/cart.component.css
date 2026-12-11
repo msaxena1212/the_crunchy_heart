@@ -433,19 +433,18 @@
 @media (max-width: 900px) {
 
     .cart-page {
-        padding-bottom: 120px;
+        padding-bottom: 0;
     }
 
     .cart-mobile-sticky-bar {
-        position: fixed;
+        position: sticky;
         bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
+        z-index: 900;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
+        margin: 24px -24px 0;
         padding: 12px 20px;
         padding-bottom: max(12px, calc(12px + env(safe-area-inset-bottom, 0px)));
         background: #ffffff;
@@ -585,7 +584,11 @@
 @media (max-width: 650px) {
 
     .cart-page {
-        padding: 34px 18px 70px;
+        padding: 34px 18px 0;
+    }
+
+    .cart-mobile-sticky-bar {
+        margin: 24px -18px 0;
     }
 
     .cart-header {

@@ -12,6 +12,7 @@ export class ScrollLockService {
     if (!isPlatformBrowser(this.platformId)) return;
     this.lockCount++;
     if (this.lockCount === 1) {
+      document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
     }
   }
@@ -20,6 +21,7 @@ export class ScrollLockService {
     if (!isPlatformBrowser(this.platformId)) return;
     this.lockCount = Math.max(0, this.lockCount - 1);
     if (this.lockCount === 0) {
+      document.documentElement.classList.remove('modal-open');
       document.body.classList.remove('modal-open');
     }
   }
@@ -27,6 +29,7 @@ export class ScrollLockService {
   reset(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     this.lockCount = 0;
+    document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
   }
 }

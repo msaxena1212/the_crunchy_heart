@@ -65,7 +65,7 @@
 
                         <div>
                             <strong>Premium Quality</strong>
-                            <span>Carefully selected makhana</span>
+                            <span>{{ product.category.slug.includes('makhana') ? 'Carefully selected makhana' : 'Sourced from trusted heritage growers' }}</span>
                         </div>
                     </div>
 
@@ -300,9 +300,9 @@
                             </span>
 
                             <div>
-                                <strong>Premium Makhana</strong>
+                                <strong>{{ product.category.slug.includes('makhana') ? 'Premium Makhana' : 'Pure & Authentic' }}</strong>
                                 <span>
-                                    Carefully selected for quality and taste.
+                                    {{ product.category.slug.includes('makhana') ? 'Carefully selected for quality and taste.' : 'Single-origin pantry staples with zero fillers.' }}
                                 </span>
                             </div>
 
@@ -315,9 +315,9 @@
                             </span>
 
                             <div>
-                                <strong>Light & Crunchy</strong>
+                                <strong>{{ product.category.slug.includes('makhana') ? 'Light & Crunchy' : 'Small-Batch Craft' }}</strong>
                                 <span>
-                                    A deliciously crisp snacking experience.
+                                    {{ product.category.slug.includes('makhana') ? 'A deliciously crisp snacking experience.' : 'Prepared and sorted for natural aroma and flavour.' }}
                                 </span>
                             </div>
 
@@ -330,9 +330,9 @@
                             </span>
 
                             <div>
-                                <strong>Everyday Snacking</strong>
+                                <strong>{{ product.category.slug.includes('makhana') ? 'Everyday Snacking' : 'Everyday Kitchen Essential' }}</strong>
                                 <span>
-                                    Perfect for your everyday cravings.
+                                    {{ product.category.slug.includes('makhana') ? 'Perfect for your everyday cravings.' : 'Ideal for wholesome everyday Indian cooking.' }}
                                 </span>
                             </div>
 

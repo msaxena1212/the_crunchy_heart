@@ -4130,7 +4130,7 @@ input:focus-visible {
 
 @media (max-width: 780px) {
   .nav-shell {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     position: relative;
   }
 
@@ -7384,8 +7384,11 @@ html, body {
   overflow-x: clip;
 }
 
+html.modal-open,
+html.modal-open body,
 body.modal-open {
   overflow: hidden !important;
+  overscroll-behavior: none;
   touch-action: none;
 }
 

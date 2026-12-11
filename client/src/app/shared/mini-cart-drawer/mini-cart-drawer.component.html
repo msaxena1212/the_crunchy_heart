@@ -108,7 +108,11 @@
       <span>Subtotal</span>
       <strong>₹{{ subtotal }}</strong>
     </div>
-    <p class="drawer-tax-note">Taxes &amp; shipping calculated at checkout</p>
+    <div *ngIf="totalSavings > 0" class="drawer-savings">
+      <span>You save (MRP)</span>
+      <strong>−₹{{ totalSavings | number:'1.0-0' }}</strong>
+    </div>
+    <p class="drawer-tax-note">Shipping (FREE above ₹499, else ₹149) &amp; taxes at checkout</p>
 
     <div class="drawer-actions">
       <a routerLink="/checkout" (click)="close()" class="checkout-btn">

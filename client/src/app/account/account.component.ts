@@ -39,6 +39,7 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
               {{ (customer?.name ? customer!.name[0] : 'U') | uppercase }}
             </div>
             <div class="profile-meta">
+              <h1 style="margin: 0 0 2px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #92743a; font-weight: 700;">My Account</h1>
               <h2>{{ customer?.name || 'Valued Customer' }}</h2>
               <p class="phone-tag">+91 {{ customer?.phone }}</p>
               <p *ngIf="customer?.email" class="email-tag">{{ customer?.email }}</p>
@@ -95,7 +96,10 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
                     <span class="status-badge" [ngClass]="'status-' + (order.status || 'pending').toLowerCase()">
                       {{ order.status | titlecase }}
                     </span>
-                    <span class="pay-badge" [ngClass]="'pay-' + (order.payment_status || 'unpaid').toLowerCase()">
+                    <span
+                      *ngIf="!(order.status?.toUpperCase() === 'CANCELLED' && order.payment_status?.toUpperCase() === 'PENDING')"
+                      class="pay-badge"
+                      [ngClass]="'pay-' + (order.payment_status || 'unpaid').toLowerCase()">
                       {{ order.payment_status | titlecase }}
                     </span>
                   </div>

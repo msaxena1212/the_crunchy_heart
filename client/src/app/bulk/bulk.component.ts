@@ -288,7 +288,10 @@ export class BulkComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   get whatsAppQuoteUrl(): string {
-    return `https://wa.me/${BULK_WHATSAPP_NUMBER}?text=` + encodeURIComponent('Hi, I want to know about your products');
+    const message =
+      `Hi, I would like a bulk quote for ${this.guide.shortName} Phool Makhana ` +
+      `(${this.qualityLabel} quality, ${this.quantityKg} kg — indicative ₹${this.estimatedTotal.toLocaleString('en-IN')}).`;
+    return `https://wa.me/${BULK_WHATSAPP_NUMBER}?text=` + encodeURIComponent(message);
   }
 
   get generalEnquiryUrl(): string {

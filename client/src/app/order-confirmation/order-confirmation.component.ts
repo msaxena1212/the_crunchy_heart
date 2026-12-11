@@ -346,7 +346,7 @@ export class OrderConfirmationComponent implements OnInit {
 
     // Precedence 4: COD message
     if (order.paymentMethod === 'COD') {
-      return 'Thank you for your order! Your crunchy makhana will be freshly prepared and dispatched. Please have cash or UPI ready at the time of delivery.';
+      return 'Thank you for your order! Your items will be freshly packed and dispatched. Please have cash or UPI ready at the time of delivery.';
     }
 
     // Precedence 5: Normal paid message

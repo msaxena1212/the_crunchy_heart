@@ -66,6 +66,14 @@ export class MiniCartDrawerComponent implements OnInit, OnDestroy {
     return Math.max(0, this.FREE_SHIPPING_THRESHOLD - this.subtotal);
   }
 
+  get totalSavings(): number {
+    return this.items.reduce((acc, item) => {
+      const mrp = Number(item.mrp || 0);
+      const unitPrice = Number(item.unitPrice || 0);
+      return acc + (mrp > unitPrice ? (mrp - unitPrice) * item.quantity : 0);
+    }, 0);
+  }
+
   get hasRecoverySnapshot(): boolean {
     return this.cartService.hasCartSnapshot();
   }

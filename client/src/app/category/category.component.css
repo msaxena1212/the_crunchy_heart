@@ -213,13 +213,16 @@ select:focus-visible {
 .cat-tools {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
-.cat-search {
+.cat-search,
+.cat-sort {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  margin: 0;
 }
 
 .cat-search svg {
@@ -232,6 +235,7 @@ select:focus-visible {
 .cat-search input,
 .cat-sort select {
   height: 44px;
+  line-height: 1.2;
   border: 1.5px solid var(--c-line);
   border-radius: 12px;
   background: #fff;

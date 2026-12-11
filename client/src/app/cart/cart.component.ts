@@ -15,6 +15,7 @@ export class CartComponent {
     readonly cartService = inject(CartService);
 
     readonly FREE_SHIPPING_THRESHOLD = 499;
+    readonly FLAT_SHIPPING_AMOUNT = 149;
 
     get items(): CartItem[] {
         return this.cartService.items;
@@ -34,6 +35,17 @@ export class CartComponent {
 
     get amountNeededForFreeShipping(): number {
         return Math.max(0, this.FREE_SHIPPING_THRESHOLD - this.subtotal);
+    }
+
+    get estimatedShipping(): number {
+        if (this.subtotal <= 0) {
+            return 0;
+        }
+        return this.subtotal >= this.FREE_SHIPPING_THRESHOLD ? 0 : this.FLAT_SHIPPING_AMOUNT;
+    }
+
+    get estimatedTotal(): number {
+        return this.subtotal + this.estimatedShipping;
     }
 
     get totalSavings(): number {

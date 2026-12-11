@@ -386,12 +386,12 @@
             <!-- TRUST BADGES -->
             <div class="trust-footer">
               <div class="trust-item">
-                <span class="trust-icon">🛡</span>
-                <span>100% Secure Checkout via Cashfree</span>
+                <span class="trust-icon">{{ checkoutForm.get('paymentMethod')?.value === 'COD' ? '💵' : '🛡' }}</span>
+                <span>{{ checkoutForm.get('paymentMethod')?.value === 'COD' ? 'Pay by Cash or UPI on Delivery' : '100% Secure Checkout via Cashfree' }}</span>
               </div>
               <div class="trust-item">
                 <span class="trust-icon">📦</span>
-                <span>Freshly Packed & Dispatched</span>
+                <span>Freshly Packed &amp; Dispatched</span>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@ export const routes: Routes = [
     {
         path: '',
         pathMatch: 'full',
+        title: 'The Crunchy Heart | Premium Makhana & Heritage Pantry',
         loadComponent: () =>
             import('./home.component')
                 .then(m => m.HomeComponent)
@@ -12,6 +13,7 @@ export const routes: Routes = [
 
     {
         path: 'product/:slug',
+        title: 'Product Details | The Crunchy Heart',
         loadComponent: () =>
             import('./product-detail/product-detail.component')
                 .then(m => m.ProductDetailComponent)
@@ -19,6 +21,7 @@ export const routes: Routes = [
 
     {
         path: 'shop',
+        title: 'All Products | The Crunchy Heart',
         loadComponent: () =>
             import('./category/category.component')
                 .then(m => m.CategoryComponent),
@@ -27,6 +30,7 @@ export const routes: Routes = [
 
     {
         path: 'category/:slug',
+        title: 'Shop Category | The Crunchy Heart',
         loadComponent: () =>
             import('./category/category.component')
                 .then(m => m.CategoryComponent)
@@ -34,6 +38,7 @@ export const routes: Routes = [
 
     {
         path: 'policy/:type',
+        title: 'Store Policies | The Crunchy Heart',
         loadComponent: () =>
             import('./policy/policy.component')
                 .then(m => m.PolicyComponent)
@@ -41,6 +46,7 @@ export const routes: Routes = [
 
     {
         path: 'bulk',
+        title: 'Bulk & Wholesale Makhana | The Crunchy Heart',
         loadComponent: () =>
             import('./bulk/bulk.component')
                 .then(m => m.BulkComponent)
@@ -48,6 +54,7 @@ export const routes: Routes = [
 
     {
         path: 'cart',
+        title: 'Your Cart | The Crunchy Heart',
         loadComponent: () =>
             import('./cart/cart.component')
                 .then(m => m.CartComponent)
@@ -55,6 +62,7 @@ export const routes: Routes = [
 
     {
         path: 'checkout',
+        title: 'Checkout | The Crunchy Heart',
         loadComponent: () =>
             import('./checkout/checkout.component')
                 .then(m => m.CheckoutComponent)
@@ -62,6 +70,7 @@ export const routes: Routes = [
 
     {
         path: 'account',
+        title: 'My Account | The Crunchy Heart',
         loadComponent: () =>
             import('./account/account.component')
                 .then(m => m.AccountComponent)
@@ -69,6 +78,7 @@ export const routes: Routes = [
 
     {
         path: 'recover-order',
+        title: 'Recover Your Order | The Crunchy Heart',
         loadComponent: () =>
             import('./recover-order/recover-order.component')
                 .then(m => m.RecoverOrderComponent)
@@ -76,6 +86,7 @@ export const routes: Routes = [
 
     {
         path: 'orders/:orderNumber',
+        title: 'Order Confirmation | The Crunchy Heart',
         loadComponent: () =>
             import('./order-confirmation/order-confirmation.component')
                 .then(m => m.OrderConfirmationComponent)
@@ -83,6 +94,7 @@ export const routes: Routes = [
 
     {
         path: 'order-confirmation',
+        title: 'Order Confirmation | The Crunchy Heart',
         loadComponent: () =>
             import('./order-confirmation/order-confirmation.component')
                 .then(m => m.OrderConfirmationComponent)
@@ -90,6 +102,7 @@ export const routes: Routes = [
 
     {
         path: 'payment/callback',
+        title: 'Payment Verification | The Crunchy Heart',
         loadComponent: () =>
             import('./order-confirmation/order-confirmation.component')
                 .then(m => m.OrderConfirmationComponent)
