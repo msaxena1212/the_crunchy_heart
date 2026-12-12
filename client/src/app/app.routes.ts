@@ -5,7 +5,7 @@ export const routes: Routes = [
     {
         path: '',
         pathMatch: 'full',
-        title: 'The Crunchy Heart | Premium Makhana & Heritage Pantry',
+        title: 'The Crunchy Heart | Premium Makhana, Dry Fruits & Spices',
         loadComponent: () =>
             import('./home.component')
                 .then(m => m.HomeComponent)
@@ -46,7 +46,7 @@ export const routes: Routes = [
 
     {
         path: 'bulk',
-        title: 'Bulk & Wholesale Makhana | The Crunchy Heart',
+        title: 'Bulk & Wholesale Makhana, Dry Fruits & Spices | The Crunchy Heart',
         loadComponent: () =>
             import('./bulk/bulk.component')
                 .then(m => m.BulkComponent)

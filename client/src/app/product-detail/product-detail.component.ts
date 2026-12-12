@@ -46,10 +46,10 @@ export class ProductDetailComponent implements OnInit {
   private canonicalLink: HTMLLinkElement | null = null;
 
   private readonly defaultTitle =
-    'Premium Makhana | The Crunchy Heart';
+    'Premium Pantry Essentials | The Crunchy Heart';
 
   private readonly defaultDescription =
-    'Discover premium raw and flavoured makhana from The Crunchy Heart. Thoughtfully packed for your everyday snacking moments.';
+    'Discover Mithila makhana, grade-sorted dry fruits, pure spices and superfoods from The Crunchy Heart, freshly packed for your everyday pantry.';
 
   ngOnInit(): void {
     this.setBasicMetadata();
@@ -218,8 +218,48 @@ export class ProductDetailComponent implements OnInit {
     if (sku.startsWith('TCH-GIFT')) {
       return 'assets/festive-box.webp';
     }
+    if (sku.startsWith('TCH-DF')) {
+      return 'assets/categories/dry-fruits.webp';
+    }
+    if (sku.startsWith('TCH-SP')) {
+      return 'assets/categories/spices.webp';
+    }
+    if (sku.startsWith('TCH-RAW') || sku.startsWith('TCH-FLV')) {
+      return 'assets/raw-makhana-100g.webp';
+    }
 
-    return 'assets/raw-makhana-100g.webp';
+    return 'assets/hero-image.webp';
+  }
+
+  /** Three highlight badges, worded for the product's category. */
+  get highlights(): Array<{ title: string; text: string; trust: string }> {
+    const slug = this.product?.category?.slug ?? '';
+    if (slug.includes('makhana') || slug.startsWith('bulk')) {
+      return [
+        { title: 'Premium Makhana', text: 'Carefully selected for quality and taste.', trust: 'Carefully selected makhana' },
+        { title: 'Light & Crunchy', text: 'A deliciously crisp snacking experience.', trust: '' },
+        { title: 'Everyday Snacking', text: 'Perfect for your everyday cravings.', trust: '' }
+      ];
+    }
+    if (slug === 'dry-fruits') {
+      return [
+        { title: 'Grade-Sorted', text: 'Sorted by size and grade for consistent quality.', trust: 'Sorted by grade, packed fresh' },
+        { title: 'Naturally Wholesome', text: 'No added colours or preservatives.', trust: '' },
+        { title: 'Snack, Cook or Gift', text: 'Great on its own, in recipes, or in a festive box.', trust: '' }
+      ];
+    }
+    if (slug.includes('gift') || slug.includes('festive')) {
+      return [
+        { title: 'Curated With Care', text: 'A hand-picked mix of our best products.', trust: 'Curated from our best sellers' },
+        { title: 'Gift-Ready', text: 'Beautifully packed and ready to give.', trust: '' },
+        { title: 'For Every Occasion', text: 'Festivals, weddings and corporate gifting.', trust: '' }
+      ];
+    }
+    return [
+      { title: 'Pure & Authentic', text: 'Single-origin pantry staples with zero fillers.', trust: 'Sourced from trusted growers' },
+      { title: 'Small-Batch Craft', text: 'Prepared and sorted for natural aroma and flavour.', trust: '' },
+      { title: 'Everyday Kitchen Essential', text: 'Ideal for wholesome everyday Indian cooking.', trust: '' }
+    ];
   }
 
   get variantLabel(): string {
@@ -324,7 +364,7 @@ export class ProductDetailComponent implements OnInit {
     const description = this.cleanText(
       product.shortDescription ||
       product.description ||
-      `${product.name} from The Crunchy Heart. Discover thoughtfully packed makhana for everyday snacking.`,
+      `${product.name} from The Crunchy Heart, freshly packed for your everyday pantry.`,
     ).slice(0, 300);
 
     const canonicalUrl = this.getCanonicalUrl();

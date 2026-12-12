@@ -22,8 +22,8 @@ interface CategoryInfo {
 const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'all': {
     name: 'All Products',
-    tagline: 'Complete Mithila Makhana, Dry Fruits & Spices Store',
-    blurb: 'Explore our entire handcrafted range of Satvik, export-grade raw makhana, 8 slow-roasted gourmet flavours, dry fruits, and aromatic spices.',
+    tagline: 'The complete Crunchy Heart pantry',
+    blurb: 'Mithila makhana in raw and 8 slow-roasted flavours, grade-sorted dry fruits, single-origin spices and masalas, seeds and superfoods, heritage grains and festive gift boxes.',
     banner: null,
     icon: '🌾',
     perKg: false
@@ -71,16 +71,16 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'seeds-and-superfoods': {
     name: 'Seeds & Superfoods',
     tagline: 'Nutrient-Dense Natural Superfoods',
-    blurb: 'Raw and gently roasted pumpkin seeds, sunflower seeds, chia seeds, golden flax, and basil seeds. Packed with plant protein, omega-3, and dietary fiber.',
-    banner: 'assets/categories/dry-fruits.webp',
+    blurb: 'Pumpkin seeds, sunflower seeds, chia seeds, brown flax, sabja (basil) seeds, a daily 7-seed mix and a superfood trail mix. Packed with plant protein, omega-3, and dietary fiber.',
+    banner: 'assets/categories/seeds-superfoods.webp',
     icon: '🌱',
     perKg: true
   },
   'seeds-superfoods': {
     name: 'Seeds & Superfoods',
     tagline: 'Nutrient-Dense Natural Superfoods',
-    blurb: 'Raw and gently roasted pumpkin seeds, sunflower seeds, chia seeds, golden flax, and basil seeds. Packed with plant protein, omega-3, and dietary fiber.',
-    banner: 'assets/categories/dry-fruits.webp',
+    blurb: 'Pumpkin seeds, sunflower seeds, chia seeds, brown flax, sabja (basil) seeds, a daily 7-seed mix and a superfood trail mix. Packed with plant protein, omega-3, and dietary fiber.',
+    banner: 'assets/categories/seeds-superfoods.webp',
     icon: '🌱',
     perKg: true
   },
@@ -95,7 +95,7 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'whole-spices': {
     name: 'Whole Spices',
     tagline: 'Single-Origin Aromatic Whole Spices',
-    blurb: 'Sun-dried whole spices sourced directly from heritage origin plantations. Tellicherry black pepper, Alleppey green cardamom, Ceylon cinnamon, and fragrant cloves.',
+    blurb: 'Sun-dried whole spices from their best-known growing regions: bold Malabar black pepper, Idukki green cardamom, black cardamom, cinnamon, cloves, star anise, Byadgi chillies and everyday seeds like jeera, rai and saunf.',
     banner: 'assets/categories/spices.webp',
     icon: '🌿',
     perKg: true
@@ -103,7 +103,7 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'ground-spices': {
     name: 'Ground Spices',
     tagline: 'Pure Stone-Ground Kitchen Staples',
-    blurb: 'Low-temperature slow-ground spices preserving volatile essential oils and natural colours. High-curcumin Lakadong turmeric, pungent Guntur chilli, and fragrant coriander.',
+    blurb: 'Low-temperature slow-ground spices preserving volatile essential oils and natural colours. High-curcumin Lakadong turmeric, vivid Kashmiri chilli and fragrant coriander.',
     banner: 'assets/categories/spices.webp',
     icon: '🌶️',
     perKg: true
@@ -111,7 +111,7 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'blended-masalas': {
     name: 'Blended Masalas',
     tagline: 'Artisanal Hand-Blended Culinary Spice Mixes',
-    blurb: 'Traditional Indian culinary masalas blended without fillers, starch, or artificial flavour enhancers. Authentic Garam Masala, Kitchen King, Chaat, and Chole masalas.',
+    blurb: 'Traditional Indian culinary masalas blended without fillers, starch, or artificial flavour enhancers. Garam Masala, Royal Kitchen King and Mumbai Pav Bhaji masala.',
     banner: 'assets/categories/spices.webp',
     icon: '🍲',
     perKg: true
@@ -119,16 +119,16 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'grains-and-millets': {
     name: 'Grains & Millets',
     tagline: 'Nutritious Ancient Indian Millets & Heritage Grains',
-    blurb: 'Unpolished, gluten-free traditional millets and super grains. High-fibre Bajra, iron-rich Ragi, protein-packed Quinoa, and traditional hand-pounded grains.',
-    banner: 'assets/bulk-makhana.webp',
+    blurb: 'Unpolished, gluten-free grains for everyday cooking: protein-rich saponin-free white quinoa and traditional foxtail millet (kangni).',
+    banner: 'assets/categories/grains-millets.webp',
     icon: '🌾',
     perKg: true
   },
   'grains-millets': {
     name: 'Grains & Millets',
     tagline: 'Nutritious Ancient Indian Millets & Heritage Grains',
-    blurb: 'Unpolished, gluten-free traditional millets and super grains. High-fibre Bajra, iron-rich Ragi, protein-packed Quinoa, and traditional hand-pounded grains.',
-    banner: 'assets/bulk-makhana.webp',
+    blurb: 'Unpolished, gluten-free grains for everyday cooking: protein-rich saponin-free white quinoa and traditional foxtail millet (kangni).',
+    banner: 'assets/categories/grains-millets.webp',
     icon: '🌾',
     perKg: true
   },
@@ -143,7 +143,7 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'bulk': {
     name: 'Bulk & Wholesale Pantry',
     tagline: 'Commercial & Institutional B2B Supply',
-    blurb: 'Direct farm-gate wholesale supply of export-grade Mithila Makhana (5S, 6S, 7S Suta grades), bulk dry fruits, and commercial spices in 5kg and 10kg bags.',
+    blurb: 'Wholesale supply of Mithila makhana in every Suta grade, plus dry fruits and spices in bulk, for retailers, sweet shops, hotels and corporate gifting.',
     banner: 'assets/bulk-makhana.webp',
     icon: '📦',
     perKg: true
@@ -151,7 +151,7 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   'bulk-and-wholesale': {
     name: 'Bulk & Wholesale Pantry',
     tagline: 'Commercial & Institutional B2B Supply',
-    blurb: 'Direct farm-gate wholesale supply of export-grade Mithila Makhana (5S, 6S, 7S Suta grades), bulk dry fruits, and commercial spices in 5kg and 10kg bags.',
+    blurb: 'Wholesale supply of Mithila makhana in every Suta grade, plus dry fruits and spices in bulk, for retailers, sweet shops, hotels and corporate gifting.',
     banner: 'assets/bulk-makhana.webp',
     icon: '📦',
     perKg: true
