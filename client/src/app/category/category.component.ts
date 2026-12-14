@@ -38,7 +38,7 @@ const CATEGORY_INFO: Record<string, CategoryInfo> = {
   },
   'flavoured-makhana': {
     name: 'Gourmet Flavoured Makhana',
-    tagline: 'Slow-roasted in pure olive oil • Never fried',
+    tagline: 'Slow-roasted • Zero palm oil • Never fried',
     blurb: '8 irresistible slow-roasted flavours crafted with zero palm oil, zero trans fat, and 100% Satvik real herbs and spices. Perfect healthy anytime snacking.',
     banner: 'assets/hero-image.webp',
     icon: '✨',
