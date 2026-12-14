@@ -83,6 +83,10 @@ CREATE TABLE IF NOT EXISTS product_images (
     image_type VARCHAR(50) DEFAULT 'product',
     sort_order INTEGER NOT NULL DEFAULT 0,
     is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+    media_type VARCHAR(10) NOT NULL DEFAULT 'image' CONSTRAINT product_images_media_type_check CHECK (media_type IN ('image', 'video')),
+    mime_type VARCHAR(100),
+    size_bytes INTEGER,
+    storage_key VARCHAR(255),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

@@ -2,6 +2,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AdminProductMediaComponent } from './admin-product-media.component';
+import { resolveMediaUrl } from '../../product.service';
 import {
   AdminProductDetail,
   AdminProductDetailResponse,
@@ -34,7 +36,7 @@ interface VariantRow {
 @Component({
   selector: 'app-admin-product-edit',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, AdminProductMediaComponent],
   templateUrl: './admin-product-edit.component.html',
   styleUrls: ['../admin-shared.css', './admin-product-edit.component.css']
 })
@@ -204,7 +206,6 @@ export class AdminProductEditComponent implements OnInit {
         description: this.form.description,
         isActive: this.form.isActive,
         isFeatured: this.form.isFeatured,
-        imageUrl: this.form.imageUrl.trim() ? this.form.imageUrl.trim() : null,
         publicationStatus: this.form.publicationStatus,
         variety: this.form.variety.trim() || null,
         grade: this.form.grade.trim() || null,
@@ -233,6 +234,18 @@ export class AdminProductEditComponent implements OnInit {
 
   onImageInput(): void {
     this.imageBroken = false;
+  }
+
+  /** The gallery changed its main image: refresh the preview without marking the form as edited. */
+  onPrimaryChange(url: string | null): void {
+    const value = url ?? '';
+    this.form.imageUrl = value;
+    if (this.product) this.product = { ...this.product, imageUrl: value || null };
+    this.imageBroken = false;
+  }
+
+  get previewUrl(): string {
+    return resolveMediaUrl(this.form.imageUrl) ?? '';
   }
 
   /* ---------- Per-kg pricing ---------- */

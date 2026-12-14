@@ -22,15 +22,15 @@
 
   <!-- PRODUCT DETAILS -->
   <section class="card edit-card" aria-labelledby="details-heading">
-    <h2 id="details-heading" class="section-title">Details &amp; image</h2>
+    <h2 id="details-heading" class="section-title">Details &amp; images</h2>
 
     <div class="edit-grid">
       <div class="edit-image">
         <div class="image-frame">
-          <img *ngIf="form.imageUrl && !imageBroken" [src]="form.imageUrl" [alt]="form.name" (error)="onImageError()" />
+          <img *ngIf="form.imageUrl && !imageBroken" [src]="previewUrl" [alt]="form.name" (error)="onImageError()" />
           <div class="image-empty" *ngIf="!form.imageUrl || imageBroken">
             <strong>{{ imageBroken ? 'Image not found' : 'No image' }}</strong>
-            <span>{{ imageBroken ? 'Check the path or URL' : 'Add an image path below' }}</span>
+            <span>{{ imageBroken ? 'The main image could not load' : 'Upload photos below' }}</span>
           </div>
         </div>
       </div>
@@ -49,12 +49,6 @@
         <label class="field">
           <span>Description</span>
           <textarea rows="4" [(ngModel)]="form.description" maxlength="5000"></textarea>
-        </label>
-
-        <label class="field">
-          <span>Image <small>path in the storefront assets folder, or a full https:// link</small></span>
-          <input type="text" [(ngModel)]="form.imageUrl" (ngModelChange)="onImageInput()"
-                 placeholder="assets/products/premium-almond.webp" />
         </label>
 
         <div class="edit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 0.5rem;">
@@ -113,6 +107,9 @@
         <div class="alert-danger" *ngIf="productError" role="alert">{{ productError }}</div>
       </div>
     </div>
+
+    <app-admin-product-media [productId]="productId" [productName]="form.name"
+                             (primaryChange)="onPrimaryChange($event)"></app-admin-product-media>
   </section>
 
   <!-- PER-KG PRICING -->

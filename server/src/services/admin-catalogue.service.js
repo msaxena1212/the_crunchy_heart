@@ -120,7 +120,7 @@ async function loadAdminProduct(runner, productId) {
              LEFT JOIN subcategories sc ON sc.id = p.subcategory_id
              LEFT JOIN LATERAL (
                  SELECT pi.image_url FROM product_images pi
-                 WHERE pi.product_id = p.id AND pi.variant_id IS NULL
+                 WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.variant_id IS NULL
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1
              ) img ON TRUE
              WHERE p.id = $1`,
@@ -137,7 +137,7 @@ async function loadAdminProduct(runner, productId) {
              LEFT JOIN subcategories sc ON sc.id = p.subcategory_id
              LEFT JOIN LATERAL (
                  SELECT pi.image_url FROM product_images pi
-                 WHERE pi.product_id = p.id AND pi.variant_id IS NULL
+                 WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.variant_id IS NULL
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1
              ) img ON TRUE
              WHERE p.id = $1`,
@@ -258,7 +258,9 @@ export async function updateAdminProduct({ actor, productId, input }) {
     if (typeof body.isActive !== 'boolean' || typeof body.isFeatured !== 'boolean') {
         throw badRequest('isActive and isFeatured must be true or false.');
     }
-    const imageUrl = parseImageUrl(body.imageUrl);
+    // The media gallery manages images now. Only touch the main image when the caller sends imageUrl.
+    const touchImage = Object.prototype.hasOwnProperty.call(body, 'imageUrl');
+    const imageUrl = touchImage ? parseImageUrl(body.imageUrl) : undefined;
 
     const allowedPubStatuses = new Set(['draft', 'ready', 'active', 'archived']);
     const publicationStatus = body.publicationStatus && allowedPubStatuses.has(String(body.publicationStatus))
@@ -336,7 +338,9 @@ export async function updateAdminProduct({ actor, productId, input }) {
             [id]
         );
         const altText = `${name} by The Crunchy Heart`;
-        if (imageUrl === null) {
+        if (!touchImage) {
+            // Leave the gallery as it is.
+        } else if (imageUrl === null) {
             await client.query(`DELETE FROM product_images WHERE product_id = $1 AND variant_id IS NULL AND is_primary = TRUE`, [id]);
         } else if (existing.rows.length) {
             await client.query(`UPDATE product_images SET image_url = $2, alt_text = $3 WHERE id = $1`, [existing.rows[0].id, imageUrl, altText]);
@@ -353,7 +357,7 @@ export async function updateAdminProduct({ actor, productId, input }) {
             isActive: body.isActive,
             isFeatured: body.isFeatured,
             publicationStatus,
-            imageUrl,
+            ...(touchImage ? { imageUrl } : {}),
         });
         return loadAdminProduct(client, id);
     });
@@ -521,7 +525,7 @@ export async function exportAdminCatalogueCsv({ actor }) {
          LEFT JOIN inventory i ON i.variant_id = v.id
          LEFT JOIN LATERAL (
              SELECT pi.image_url FROM product_images pi
-             WHERE pi.product_id = p.id AND pi.variant_id IS NULL
+             WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.variant_id IS NULL
              ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1
          ) img ON TRUE
          ORDER BY c.sort_order ASC NULLS LAST, p.sort_order ASC, p.name ASC, v.weight_grams ASC`

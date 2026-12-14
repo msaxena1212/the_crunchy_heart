@@ -1,4 +1,11 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
+import {
+    getProductMedia,
+    postProductMedia,
+    deleteProductMediaItem,
+    putProductMediaOrder,
+} from '../controllers/admin-modules.controller.js';
+import { MEDIA_LIMITS } from '../services/product-media.service.js';
 import {
     getDashboard,
     getProducts,
@@ -42,6 +49,13 @@ router.get('/catalogue/products', getProducts);
 router.get('/catalogue/products/:productId', getProduct);
 router.put('/catalogue/products/:productId', putProduct);
 router.put('/catalogue/products/:productId/rate-per-kg', putProductRatePerKg);
+// Product media: the file is the raw request body. The size cap here is the largest allowed file (a video);
+// the service applies the exact per-type and per-product limits.
+const rawMedia = express.raw({ type: () => true, limit: MEDIA_LIMITS.maxVideoBytes + 64 * 1024 });
+router.get('/catalogue/products/:productId/media', getProductMedia);
+router.post('/catalogue/products/:productId/media', rawMedia, postProductMedia);
+router.put('/catalogue/products/:productId/media/order', putProductMediaOrder);
+router.delete('/catalogue/products/:productId/media/:mediaId', deleteProductMediaItem);
 router.put('/catalogue/variants/:variantId', putVariant);
 router.get('/catalogue/inventory', getInventory);
 router.get('/catalogue/coupons', getCoupons);

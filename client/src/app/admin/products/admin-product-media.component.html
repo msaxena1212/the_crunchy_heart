@@ -1,0 +1,74 @@
+<div class="media-manager" aria-labelledby="media-heading">
+  <div class="media-head">
+    <div>
+      <h3 id="media-heading" class="media-title">Photos &amp; videos</h3>
+      <p class="media-help">
+        Up to {{ limits.maxItems }} files. Images (JPG, PNG, WebP) up to {{ formatSize(limits.maxImageBytes) }},
+        videos (MP4, WebM) up to {{ formatSize(limits.maxVideoBytes) }}, {{ formatSize(limits.maxTotalBytes) }} in total.
+        The first image is the main picture on cards and in the cart.
+      </p>
+    </div>
+    <div class="media-usage" *ngIf="!loading">
+      <span><strong>{{ media.length }}</strong> / {{ limits.maxItems }} files</span>
+      <span>{{ formatSize(totalBytes) || '0 KB' }} of {{ formatSize(limits.maxTotalBytes) }}</span>
+      <div class="usage-bar" role="progressbar" [attr.aria-valuenow]="totalPercent" aria-valuemin="0" aria-valuemax="100"
+           [attr.aria-label]="'Storage used: ' + totalPercent + '%'">
+        <span [style.width.%]="totalPercent" [class.usage-high]="totalPercent >= 85"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="loading"><span class="spinner"></span> Loading images…</div>
+
+  <ul class="media-grid" *ngIf="!loading">
+    <li class="media-tile" *ngFor="let item of media; let i = index; let first = first; let last = last"
+        [class.is-main]="item.isPrimary">
+      <div class="media-thumb">
+        <img *ngIf="item.type === 'image'" [src]="src(item)" [alt]="item.altText || productName" loading="lazy" />
+        <video *ngIf="item.type === 'video'" [src]="src(item)" muted playsinline preload="metadata" controls></video>
+        <span class="media-badge main" *ngIf="item.isPrimary">Main</span>
+        <span class="media-badge video" *ngIf="item.type === 'video'">Video</span>
+      </div>
+      <div class="media-meta">
+        <span class="media-size">{{ formatSize(item.sizeBytes) || 'Linked image' }}</span>
+        <div class="media-actions">
+          <button type="button" class="icon-btn" (click)="move(i, -1)" [disabled]="busy || first"
+                  [attr.aria-label]="'Move item ' + (i + 1) + ' earlier'" title="Move earlier">◀</button>
+          <button type="button" class="icon-btn" (click)="move(i, 1)" [disabled]="busy || last"
+                  [attr.aria-label]="'Move item ' + (i + 1) + ' later'" title="Move later">▶</button>
+          <button type="button" class="icon-btn" *ngIf="item.type === 'image' && !item.isPrimary" (click)="makeMain(i)"
+                  [disabled]="busy" [attr.aria-label]="'Make item ' + (i + 1) + ' the main image'" title="Make main image">★</button>
+          <button type="button" class="icon-btn danger" (click)="remove(item)" [disabled]="busy"
+                  [attr.aria-label]="'Remove item ' + (i + 1)" title="Remove">✕</button>
+        </div>
+      </div>
+    </li>
+
+    <li class="media-tile add-tile" *ngIf="slotsLeft > 0">
+      <label class="drop-zone" [class.drag-over]="dragOver" [class.disabled]="busy"
+             (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)">
+        <input type="file" [accept]="accept" multiple (change)="onFileInput($event)" [disabled]="busy" />
+        <ng-container *ngIf="!uploading">
+          <span class="plus" aria-hidden="true">+</span>
+          <strong>Add photos or videos</strong>
+          <small>Click or drop files here · {{ slotsLeft }} left</small>
+        </ng-container>
+        <ng-container *ngIf="uploading">
+          <span class="spinner"></span>
+          <strong class="uploading-name">{{ uploading.name }}</strong>
+          <small>Uploading… {{ uploading.progress }}%</small>
+          <span class="usage-bar"><span [style.width.%]="uploading.progress"></span></span>
+        </ng-container>
+      </label>
+    </li>
+  </ul>
+
+  <p class="media-full muted" *ngIf="!loading && slotsLeft === 0">
+    This product has the maximum of {{ limits.maxItems }} files. Remove one to add another.
+  </p>
+
+  <div class="alert-danger media-alert" role="alert" *ngIf="errors.length">
+    <div *ngFor="let e of errors">{{ e }}</div>
+  </div>
+  <div class="alert-ok media-alert" role="status" *ngIf="message && !errors.length">{{ message }}</div>
+</div>

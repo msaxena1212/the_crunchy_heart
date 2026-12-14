@@ -18,6 +18,9 @@ echo ">>> [2/5] Deploying Storefront Static Assets to Nginx..."
 sudo rm -rf /var/www/thecrunchyheart/browser/*
 sudo cp -r client/dist/the-crunchy-heart/browser/* /var/www/thecrunchyheart/browser/
 sudo chown -R www-data:www-data /var/www/thecrunchyheart
+sudo mkdir -p /var/www/thecrunchyheart-media/products
+sudo chown -R tch-api:www-data /var/www/thecrunchyheart-media
+sudo chmod -R u=rwX,g=rX,o=rX /var/www/thecrunchyheart-media
 
 echo ">>> [3/5] Packaging API Release (${TIMESTAMP})..."
 sudo mkdir -p "${RELEASE_DIR}"

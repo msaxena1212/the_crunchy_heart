@@ -44,6 +44,9 @@ if (loadedDefaultLocalFile && (process.env.NODE_ENV || 'development') !== 'produ
 }
 
 export const env = {
+    // Uploaded product images/videos. Production: /var/www/thecrunchyheart-media (served by nginx at /media/).
+    mediaDir: path.resolve(process.env.MEDIA_DIR || path.resolve(__dirname, '../../uploads')),
+
     nodeEnv: process.env.NODE_ENV || 'development',
 
     port: Number(process.env.PORT || 5000),

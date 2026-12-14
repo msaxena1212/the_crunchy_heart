@@ -13,7 +13,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ProductService } from '../product.service';
-import { Product, ProductVariant } from '../product.model';
+import { Product, ProductMedia, ProductVariant } from '../product.model';
 import { CartService } from '../cart.service';
 
 @Component({
@@ -86,6 +86,7 @@ export class ProductDetailComponent implements OnInit {
       .subscribe({
         next: product => {
           this.product = product;
+          this.activeMediaIndex = 0;
           this.selectedVariant =
             product.variant ?? product.variants?.[0] ?? null;
 
@@ -173,6 +174,37 @@ export class ProductDetailComponent implements OnInit {
     }
 
     return Math.round((this.selectedPrice * 1000) / grams);
+  }
+
+  /** Index into gallery of the item shown large. */
+  activeMediaIndex = 0;
+
+  /** Uploaded photos and videos; falls back to the single product image when there are none. */
+  get gallery(): ProductMedia[] {
+    const media = this.product?.media ?? [];
+    if (media.length) return media;
+    return [{ url: this.selectedImage, type: 'image' }];
+  }
+
+  get activeMedia(): ProductMedia {
+    const items = this.gallery;
+    return items[Math.min(this.activeMediaIndex, items.length - 1)];
+  }
+
+  showMedia(index: number): void {
+    this.activeMediaIndex = index;
+  }
+
+  onGalleryKeydown(event: KeyboardEvent): void {
+    const count = this.gallery.length;
+    if (count < 2) return;
+    if (event.key === 'ArrowRight') {
+      this.activeMediaIndex = (this.activeMediaIndex + 1) % count;
+      event.preventDefault();
+    } else if (event.key === 'ArrowLeft') {
+      this.activeMediaIndex = (this.activeMediaIndex - 1 + count) % count;
+      event.preventDefault();
+    }
   }
 
   get selectedImage(): string {

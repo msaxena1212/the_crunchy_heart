@@ -11,6 +11,7 @@ import { securityHeadersMiddleware, createIpRateLimiter } from './middleware/sec
 import { query } from './db/pool.js';
 import { getPublicStoreInfo } from './services/store-settings.service.js';
 import { env } from './config/env.js';
+import { publicProductMedia } from './services/product-media.service.js';
 import { startConfiguredWorkers, stopAllWorkers } from './services/worker-bootstrap.js';
 import { createGracefulShutdown, parseDrainTimeoutMs } from './services/graceful-shutdown.js';
 import { pool } from './db/pool.js';
@@ -111,6 +112,15 @@ app.post(
 */
 
 app.use(express.json({ limit: '2mb' }));
+
+// Uploaded product media. In production nginx serves /media/ straight from disk; this covers local runs.
+app.use('/media', express.static(env.mediaDir, {
+  maxAge: '30d',
+  immutable: true,
+  index: false,
+  dotfiles: 'deny',
+  setHeaders: res => res.setHeader('X-Content-Type-Options', 'nosniff'),
+}));
 
 /*
 |--------------------------------------------------------------------------
@@ -372,7 +382,7 @@ app.get('/api/products', async (req, res, next) => {
       LEFT JOIN LATERAL (
           SELECT pi.image_url
           FROM product_images pi
-          WHERE pi.product_id = p.id
+          WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.media_type = 'image'
             AND pi.variant_id IS NULL
           ORDER BY pi.is_primary DESC, pi.sort_order ASC
           LIMIT 1
@@ -518,7 +528,7 @@ app.get('/api/products/:slug', async (req, res, next) => {
       LEFT JOIN LATERAL (
           SELECT pi.image_url
           FROM product_images pi
-          WHERE pi.product_id = p.id
+          WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.media_type = 'image'
             AND pi.variant_id IS NULL
           ORDER BY pi.is_primary DESC, pi.sort_order ASC
           LIMIT 1
@@ -551,8 +561,10 @@ app.get('/api/products/:slug', async (req, res, next) => {
     }
 
     const first = rows[0];
+    const media = await publicProductMedia(first.id);
 
     return res.json({
+      media,
       id: first.id,
       name: first.name,
       slug: first.slug,
