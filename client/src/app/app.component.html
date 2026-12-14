@@ -50,11 +50,19 @@
       <div class="floating-3d-seed seed-2" aria-hidden="true">✦</div>
       <div class="floating-3d-seed seed-3" aria-hidden="true">♥</div>
 
-      <img
-        class="hero-image"
-        [src]="heroImage"
-        alt="The Crunchy Heart makhana, dry fruits and spices"
-        (error)="handleImageError($event)" />
+      <div class="hero-image-frame">
+        <img
+          class="hero-image"
+          [src]="heroImage"
+          alt="The Crunchy Heart makhana, dry fruits and spices"
+          (error)="handleImageError($event)" />
+        <span class="hero-shine" aria-hidden="true"></span>
+        <span class="hero-puff puff-1" aria-hidden="true"></span>
+        <span class="hero-puff puff-2" aria-hidden="true"></span>
+        <span class="hero-puff puff-3" aria-hidden="true"></span>
+        <span class="hero-puff puff-4" aria-hidden="true"></span>
+        <span class="hero-puff puff-5" aria-hidden="true"></span>
+      </div>
 
       <div class="hero-floating-card card-3d">
         <small>THE EVERYDAY CRUNCH</small>

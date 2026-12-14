@@ -7602,3 +7602,81 @@ body.modal-open {
 
 
 
+
+
+/* =========================================================
+   HERO IMAGE ANIMATION: slow cinematic drift, light sweep,
+   and rising makhana puffs. Disabled for reduced motion.
+   ========================================================= */
+.hero-image-frame {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 650px);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 55px rgba(50, 35, 20, .22);
+  isolation: isolate;
+}
+
+.hero-image-frame .hero-image {
+  width: 100%;
+  max-height: none;
+  height: auto;
+  filter: none;
+  border-radius: 0;
+  transform-origin: 45% 55%;
+  animation: heroDrift 20s ease-in-out infinite alternate;
+}
+
+.hero-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 214, .30) 50%, transparent 62%);
+  transform: translateX(-120%);
+  animation: heroShine 9s ease-in-out infinite 2s;
+}
+
+.hero-puff {
+  position: absolute;
+  bottom: -8%;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fffdf6 0%, #f4e6d1 65%, #d8b98d 100%);
+  box-shadow: 0 4px 10px rgba(73, 54, 41, .25);
+  opacity: 0;
+  animation: heroPuffRise 9s ease-in infinite;
+}
+.hero-puff.puff-1 { left: 12%; animation-delay: 0s; }
+.hero-puff.puff-2 { left: 30%; width: 16px; height: 16px; animation-delay: 2.2s; animation-duration: 10s; }
+.hero-puff.puff-3 { left: 52%; animation-delay: 4.5s; }
+.hero-puff.puff-4 { left: 72%; width: 18px; height: 18px; animation-delay: 1.4s; animation-duration: 11s; }
+.hero-puff.puff-5 { left: 88%; width: 14px; height: 14px; animation-delay: 6s; }
+
+@keyframes heroDrift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-2.5%, -2%, 0); }
+}
+
+@keyframes heroShine {
+  0%, 55% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+
+@keyframes heroPuffRise {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(.7); }
+  12%  { opacity: .95; }
+  70%  { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(18px, -420px, 0) rotate(160deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-frame .hero-image,
+  .hero-shine,
+  .hero-puff { animation: none; }
+  .hero-puff, .hero-shine { display: none; }
+}
