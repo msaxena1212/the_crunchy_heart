@@ -363,8 +363,8 @@ export class HomeComponent
       open: true
     },
     {
-      q: 'Where are The Crunchy Heart makhana seeds sourced from?',
-      a: 'Every lotus seed is sourced directly from certified farmer collectives across the wetlands of Darbhanga and Madhubani in Bihar — India\'s GI-tagged capital of authentic Makhana production.',
+      q: 'Where do your makhana, dry fruits and spices come from?',
+      a: 'Our makhana comes from farmer collectives across the wetlands of Darbhanga and Madhubani in Bihar, India\'s GI-tagged home of Mithila Makhana. Our dry fruits and spices are sourced from trusted growing regions and packers, and each product page lists its origin.',
       open: false
     },
     {
@@ -378,8 +378,13 @@ export class HomeComponent
       open: false
     },
     {
-      q: 'How should I store Makhana to maintain peak crunchiness?',
-      a: 'Keep the pouches sealed in a cool, dry place. In humid monsoon weather, you can easily revive maximum crispness by lightly tossing the seeds in a dry pan for 60 seconds.',
+      q: 'What is the difference between your almond grades?',
+      a: 'Mamra almonds are small, curved and naturally rich in oil, prized for taste and nutrition. Gurbandi almonds are small and flavourful too. California almonds (Premium and Regular) are larger, milder and great for everyday snacking and cooking. Each product page explains its grade.',
+      open: false
+    },
+    {
+      q: 'How should I store makhana, dry fruits and spices?',
+      a: 'Keep every pack sealed in a cool, dry place away from sunlight. Makhana can be re-crisped in a dry pan for 60 seconds in humid weather. In summer, dry fruits keep best in the fridge, and whole spices hold their aroma longer than ground ones, so grind small batches as you need them.',
       open: false
     },
     {
@@ -451,7 +456,7 @@ export class HomeComponent
     },
     {
       image: 'assets/social-reading.webp',
-      alt: 'The Crunchy Heart reading snack',
+      alt: 'Reading with a bowl of The Crunchy Heart snacks',
       title: 'Snack smarter'
     },
     {
@@ -478,7 +483,7 @@ export class HomeComponent
   readonly instagramImages: InstagramItem[] = [
     {
       image: 'assets/instagram-product.webp',
-      alt: 'The Crunchy Heart product'
+      alt: 'The Crunchy Heart pantry products'
     },
     {
       image: 'assets/instagram-macro.webp',
@@ -802,6 +807,17 @@ export class HomeComponent
         available: true,
         image: 'assets/categories/spices.webp',
         count: spices
+      },
+      {
+        key: 'gifting',
+        name: 'Gifting & Hampers',
+        blurb: 'Festive boxes of makhana, dry fruits and more.',
+        icon: '🎁',
+        target: '',
+        route: '/category/festive-gifting',
+        available: true,
+        image: 'assets/festive-box.webp',
+        count: count('festive-gifting')
       }
     ];
   }

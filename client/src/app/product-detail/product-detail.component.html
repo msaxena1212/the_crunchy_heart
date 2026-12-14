@@ -81,7 +81,7 @@
 
                         <div>
                             <strong>Premium Quality</strong>
-                            <span>{{ product.category.slug.includes('makhana') ? 'Carefully selected makhana' : 'Sourced from trusted heritage growers' }}</span>
+                            <span>{{ highlights[0].trust }}</span>
                         </div>
                     </div>
 
@@ -316,9 +316,9 @@
                             </span>
 
                             <div>
-                                <strong>{{ product.category.slug.includes('makhana') ? 'Premium Makhana' : 'Pure & Authentic' }}</strong>
+                                <strong>{{ highlights[0].title }}</strong>
                                 <span>
-                                    {{ product.category.slug.includes('makhana') ? 'Carefully selected for quality and taste.' : 'Single-origin pantry staples with zero fillers.' }}
+                                    {{ highlights[0].text }}
                                 </span>
                             </div>
 
@@ -331,9 +331,9 @@
                             </span>
 
                             <div>
-                                <strong>{{ product.category.slug.includes('makhana') ? 'Light & Crunchy' : 'Small-Batch Craft' }}</strong>
+                                <strong>{{ highlights[1].title }}</strong>
                                 <span>
-                                    {{ product.category.slug.includes('makhana') ? 'A deliciously crisp snacking experience.' : 'Prepared and sorted for natural aroma and flavour.' }}
+                                    {{ highlights[1].text }}
                                 </span>
                             </div>
 
@@ -346,9 +346,9 @@
                             </span>
 
                             <div>
-                                <strong>{{ product.category.slug.includes('makhana') ? 'Everyday Snacking' : 'Everyday Kitchen Essential' }}</strong>
+                                <strong>{{ highlights[2].title }}</strong>
                                 <span>
-                                    {{ product.category.slug.includes('makhana') ? 'Perfect for your everyday cravings.' : 'Ideal for wholesome everyday Indian cooking.' }}
+                                    {{ highlights[2].text }}
                                 </span>
                             </div>
 

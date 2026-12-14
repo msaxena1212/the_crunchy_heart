@@ -20,18 +20,18 @@
       </p>
 
       <div class="hero-actions">
-        <button
+        <a
           class="primary-button"
+          routerLink="/shop">
+          Shop All Pantry
+        </a>
+
+        <button
+          class="secondary-button"
           type="button"
           (click)="scrollTo('raw-makhana')">
           Shop Makhana
         </button>
-
-        <a
-          class="secondary-button"
-          routerLink="/shop">
-          Explore All Pantry
-        </a>
       </div>
 
       <div class="hero-trust">
@@ -53,7 +53,7 @@
       <img
         class="hero-image"
         [src]="heroImage"
-        alt="The Crunchy Heart premium makhana"
+        alt="The Crunchy Heart makhana, dry fruits and spices"
         (error)="handleImageError($event)" />
 
       <div class="hero-floating-card card-3d">
@@ -81,8 +81,8 @@
     <div class="heritage-item">
       <span class="heritage-icon">✨</span>
       <div class="heritage-text">
-        <strong>Jumbo 6+ Suta Sorting</strong>
-        <span>Fluffiest, export-grade lotus seeds</span>
+        <strong>Grade-Sorted Quality</strong>
+        <span>Jumbo Suta makhana &amp; graded dry fruits</span>
       </div>
     </div>
     <div class="heritage-separator" aria-hidden="true">•</div>
@@ -112,15 +112,15 @@
       </div>
 
       <p>
-        From GI-tagged Mithila Makhana to hand-sorted dry fruits and pure aromatic spices —
-        everything you need for clean snacking and healthy living.
+        From GI-tagged Mithila Makhana to hand-sorted dry fruits, pure aromatic spices,
+        seeds and heritage millets — everything for clean snacking, cooking and gifting.
       </p>
     </div>
 
     <div class="category-grid">
       <ng-container *ngFor="let category of categoryShowcase">
 
-        <!-- live category on this page (makhana) -->
+        <!-- category shown on this page (makhana) -->
         <button
           *ngIf="category.available && !category.route"
           type="button"
@@ -718,7 +718,7 @@
     <div class="bulk-teaser-card">
       <div class="bulk-teaser-copy">
         <span class="bulk-teaser-eyebrow">Bulk &amp; Wholesale · From 100 kg</span>
-        <h2>Makhana by the tonne, <em>straight from Mithila.</em></h2>
+        <h2>Bulk makhana, dry fruits &amp; spices, <em>straight from source.</em></h2>
         <p>
           Namkeen makers, sweet shops, retailers and hotels: choose your nut size
           (4, 5, 6 or 7 Suta), then your quality, and get a formal quote on WhatsApp.
@@ -757,17 +757,17 @@
         <span class="benefit-icon">♡</span>
         <h3>Premium Quality</h3>
         <p>
-          Carefully selected makhana packed with attention
-          to quality and consistency.
+          Carefully selected makhana, dry fruits and spices,
+          graded for quality and consistency.
         </p>
       </article>
 
       <article class="benefit-card">
         <span class="benefit-icon">✦</span>
-        <h3>Light &amp; Crunchy</h3>
+        <h3>Pure &amp; Natural</h3>
         <p>
-          A naturally light snack made for little cravings
-          throughout the day.
+          No fillers, no artificial colours. Just honest food
+          for snacking, cooking and gifting.
         </p>
       </article>
 
@@ -775,8 +775,8 @@
         <span class="benefit-icon">♧</span>
         <h3>Thoughtfully Packed</h3>
         <p>
-          Every pack is prepared with care so your makhana
-          reaches you fresh and delicious.
+          Every pack is sealed fresh so your crunch, aroma
+          and flavour reach you intact.
         </p>
       </article>
 
@@ -784,7 +784,7 @@
         <span class="benefit-icon">✿</span>
         <h3>Made With Heart</h3>
         <p>
-          A small brand with a big love for better everyday snacking.
+          A small brand with a big love for better everyday food.
         </p>
       </article>
     </div>
@@ -815,7 +815,7 @@
       <button
         class="primary-button"
         type="button"
-        (click)="scrollTo('raw-makhana')">
+        (click)="scrollTo('categories')">
         Find Your Crunch
       </button>
     </div>
@@ -825,23 +825,29 @@
   <section id="our-story" class="story-section reveal-section">
     <div class="story-copy">
       <span class="eyebrow">Our Story</span>
-      <h2>A snack with <em>a little more heart.</em></h2>
+      <h2>A pantry with <em>a little more heart.</em></h2>
 
       <p>
         The Crunchy Heart was created around one simple idea:
-        everyday snacking should feel good.
+        everyday food should feel good.
       </p>
 
       <p>
-        We believe good snacks don't need to be complicated.
-        They need to be thoughtfully sourced, carefully packed
+        We believe good food doesn't need to be complicated.
+        It needs to be thoughtfully sourced, carefully packed
         and genuinely enjoyable.
       </p>
 
       <p>
+        We started with Mithila makhana from the wetlands of Bihar,
+        and grew into a full pantry of grade-sorted dry fruits,
+        single-origin spices, seeds and heritage millets.
+      </p>
+
+      <p>
         That's why we're building a wholesome pantry brand that keeps
-        things simple, honest and delicious — from our signature Mithila Makhana
-        to premium dry fruits and pure spices.
+        things simple, honest and delicious, whether it's a snack,
+        a family recipe or a festive gift.
       </p>
 
       <div class="story-signature">
@@ -980,12 +986,12 @@
         <span class="eyebrow">OUR PROMISE TO YOU</span>
         <h2>The 100% Satvik &amp; Freshness Guarantee</h2>
         <p>
-          Every single fox nut is hand-sorted at origin in Darbhanga, Bihar, graded by traditional Suta sizing (5, 6 &amp; 7 Suta), and slow roasted with zero palm oil. If it’s not the crunchiest, cleanest makhana you have ever tasted, our family will replace it with love.
+          Our makhana is hand-sorted at origin in Darbhanga, Bihar, graded by traditional Suta sizing and slow roasted with zero palm oil. Our dry fruits are sorted by grade, and our spices are packed pure with no fillers. If anything you receive isn’t fresh and clean, our family will replace it with love.
         </p>
         <div class="guarantee-badges">
           <span class="guarantee-pill">🌱 100% Satvik &amp; Natural</span>
           <span class="guarantee-pill">🔥 0% Palm Oil • Slow Roasted</span>
-          <span class="guarantee-pill">✨ Handpicked Suta Sorting</span>
+          <span class="guarantee-pill">✨ Grade-Sorted, No Fillers</span>
           <span class="guarantee-pill">⚡ Dispatched Within 24 Hours</span>
         </div>
       </div>
@@ -998,7 +1004,7 @@
       <span class="eyebrow">The happy shoutouts</span>
       <h2>Good crunch deserves <em>good company.</em></h2>
       <p>
-        Loved by mindful snackers, fitness enthusiasts, and gifting families across India.
+        Loved by mindful snackers, home cooks, fitness enthusiasts, and gifting families across India.
       </p>
     </div>
 
@@ -1064,7 +1070,7 @@
         <span class="eyebrow">Join The Crunch Club</span>
         <h2>A little love. <em>A lot of crunch.</em></h2>
         <p>
-          Get new flavour launches, special offers and crunchy
+          Get new arrivals, seasonal harvests, special offers and crunchy
           little updates straight to your inbox.
         </p>
 

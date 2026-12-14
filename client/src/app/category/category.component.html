@@ -42,8 +42,8 @@
     <div class="cat-state cat-soon" *ngIf="!loading && !error && !items.length">
       <span class="cat-soon-icon" aria-hidden="true">{{ info.icon }}</span>
       <h2>{{ info.name }} are coming soon</h2>
-      <p>We are getting this range ready. Meanwhile, explore our makhana.</p>
-      <a routerLink="/" fragment="raw-makhana" class="cat-btn">Shop makhana</a>
+      <p>We are getting this range ready. Meanwhile, explore the rest of our pantry.</p>
+      <a routerLink="/category/all" class="cat-btn">Shop all products</a>
     </div>
 
     <ng-container *ngIf="!loading && !error && items.length">
