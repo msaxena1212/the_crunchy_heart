@@ -356,7 +356,7 @@ async function finalizeRefund(refundId, claimToken, {
 }) {
     return withTransaction(async client => {
         const locked = await client.query(
-            `SELECT status, claim_token, attempt_count, max_attempts
+            `SELECT status, claim_token, attempt_count, max_attempts, order_id, payment_id
              FROM refunds WHERE id = $1 FOR UPDATE`,
             [refundId]
         );
@@ -419,6 +419,11 @@ async function finalizeRefund(refundId, claimToken, {
             ]
         );
 
+        // A completed refund updates the order's payment status for the admin and the customer.
+        if (finalStatus === REFUND_STATUS.REFUNDED && row.order_id) {
+            await markOrderRefundState(client, row.order_id, row.payment_id);
+        }
+
         await audit(client, actorAdminId, 'refund.transition', refundId, {
             phase,
             from: REFUND_STATUS.PROCESSING,
@@ -428,6 +433,23 @@ async function finalizeRefund(refundId, claimToken, {
 
         return { fenced: false, status: finalStatus };
     });
+}
+
+async function markOrderRefundState(client, orderId, paymentId) {
+    const totals = await client.query(
+        `SELECT p.amount AS paid,
+                COALESCE((SELECT SUM(r.amount) FROM refunds r
+                          WHERE r.payment_id = p.id AND r.status = 'refunded'), 0) AS refunded
+         FROM payments p WHERE p.id = $1`,
+        [paymentId]
+    );
+    const row = totals.rows[0];
+    if (!row) return;
+    const fully = toCents(row.refunded) >= toCents(row.paid);
+    await client.query(
+        `UPDATE orders SET payment_status = $2, updated_at = NOW() WHERE id = $1`,
+        [orderId, fully ? 'refunded' : 'partially_refunded']
+    );
 }
 
 function statusFromProviderResult(result) {

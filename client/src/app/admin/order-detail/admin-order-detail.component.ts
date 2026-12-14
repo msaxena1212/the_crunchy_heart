@@ -27,6 +27,8 @@ export class AdminOrderDetailComponent implements OnInit {
   showCancelConfirm = false;
   isCancelling = false;
   cancelReason = '';
+  /** 'cod' cancels a Cash on Delivery order; 'refund' cancels a paid online order and refunds it. */
+  cancelMode: 'cod' | 'refund' = 'cod';
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -117,10 +119,18 @@ export class AdminOrderDetailComponent implements OnInit {
     return !!o && o.paymentMethod === 'COD' && ['pending', 'confirmed', 'processing'].includes((o.status || '').toLowerCase());
   }
 
-  promptCancel(): void {
+  /** A paid online order can be cancelled with a full refund until it is dispatched. */
+  get canCancelRefund(): boolean {
+    const o = this.detail?.order;
+    return !!o && o.paymentMethod === 'ONLINE' && (o.paymentStatus || '').toLowerCase() === 'paid'
+      && ['pending', 'confirmed', 'processing'].includes((o.status || '').toLowerCase());
+  }
+
+  promptCancel(mode: 'cod' | 'refund' = 'cod'): void {
     this.actionError = '';
     this.actionMessage = '';
     this.cancelReason = '';
+    this.cancelMode = mode;
     this.showCancelConfirm = true;
   }
 
@@ -129,14 +139,26 @@ export class AdminOrderDetailComponent implements OnInit {
   }
 
   confirmCancel(): void {
-    if (this.isCancelling || !this.canCancel) return;
+    const refund = this.cancelMode === 'refund';
+    if (this.isCancelling || !(refund ? this.canCancelRefund : this.canCancel)) return;
     this.isCancelling = true;
-    this.adminService.cancelCodOrder(this.orderNumber, this.cancelReason.trim()).subscribe({
-      next: () => {
+    const request = refund
+      ? this.adminService.cancelAndRefundOrder(this.orderNumber, this.cancelReason.trim())
+      : this.adminService.cancelCodOrder(this.orderNumber, this.cancelReason.trim());
+    request.subscribe({
+      next: (res) => {
         this.isCancelling = false;
         this.showCancelConfirm = false;
         this.loadOrderDetail(this.orderNumber);
-        this.actionMessage = `Order ${this.orderNumber} was cancelled and its stock released.`;
+        if (!refund) {
+          this.actionMessage = `Order ${this.orderNumber} was cancelled and its stock released.`;
+        } else if (res?.refundStatus === 'refunded') {
+          this.actionMessage = `Order ${this.orderNumber} was cancelled and refunded in full.`;
+        } else if (res?.refundStatus === 'manual_review') {
+          this.actionError = `Order ${this.orderNumber} was cancelled, but Cashfree did not accept the refund. Check Refund reviews.`;
+        } else {
+          this.actionMessage = `Order ${this.orderNumber} was cancelled. The refund has been sent to Cashfree and will update here once it completes.`;
+        }
       },
       error: (err) => {
         this.isCancelling = false;
@@ -167,6 +189,8 @@ export class AdminOrderDetailComponent implements OnInit {
       case 'paid_duplicate_order_settled': return 'badge-duplicate';
       case 'pending': return 'badge-pending';
       case 'failed': return 'badge-failed';
+      case 'refund_pending': return 'badge-pending';
+      case 'refunded': case 'partially_refunded': return 'badge-cancelled';
       default: return 'badge-default';
     }
   }

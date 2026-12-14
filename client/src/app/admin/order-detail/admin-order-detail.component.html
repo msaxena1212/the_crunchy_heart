@@ -70,16 +70,21 @@
       <!-- Confirmation Modal for COD Cancellation -->
       <div *ngIf="showCancelConfirm" class="modal-backdrop">
         <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
-          <h3 class="modal-title" id="cancel-title">Cancel COD order?</h3>
-          <p class="modal-text">
+          <h3 class="modal-title" id="cancel-title">{{ cancelMode === 'refund' ? 'Cancel and refund order?' : 'Cancel COD order?' }}</h3>
+          <p class="modal-text" *ngIf="cancelMode === 'cod'">
             Order <strong>{{ orderNumber }}</strong> will be cancelled and its reserved stock released. This cannot be undone.
+          </p>
+          <p class="modal-text" *ngIf="cancelMode === 'refund'">
+            Order <strong>{{ orderNumber }}</strong> will be cancelled, its stock released, and
+            <strong>₹{{ detail?.order?.totalAmount | number:'1.2-2' }}</strong> refunded in full to the customer's original payment method through Cashfree.
+            This cannot be undone.
           </p>
           <label class="modal-text" for="cancel-reason">Reason (optional)</label>
           <input id="cancel-reason" type="text" maxlength="200" [(ngModel)]="cancelReason" class="cancel-reason-input" />
           <div class="modal-actions">
             <button (click)="dismissCancel()" class="btn-cancel" [disabled]="isCancelling">Keep order</button>
             <button (click)="confirmCancel()" class="btn-danger" [disabled]="isCancelling">
-              {{ isCancelling ? 'Cancelling...' : 'Yes, cancel order' }}
+              {{ isCancelling ? 'Cancelling...' : (cancelMode === 'refund' ? 'Yes, cancel and refund' : 'Yes, cancel order') }}
             </button>
           </div>
         </div>
@@ -120,8 +125,13 @@
               </button>
             </div>
             <div class="dispatch-action-area" *ngIf="canCancel">
-              <button (click)="promptCancel()" class="btn-danger-outline" [disabled]="isCancelling">
+              <button (click)="promptCancel('cod')" class="btn-danger-outline" [disabled]="isCancelling">
                 Cancel COD Order
+              </button>
+            </div>
+            <div class="dispatch-action-area" *ngIf="canCancelRefund">
+              <button (click)="promptCancel('refund')" class="btn-danger-outline" [disabled]="isCancelling">
+                Cancel &amp; Refund
               </button>
             </div>
             <div class="dispatched-notice" *ngIf="detail.order.status === 'dispatched'">

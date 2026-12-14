@@ -583,6 +583,15 @@ export class AdminService {
     );
   }
 
+  /** Cancel a paid online order and refund the full amount through Cashfree. */
+  cancelAndRefundOrder(orderNumber: string, reason?: string): Observable<any> {
+    return this.http.post<any>(
+      `${this.api}/orders/${encodeURIComponent(orderNumber)}/cancel-refund`,
+      { reason: reason || undefined },
+      { withCredentials: true, headers: this.getCsrfHeaders() }
+    );
+  }
+
   getBusinessSettings(): Observable<{ success: boolean; fssaiLicenseNumber: string | null }> {
     return this.http.get<{ success: boolean; fssaiLicenseNumber: string | null }>(
       `${this.api}/settings/business`, { withCredentials: true });

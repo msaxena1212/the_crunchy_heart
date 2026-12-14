@@ -1,4 +1,4 @@
-import { cancelCodOrder } from '../services/order-cancellation.service.js';
+import { cancelCodOrder, cancelAndRefundOnlineOrder } from '../services/order-cancellation.service.js';
 import { query } from '../db/pool.js';
 import {
     verifyPassword,
@@ -363,6 +363,23 @@ export async function getPendingRefundsAdmin(req, res, next) {
             success: true,
             ...result,
         });
+    } catch (error) {
+        next(error);
+    }
+}
+
+/**
+ * Cancel a paid ONLINE order and refund it in full (admin) - allowed until dispatch.
+ */
+export async function cancelRefundOrderAdmin(req, res, next) {
+    try {
+        const { orderNumber } = req.params;
+        const result = await cancelAndRefundOnlineOrder({
+            orderNumber,
+            actor: req.admin,
+            reason: req.body?.reason,
+        });
+        return res.json({ success: true, message: `Order ${orderNumber} has been cancelled and its refund started.`, ...result });
     } catch (error) {
         next(error);
     }
