@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { getApiBaseUrl } from '../product.service';
 
@@ -280,13 +280,38 @@ export interface AdminProductDetailResponse {
   supplierHistory?: AdminSupplierBenchmark[];
 }
 
+export interface AdminProductMedia {
+  id: string;
+  url: string;
+  type: 'image' | 'video';
+  mimeType: string | null;
+  sizeBytes: number | null;
+  isPrimary: boolean;
+  sortOrder: number;
+  altText: string | null;
+}
+
+export interface AdminMediaLimits {
+  maxItems: number;
+  maxImageBytes: number;
+  maxVideoBytes: number;
+  maxTotalBytes: number;
+}
+
+export interface AdminProductMediaResponse {
+  success: boolean;
+  media: AdminProductMedia[];
+  totalBytes: number;
+  limits: AdminMediaLimits;
+}
+
 export interface AdminProductInput {
   name: string;
   shortDescription: string;
   description: string;
   isActive: boolean;
   isFeatured: boolean;
-  imageUrl: string | null;
+  imageUrl?: string | null;
   publicationStatus?: string;
   variety?: string | null;
   grade?: string | null;
@@ -616,6 +641,41 @@ export class AdminService {
       input,
       { withCredentials: true, headers: this.getCsrfHeaders() }
     );
+  }
+
+  /* ---------- Product media ---------- */
+
+  private mediaUrl(productId: string): string {
+    return `${this.api}/catalogue/products/${encodeURIComponent(productId)}/media`;
+  }
+
+  getProductMedia(productId: string): Observable<AdminProductMediaResponse> {
+    return this.http.get<AdminProductMediaResponse>(this.mediaUrl(productId), { withCredentials: true });
+  }
+
+  /** Sends the file as the raw request body, with upload progress events. */
+  uploadProductMedia(productId: string, file: File): Observable<HttpEvent<AdminProductMediaResponse>> {
+    const headers = this.getCsrfHeaders().set('Content-Type', file.type || 'application/octet-stream');
+    return this.http.post<AdminProductMediaResponse>(this.mediaUrl(productId), file, {
+      withCredentials: true,
+      headers,
+      reportProgress: true,
+      observe: 'events'
+    });
+  }
+
+  deleteProductMedia(productId: string, mediaId: string): Observable<AdminProductMediaResponse> {
+    return this.http.delete<AdminProductMediaResponse>(`${this.mediaUrl(productId)}/${encodeURIComponent(mediaId)}`, {
+      withCredentials: true,
+      headers: this.getCsrfHeaders()
+    });
+  }
+
+  reorderProductMedia(productId: string, ids: string[]): Observable<AdminProductMediaResponse> {
+    return this.http.put<AdminProductMediaResponse>(`${this.mediaUrl(productId)}/order`, { ids }, {
+      withCredentials: true,
+      headers: this.getCsrfHeaders()
+    });
   }
 
   setProductRatePerKg(productId: string, ratePerKg: number): Observable<AdminProductDetailResponse> {

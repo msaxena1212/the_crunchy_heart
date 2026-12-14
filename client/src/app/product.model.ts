@@ -28,6 +28,12 @@ export interface ProductSubcategory {
   slug: string;
 }
 
+export interface ProductMedia {
+  url: string;
+  type: 'image' | 'video';
+  alt?: string | null;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -38,6 +44,8 @@ export interface Product {
   featured: boolean;
   /** Primary product image (an assets/... path or https URL). Managed in the owner console. */
   imageUrl?: string | null;
+  /** Product page gallery (images and videos) in display order. Only sent on the product page. */
+  media?: ProductMedia[];
   /** Product family inside a category, e.g. Almonds or Whole Spices. */
   subcategory?: ProductSubcategory | null;
   category: ProductCategory;

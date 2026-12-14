@@ -104,7 +104,7 @@ export async function listProducts({ actor, search = '', limit = 100, category =
              LEFT JOIN subcategories sc ON sc.id = p.subcategory_id
              LEFT JOIN LATERAL (
                  SELECT pi.image_url FROM product_images pi
-                 WHERE pi.product_id = p.id AND pi.variant_id IS NULL
+                 WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.variant_id IS NULL
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1
              ) img ON TRUE
              LEFT JOIN product_variants v ON v.product_id = p.id
@@ -130,7 +130,7 @@ export async function listProducts({ actor, search = '', limit = 100, category =
              LEFT JOIN subcategories sc ON sc.id = p.subcategory_id
              LEFT JOIN LATERAL (
                  SELECT pi.image_url FROM product_images pi
-                 WHERE pi.product_id = p.id AND pi.variant_id IS NULL
+                 WHERE pi.product_id = p.id AND pi.media_type = 'image' AND pi.variant_id IS NULL
                  ORDER BY pi.is_primary DESC, pi.sort_order ASC LIMIT 1
              ) img ON TRUE
              LEFT JOIN product_variants v ON v.product_id = p.id

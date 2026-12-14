@@ -53,8 +53,24 @@
                         {{ selectedVariant.badge }}
                     </div>
 
-                    <img [src]="selectedImage" [alt]="product.name + ' - ' + variantLabel" class="product-main-image" />
+                    <img *ngIf="activeMedia.type === 'image'" [src]="activeMedia.url"
+                         [alt]="activeMedia.alt || (product.name + ' - ' + variantLabel)" class="product-main-image" />
+                    <video *ngIf="activeMedia.type === 'video'" [src]="activeMedia.url" class="product-main-image product-main-video"
+                           controls playsinline preload="metadata" [attr.aria-label]="product.name + ' video'"></video>
 
+                </div>
+
+                <div class="product-thumbs" *ngIf="gallery.length > 1" role="tablist" aria-label="Product photos and videos"
+                     (keydown)="onGalleryKeydown($event)">
+                    <button type="button" class="product-thumb" *ngFor="let item of gallery; let i = index"
+                            role="tab" [attr.aria-selected]="i === activeMediaIndex" [class.active]="i === activeMediaIndex"
+                            [attr.tabindex]="i === activeMediaIndex ? 0 : -1"
+                            [attr.aria-label]="(item.type === 'video' ? 'Video ' : 'Photo ') + (i + 1) + ' of ' + gallery.length"
+                            (click)="showMedia(i)">
+                        <img *ngIf="item.type === 'image'" [src]="item.url" alt="" loading="lazy" />
+                        <video *ngIf="item.type === 'video'" [src]="item.url" muted playsinline preload="metadata"></video>
+                        <span class="thumb-play" *ngIf="item.type === 'video'" aria-hidden="true">▶</span>
+                    </button>
                 </div>
 
                 <!-- Product trust points -->

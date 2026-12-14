@@ -22,6 +22,13 @@ import {
     importAdminCatalogueCsv,
 } from '../services/admin-catalogue.service.js';
 
+import {
+    listProductMedia,
+    uploadProductMedia,
+    deleteProductMedia,
+    reorderProductMedia,
+} from '../services/product-media.service.js';
+
 // Identity comes from the authenticated session (req.admin), never from the request body.
 const actorOf = req => req.admin;
 
@@ -70,3 +77,8 @@ export const postImportCatalogueCsv = handler(req =>
         dryRun: Boolean(req.body?.dryRun),
     })
 );
+
+export const getProductMedia = handler(req => listProductMedia({ actor: actorOf(req), productId: req.params.productId }));
+export const postProductMedia = handler(req => uploadProductMedia({ actor: actorOf(req), productId: req.params.productId, buffer: Buffer.isBuffer(req.body) ? req.body : null }));
+export const deleteProductMediaItem = handler(req => deleteProductMedia({ actor: actorOf(req), productId: req.params.productId, mediaId: req.params.mediaId }));
+export const putProductMediaOrder = handler(req => reorderProductMedia({ actor: actorOf(req), productId: req.params.productId, ids: req.body?.ids }));

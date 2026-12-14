@@ -21,6 +21,7 @@ export interface ProductDetail {
   brand: string;
   featured: boolean;
   imageUrl?: string | null;
+  media?: { url: string; type: 'image' | 'video'; alt?: string | null }[];
   subcategory?: { name: string; slug: string } | null;
 
   category: {
@@ -52,6 +53,21 @@ export function getApiBaseUrl(): string {
   }
   // Staging and any other host keep a same-origin /api proxy.
   return '/api';
+}
+
+/**
+ * Uploaded media is stored as /media/products/... . On the live site nginx serves it from the
+ * storefront's own domain; in local development it is served by the API on port 5000.
+ */
+export function resolveMediaUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  if (url.startsWith('/media/')) {
+    const base = getApiBaseUrl();
+    if (/^https?:\/\/localhost(:\d+)?\//.test(base)) {
+      return base.replace(/\/api\/?$/, '') + url;
+    }
+  }
+  return url;
 }
 
 /* =========================================================
@@ -185,7 +201,10 @@ export class ProductService {
               detail.featured,
 
             imageUrl:
-              detail.imageUrl ?? null,
+              resolveMediaUrl(detail.imageUrl),
+
+            media:
+              (detail.media ?? []).map(m => ({ ...m, url: resolveMediaUrl(m.url) ?? m.url })),
 
             subcategory:
               detail.subcategory ?? null,
