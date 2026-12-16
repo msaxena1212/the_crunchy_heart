@@ -93,6 +93,41 @@ At this point the daily task delivers posts to **Admin → Social → Needs revi
 After adding any of them: `sudo systemctl restart thecrunchyheart-api`. The Admin → Social page shows
 each account as connected once its settings are present.
 
+## 7. Approve from Telegram (optional)
+
+New posts arrive in Telegram with the image or the reel itself, which plays in the chat, plus buttons:
+**✅ Approve (next slot)**, **🚀 Post now** (asks you to confirm), **✏️ Edit caption** (reply with the new text)
+and **❌ Reject**. You also get a message when each post goes live or fails. The admin page keeps working,
+and both always show the same status. Every action is logged as "via telegram".
+
+1. In Telegram, message **@BotFather** → `/newbot` → pick a name, e.g. *Crunchy Heart Posts*, and a username
+   ending in `bot`. Copy the token it gives you. Don't paste it in chat.
+2. Open your new bot and send it **hi**. Anyone else who should approve sends it hi too.
+3. On the server, add to `/etc/thecrunchyheart/api.env`:
+   ```
+   TELEGRAM_BOT_TOKEN=the-token-from-botfather
+   TELEGRAM_WEBHOOK_SECRET=   # paste the output of: openssl rand -hex 32
+   ```
+4. Find your Telegram user id:
+   ```bash
+   cd /var/www/thecrunchyheart-api/current
+   sudo bash -c 'set -a; . /etc/thecrunchyheart/api.env; set +a; node src/scripts/telegram-setup.js whoami'
+   ```
+   It lists the id of everyone who said hi. Add them to api.env, each paired with their **admin
+   login email**:
+   ```
+   TELEGRAM_APPROVERS=123456789:you@yourmail.com
+   ```
+5. Connect the bot to the server and restart:
+   ```bash
+   sudo bash -c 'set -a; . /etc/thecrunchyheart/api.env; set +a; node src/scripts/telegram-setup.js webhook'
+   sudo systemctl restart thecrunchyheart-api
+   ```
+6. Test: send the bot any message. It should reply "Use the buttons under each post…". The next daily
+   run's posts will then arrive in Telegram. `telegram-setup.js status` shows any delivery errors.
+
+Only the listed Telegram accounts can act. Anyone else who messages the bot is told it's private, and that's all.
+
 ## Never
 - Never paste tokens into chat, git, or screenshots.
 - Never set `SOCIAL_INGEST_TOKEN` shorter than 32 characters. The server refuses it, and the daily task gets "401".

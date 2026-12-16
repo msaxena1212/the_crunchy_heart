@@ -39,6 +39,13 @@ const notFound = () => fail(404, 'NOT_FOUND', 'Post not found.');
 const COLUMNS = `id, platform, title, body, media_url, media_type, cover_url, alt_text, status, source, batch_id, brief,
     scheduled_for, approved_at, external_post_id, permalink, published_at, last_error, attempts, created_at, updated_at`;
 
+function notifyTelegram(fn, payload) {
+    // Loaded lazily: the Telegram module imports this one. Notification failures are logged only.
+    import('./telegram-approval.service.js')
+        .then(m => m[fn](payload))
+        .catch(err => console.error(`[social] Telegram ${fn} failed:`, err?.message || err));
+}
+
 export function toDraft(row) {
     return {
         id: row.id,
@@ -133,7 +140,9 @@ function assertPublishable(post) {
     if (post.platform === 'pinterest' && type === 'video') throw badRequest('Video pins are not supported yet. Use an image.');
 }
 
-const audit = (actorId, action, id, details) =>
+const audit = (actorId, action, id, details, via = 'admin') =>
+    auditRaw(actorId, action, id, { ...details, via });
+const auditRaw = (actorId, action, id, details) =>
     query(
         `INSERT INTO admin_audit_logs (admin_user_id, action, entity_type, entity_id, details)
          VALUES ($1, $2, 'social_post', $3, $4::jsonb)`,
@@ -234,7 +243,7 @@ export async function updateSocialDraft({ actor, draftId, input }) {
         [draftId, post.platform, post.title, post.body, post.mediaUrl, post.mediaType, post.coverUrl, post.altText]
     );
     if (!rows.length) throw fail(409, 'NOT_EDITABLE', 'Only drafts, posts in review, and failed posts can be edited.');
-    await audit(actor.id, 'social_post.draft_updated', draftId, { platform: post.platform });
+    await audit(actor.id, 'social_post.draft_updated', draftId, { platform: post.platform }, actor.via);
     return { draft: toDraft(rows[0]) };
 }
 
@@ -274,7 +283,7 @@ export async function approveSocialDraft({ actor, draftId, scheduledFor, now = f
         [draftId, when, actor.id]
     );
     if (!rows.length) throw fail(409, 'NOT_APPROVABLE', 'The post changed while you were approving it. Reload and retry.');
-    await audit(actor.id, 'social_post.approved', draftId, { platform: post.platform, scheduledFor: when.toISOString() });
+    await audit(actor.id, 'social_post.approved', draftId, { platform: post.platform, scheduledFor: when.toISOString() }, actor.via);
     return { draft: toDraft(rows[0]) };
 }
 
@@ -295,7 +304,7 @@ export async function rejectSocialDraft({ actor, draftId, reason }) {
         [draftId, reason ? String(reason).slice(0, 500) : null]
     );
     if (!rows.length) throw fail(409, 'NOT_REJECTABLE', 'This post is already publishing or published.');
-    await audit(actor.id, 'social_post.rejected', draftId, {});
+    await audit(actor.id, 'social_post.rejected', draftId, {}, actor.via);
     return { draft: toDraft(rows[0]) };
 }
 
@@ -359,6 +368,7 @@ export async function ingestSocialDrafts({ input }) {
             created.push(toDraft(rows[0]));
         }
         await client.query('COMMIT');
+        notifyTelegram('notifyNewDrafts', created);
         return { batchId, drafts: created };
     } catch (err) {
         await client.query('ROLLBACK').catch(() => {});
@@ -415,6 +425,7 @@ export async function runSocialPublishSweep({ limit = 3, adapters = PLATFORM_ADA
 
     let published = 0;
     let failed = 0;
+    const outcomes = [];
     for (const row of rows) {
         const post = toDraft(row);
         try {
@@ -428,13 +439,16 @@ export async function runSocialPublishSweep({ limit = 3, adapters = PLATFORM_ADA
                 [post.id, result?.id ? String(result.id) : null, result?.permalink || null]
             );
             published += 1;
+            outcomes.push({ ...post, status: 'published', permalink: result?.permalink || null });
         } catch (err) {
             await query(
                 `UPDATE social_post_drafts SET status = 'failed', last_error = $2, updated_at = NOW() WHERE id = $1`,
                 [post.id, String(err?.message || err).slice(0, 1000)]
             );
             failed += 1;
+            outcomes.push({ ...post, status: 'failed', lastError: String(err?.message || err).slice(0, 300) });
         }
     }
+    if (outcomes.length) notifyTelegram('notifyPublishResults', outcomes);
     return { claimed: rows.length, published, failed, interrupted: stuck.rowCount };
 }
