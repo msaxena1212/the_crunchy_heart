@@ -177,9 +177,9 @@ export class OrderConfirmationComponent implements OnInit {
         this.isRetrying = false;
         if (res.cashfree?.paymentSessionId) {
           try {
-            await this.checkoutService.launchCashfreePayment(res.cashfree.paymentSessionId);
+            await this.checkoutService.launchCashfreePayment(res.cashfree.paymentSessionId, (res.cashfree as any).mode);
           } catch (sdkError: any) {
-            this.retryErrorMessage = 'Could not launch payment gateway. Please refresh and try again.';
+            this.retryErrorMessage = 'We couldn\'t open the payment page just now. Your order is saved and no money has been taken. Please tap "Retry payment" again in a moment.';
           }
         } else {
           this.loadOrderData();

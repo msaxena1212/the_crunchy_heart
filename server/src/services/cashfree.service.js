@@ -10,6 +10,14 @@ const CASHFREE_PRODUCTION_URL =
     'https://api.cashfree.com';
 
 
+/**
+ * Mode the browser checkout must use. It must match the keys that created the
+ * payment session, or Cashfree rejects the session as invalid.
+ */
+export function getCheckoutMode() {
+    return env.cashfreeEnvironment === 'production' ? 'production' : 'sandbox';
+}
+
 export function getBaseUrl() {
     return env.cashfreeEnvironment === 'production'
         ? CASHFREE_PRODUCTION_URL

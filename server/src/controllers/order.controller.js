@@ -11,6 +11,7 @@ import {
 
 import {
     createCashfreeOrder,
+    getCheckoutMode,
 } from '../services/cashfree.service.js';
 
 import {
@@ -416,6 +417,8 @@ export async function createCheckoutOrder(
                     orderStatus:
                         savedCashfreeOrder.order_status ||
                         null,
+
+                    mode: getCheckoutMode(),
                 },
             });
         }
@@ -565,6 +568,7 @@ export async function createCheckoutOrder(
                         cashfreeOrder.payment_session_id,
                     orderStatus:
                         cashfreeOrder.order_status || null,
+                    mode: getCheckoutMode(),
                 },
             });
 

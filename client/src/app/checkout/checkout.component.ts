@@ -300,7 +300,7 @@ export class CheckoutComponent implements OnInit {
         if (res.cashfree?.paymentSessionId) {
           try {
             // Launch Cashfree SDK
-            await this.checkoutService.launchCashfreePayment(res.cashfree.paymentSessionId);
+            await this.checkoutService.launchCashfreePayment(res.cashfree.paymentSessionId, (res.cashfree as any).mode);
             // Clear active cart as gateway takes over
             this.cartService.clearCart();
           } catch (sdkError: any) {
