@@ -6,6 +6,7 @@ import {
     putProductMediaOrder,
 } from '../controllers/admin-modules.controller.js';
 import { MEDIA_LIMITS } from '../services/product-media.service.js';
+import { SOCIAL_MEDIA_LIMITS } from '../services/social-publishing.service.js';
 import {
     getDashboard,
     getProducts,
@@ -25,6 +26,10 @@ import {
     postSocialDraft,
     putSocialDraft,
     postPublishSocialDraft,
+    postApproveSocialDraft,
+    postRejectSocialDraft,
+    postUnscheduleSocialDraft,
+    postSocialMedia,
     getExportCatalogueCsv,
     postImportCatalogueCsv,
 } from '../controllers/admin-modules.controller.js';
@@ -70,5 +75,9 @@ router.get('/social/drafts', getSocialDrafts);
 router.post('/social/drafts', postSocialDraft);
 router.put('/social/drafts/:draftId', putSocialDraft);
 router.post('/social/drafts/:draftId/publish', postPublishSocialDraft);
+router.post('/social/drafts/:draftId/approve', postApproveSocialDraft);
+router.post('/social/drafts/:draftId/reject', postRejectSocialDraft);
+router.post('/social/drafts/:draftId/unschedule', postUnscheduleSocialDraft);
+router.post('/social/media', express.raw({ type: () => true, limit: SOCIAL_MEDIA_LIMITS.maxVideoBytes + 64 * 1024 }), postSocialMedia);
 
 export default router;

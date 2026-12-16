@@ -409,10 +409,13 @@ export interface IntegrationStatus { connected: boolean; missingConfig: string[]
 export interface AdminIntegrationsResponse {
   success: boolean;
   analytics: IntegrationStatus;
-  socialAccounts: Record<'instagram' | 'tiktok' | 'youtube' | 'pinterest', IntegrationStatus>;
+  socialAccounts: Record<SocialPlatform, SocialAccountStatus>;
 }
 
-export type SocialPlatform = 'instagram' | 'tiktok' | 'youtube' | 'pinterest';
+export type SocialPlatform = 'instagram' | 'facebook' | 'x' | 'pinterest' | 'tiktok' | 'youtube';
+export type SocialStatus = 'draft' | 'review' | 'approved' | 'publishing' | 'published' | 'failed' | 'rejected' | 'scheduled';
+
+export interface SocialAccountStatus extends IntegrationStatus { supported?: boolean; }
 
 export interface SocialDraft {
   id: string;
@@ -420,19 +423,41 @@ export interface SocialDraft {
   title: string;
   body: string;
   mediaUrl: string | null;
-  status: 'draft' | 'scheduled' | 'published' | 'failed';
+  mediaType: 'image' | 'video' | null;
+  coverUrl: string | null;
+  altText: string | null;
+  status: SocialStatus;
+  source: 'manual' | 'claude';
+  batchId: string | null;
+  brief: Record<string, unknown> | null;
+  scheduledFor: string | null;
+  approvedAt: string | null;
+  externalPostId: string | null;
+  permalink: string | null;
+  publishedAt: string | null;
+  lastError: string | null;
+  attempts: number;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface AdminSocialDraftsResponse { success: boolean; drafts: SocialDraft[]; }
+export interface AdminSocialDraftsResponse {
+  success: boolean;
+  drafts: SocialDraft[];
+  counts?: Partial<Record<SocialStatus, number>>;
+  slots?: string[];
+}
 
 export interface SocialDraftInput {
   platform: SocialPlatform;
   title: string;
   body: string;
   mediaUrl?: string | null;
+  coverUrl?: string | null;
+  altText?: string | null;
 }
+
+export interface SocialMediaUpload { url: string; type: 'image' | 'video'; mime: string; sizeBytes: number; }
 
 export interface PaymentAttemptActionResult {
   success: boolean;
@@ -578,6 +603,15 @@ export class AdminService {
   cancelCodOrder(orderNumber: string, reason?: string): Observable<any> {
     return this.http.post<any>(
       `${this.api}/orders/${encodeURIComponent(orderNumber)}/cancel`,
+      { reason: reason || undefined },
+      { withCredentials: true, headers: this.getCsrfHeaders() }
+    );
+  }
+
+  /** Cancel a paid online order and refund the full amount through Cashfree. */
+  cancelAndRefundOrder(orderNumber: string, reason?: string): Observable<any> {
+    return this.http.post<any>(
+      `${this.api}/orders/${encodeURIComponent(orderNumber)}/cancel-refund`,
       { reason: reason || undefined },
       { withCredentials: true, headers: this.getCsrfHeaders() }
     );
@@ -739,9 +773,10 @@ export class AdminService {
     return this.http.get<AdminIntegrationsResponse>(`${this.api}/integrations`, { withCredentials: true });
   }
 
-  getSocialDrafts(platform?: string): Observable<AdminSocialDraftsResponse> {
+  getSocialDrafts(platform?: string, status?: string): Observable<AdminSocialDraftsResponse> {
     let httpParams = new HttpParams();
     if (platform) httpParams = httpParams.set('platform', platform);
+    if (status) httpParams = httpParams.set('status', status);
     return this.http.get<AdminSocialDraftsResponse>(`${this.api}/social/drafts`, { withCredentials: true, params: httpParams });
   }
 
@@ -757,9 +792,33 @@ export class AdminService {
     );
   }
 
-  publishSocialDraft(draftId: string): Observable<any> {
-    return this.http.post<any>(
-      `${this.api}/social/drafts/${encodeURIComponent(draftId)}/publish`, {}, { withCredentials: true, headers: this.getCsrfHeaders() }
+  /** Approve for immediate publishing (the worker posts it within about a minute). */
+  publishSocialDraft(draftId: string): Observable<{ success: boolean; draft: SocialDraft }> {
+    return this.socialAction(draftId, 'publish', {});
+  }
+
+  /** Approve for a time (ISO). Without one, the server picks the next free posting slot. */
+  approveSocialDraft(draftId: string, scheduledFor?: string | null): Observable<{ success: boolean; draft: SocialDraft }> {
+    return this.socialAction(draftId, 'approve', scheduledFor ? { scheduledFor } : {});
+  }
+
+  rejectSocialDraft(draftId: string, reason?: string): Observable<{ success: boolean; draft: SocialDraft }> {
+    return this.socialAction(draftId, 'reject', reason ? { reason } : {});
+  }
+
+  unscheduleSocialDraft(draftId: string): Observable<{ success: boolean; draft: SocialDraft }> {
+    return this.socialAction(draftId, 'unschedule', {});
+  }
+
+  uploadSocialMedia(file: Blob): Observable<{ success: boolean; media: SocialMediaUpload }> {
+    return this.http.post<{ success: boolean; media: SocialMediaUpload }>(
+      `${this.api}/social/media`, file, { withCredentials: true, headers: this.getCsrfHeaders() }
+    );
+  }
+
+  private socialAction(draftId: string, action: string, body: object): Observable<{ success: boolean; draft: SocialDraft }> {
+    return this.http.post<{ success: boolean; draft: SocialDraft }>(
+      `${this.api}/social/drafts/${encodeURIComponent(draftId)}/${action}`, body, { withCredentials: true, headers: this.getCsrfHeaders() }
     );
   }
 

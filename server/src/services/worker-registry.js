@@ -22,6 +22,7 @@ export const WORKER_FLAGS = Object.freeze({
     refund_sweep: 'REFUND_WORKER_ENABLED',
     operational_alerts: 'OPS_ALERTS_ENABLED',
     inventory_hold_expiry: 'INVENTORY_HOLD_WORKER_ENABLED',
+    social_publish: 'SOCIAL_PUBLISH_WORKER_ENABLED',
 });
 
 export const DEFAULT_WORKER_INTERVAL_MS = 60 * 1000;

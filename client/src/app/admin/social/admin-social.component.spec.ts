@@ -4,33 +4,23 @@ import { signal } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminService } from '../admin.service';
-import { AdminSocialComponent } from './admin-social.component';
+import { AdminSocialComponent, fromIstInput, toIstInput } from './admin-social.component';
 
-const DRAFT = {
-  id: 'draft-1',
-  platform: 'instagram',
-  title: 'Launch',
-  body: 'Crunchy and light.',
-  mediaUrl: null,
-  status: 'draft',
-  createdAt: '2026-11-02T08:00:00Z',
-  updatedAt: '2026-11-02T08:00:00Z',
+const base = {
+  mediaType: 'image', coverUrl: null, altText: null, source: 'claude', batchId: 'b1', brief: { idea: 'Evening chai' },
+  scheduledFor: null, approvedAt: null, externalPostId: null, permalink: null, publishedAt: null, lastError: null, attempts: 0,
+  createdAt: '2026-11-02T08:00:00Z', updatedAt: '2026-11-02T08:00:00Z',
 };
+const REVIEW = { ...base, id: 'r1', platform: 'instagram', title: 'Chai', body: 'Evening chai deserves a crunch.', mediaUrl: 'https://api.example.test/media/social/a.jpg', status: 'review' };
+const SCHEDULED = { ...base, id: 's1', platform: 'x', title: 'Movie', body: 'Movie night.', mediaUrl: null, mediaType: null, status: 'approved', scheduledFor: '2026-11-03T13:30:00Z' };
+const FAILED = { ...base, id: 'f1', platform: 'facebook', title: 'Oops', body: 'Retry me', mediaUrl: null, mediaType: null, status: 'failed', lastError: 'Meta: token expired' };
 
 function integrations(connected: Record<string, boolean>) {
-  const status = (name: string) => ({
-    connected: !!connected[name],
-    missingConfig: connected[name] ? [] : [`${name.toUpperCase()}_ACCESS_TOKEN`],
-  });
+  const names = ['instagram', 'facebook', 'x', 'pinterest', 'tiktok', 'youtube'];
   return {
     success: true,
     analytics: { connected: false, missingConfig: ['GA_PROPERTY_ID'] },
-    socialAccounts: {
-      instagram: status('instagram'),
-      tiktok: status('tiktok'),
-      youtube: status('youtube'),
-      pinterest: status('pinterest'),
-    },
+    socialAccounts: Object.fromEntries(names.map(n => [n, { connected: !!connected[n], missingConfig: connected[n] ? [] : [`${n.toUpperCase()}_TOKEN`] }])),
   };
 }
 
@@ -40,17 +30,21 @@ describe('AdminSocialComponent', () => {
   let component: AdminSocialComponent;
 
   const el = (): HTMLElement => fixture.nativeElement as HTMLElement;
-  const publishButton = (): HTMLButtonElement | undefined =>
-    Array.from(el().querySelectorAll('button')).find(b => b.textContent?.trim() === 'Publish') as HTMLButtonElement | undefined;
+  const button = (label: string): HTMLButtonElement | undefined =>
+    Array.from(el().querySelectorAll('button')).find(b => b.textContent?.trim().startsWith(label)) as HTMLButtonElement | undefined;
 
   beforeEach(async () => {
     service = {
       currentAdmin: signal(null),
-      getIntegrations: vi.fn(() => of(integrations({}))),
-      getSocialDrafts: vi.fn(() => of({ success: true, drafts: [DRAFT] })),
-      createSocialDraft: vi.fn(() => of({ success: true, draft: DRAFT })),
-      updateSocialDraft: vi.fn(() => of({ success: true, draft: DRAFT })),
-      publishSocialDraft: vi.fn(() => of({ success: true })),
+      getIntegrations: vi.fn(() => of(integrations({ instagram: true }))),
+      getSocialDrafts: vi.fn(() => of({ success: true, drafts: [REVIEW, SCHEDULED, FAILED], slots: ['09:00', '13:00', '19:00'] })),
+      createSocialDraft: vi.fn(() => of({ success: true, draft: REVIEW })),
+      updateSocialDraft: vi.fn(() => of({ success: true, draft: REVIEW })),
+      approveSocialDraft: vi.fn(() => of({ success: true, draft: REVIEW })),
+      publishSocialDraft: vi.fn(() => of({ success: true, draft: REVIEW })),
+      rejectSocialDraft: vi.fn(() => of({ success: true, draft: REVIEW })),
+      unscheduleSocialDraft: vi.fn(() => of({ success: true, draft: SCHEDULED })),
+      uploadSocialMedia: vi.fn(() => of({ success: true, media: { url: 'https://api.example.test/media/social/n.jpg', type: 'image' } })),
     };
     await TestBed.configureTestingModule({
       imports: [AdminSocialComponent],
@@ -61,64 +55,87 @@ describe('AdminSocialComponent', () => {
     fixture.detectChanges();
   });
 
-  it('keeps Publish disabled while the platform account is not connected', () => {
-    expect(component.canPublish).toBe(false);
-    expect(publishButton()?.disabled).toBe(true);
-    expect(el().textContent).toContain('INSTAGRAM_ACCESS_TOKEN is missing');
+  it('opens on Needs review with review and failed posts, and counts each view', () => {
+    expect(component.drafts.map(d => d.id)).toEqual(['r1', 'f1']);
+    expect(component.countFor('scheduled')).toBe(1);
+    expect(el().textContent).toContain('Meta: token expired');
+    expect(el().querySelector('img')?.getAttribute('src')).toContain('/media/social/a.jpg');
   });
 
-  it('refuses a publish click when the account is not connected, so nothing is sent', () => {
-    component.publish(DRAFT as any);
+  it('approves for the next free slot when no time is chosen', () => {
+    component.approve(REVIEW as any);
+    expect(service.approveSocialDraft).toHaveBeenCalledWith('r1', null);
+  });
+
+  it('approves for the chosen India time', () => {
+    component.edits['r1'].when = '2026-11-05T19:00';
+    component.approve(REVIEW as any);
+    expect(service.approveSocialDraft).toHaveBeenCalledWith('r1', '2026-11-05T13:30:00.000Z');
+  });
+
+  it('refuses to approve with unsaved caption edits', () => {
+    component.edits['r1'].body = 'Changed';
+    component.approve(REVIEW as any);
+    expect(service.approveSocialDraft).not.toHaveBeenCalled();
+    expect(component.errorMessage).toContain('Save your caption');
+  });
+
+  it('saves caption edits through the update call, keeping the media', () => {
+    component.edits['r1'].body = 'New caption';
+    component.saveEdit(REVIEW as any);
+    expect(service.updateSocialDraft).toHaveBeenCalledWith('r1', expect.objectContaining({ body: 'New caption', mediaUrl: REVIEW.mediaUrl }));
+  });
+
+  it('disables approval for a platform that is not connected', () => {
+    // FAILED is a Facebook post; Facebook is not connected in this fixture.
+    const cards = Array.from(el().querySelectorAll('.post-card'));
+    const fbCard = cards.find(c => c.textContent?.includes('token expired')) as HTMLElement;
+    const approve = Array.from(fbCard.querySelectorAll('button')).find(b => b.textContent?.includes('Approve')) as HTMLButtonElement;
+    expect(approve.disabled).toBe(true);
+    expect(fbCard.textContent).toContain('Connect Facebook to approve');
+  });
+
+  it('publishes now only after confirmation', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValueOnce(false);
+    component.publishNow(REVIEW as any);
     expect(service.publishSocialDraft).not.toHaveBeenCalled();
+    confirmSpy.mockReturnValueOnce(true);
+    component.publishNow(REVIEW as any);
+    expect(service.publishSocialDraft).toHaveBeenCalledWith('r1');
   });
 
-  it('enables Publish only when the account is connected, and still reports the server refusal', () => {
-    service.getIntegrations.mockReturnValue(of(integrations({ instagram: true })));
-    component.loadIntegrations();
+  it('shows scheduled posts read-only with Unschedule', () => {
+    component.view = 'scheduled';
     fixture.detectChanges();
-    expect(publishButton()?.disabled).toBe(false);
+    expect(el().textContent).toContain('Movie night.');
+    button('Unschedule')!.click();
+    expect(service.unscheduleSocialDraft).toHaveBeenCalledWith('s1');
+  });
 
-    service.publishSocialDraft.mockReturnValueOnce(throwError(() => ({ status: 409, error: { message: 'Publishing is not available in this build yet. The draft is saved.' } })));
-    component.publish(DRAFT as any);
+  it('reports a server refusal', () => {
+    service.approveSocialDraft.mockReturnValueOnce(throwError(() => ({ status: 409, error: { message: 'Instagram only accepts JPEG images.' } })));
+    component.approve(REVIEW as any);
     fixture.detectChanges();
-    expect(el().querySelector('[role="alert"]')?.textContent).toContain('Publishing is not available');
-  });
-
-  it('shows the drafts for the selected platform', () => {
-    expect(el().textContent).toContain('Launch');
-    component.selectPlatform('tiktok');
-    expect(service.getSocialDrafts).toHaveBeenLastCalledWith('tiktok');
-  });
-
-  it('does not allow a media link that is not https', () => {
-    component.form = { title: 'T', body: 'B', mediaUrl: 'http://example.test/a.jpg' };
-    expect(component.formValid).toBe(false);
-    component.form = { title: 'T', body: 'B', mediaUrl: 'https://example.test/a.jpg' };
-    expect(component.formValid).toBe(true);
-  });
-
-  it('saves a new draft once, and states it has not been published', () => {
-    component.form = { title: 'New', body: 'Body text', mediaUrl: '' };
-    component.save();
-    component.save();
-    expect(service.createSocialDraft).toHaveBeenCalledTimes(1);
-    expect(service.createSocialDraft).toHaveBeenCalledWith({ platform: 'instagram', title: 'New', body: 'Body text', mediaUrl: null });
-    expect(component.infoMessage).toContain('has not been published');
-  });
-
-  it('edits an existing draft through the update call', () => {
-    component.edit(DRAFT as any);
-    component.form.body = 'Updated text';
-    component.save();
-    expect(service.updateSocialDraft).toHaveBeenCalledWith('draft-1', expect.objectContaining({ body: 'Updated text' }));
+    expect(el().querySelector('[role="alert"]')?.textContent).toContain('JPEG');
   });
 
   it('sends the operator to login on 403', () => {
-    const router = TestBed.inject(Router);
-    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
-    service.createSocialDraft.mockReturnValueOnce(throwError(() => ({ status: 403, error: {} })));
-    component.form = { title: 'T', body: 'B', mediaUrl: '' };
-    component.save();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    service.rejectSocialDraft.mockReturnValueOnce(throwError(() => ({ status: 403, error: {} })));
+    component.reject(REVIEW as any);
     expect(navigate).toHaveBeenCalledWith(['/admin/login']);
+  });
+
+  it('creates a manual draft with uploaded media', () => {
+    component.onFile({ target: { files: [new Blob(['x'], { type: 'image/jpeg' })] } } as any);
+    component.newPost = { ...component.newPost, title: 'Hand made', body: 'Caption' };
+    component.createPost();
+    expect(service.createSocialDraft).toHaveBeenCalledWith(expect.objectContaining({ title: 'Hand made', mediaUrl: 'https://api.example.test/media/social/n.jpg' }));
+  });
+
+  it('converts between ISO and India-time inputs', () => {
+    expect(toIstInput('2026-11-03T13:30:00Z')).toBe('2026-11-03T19:00');
+    expect(fromIstInput('2026-11-03T19:00')).toBe('2026-11-03T13:30:00.000Z');
+    expect(fromIstInput('')).toBeNull();
   });
 });

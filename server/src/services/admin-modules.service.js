@@ -10,20 +10,18 @@ import { assertActiveAdmin } from './admin-refund.service.js';
 |--------------------------------------------------------------------------
 | Read endpoints return identifiers, names, counts, and statuses. Credentials are never returned:
 | integration status reports which configuration NAMES are present, never their values.
-| Social posts are drafts only. Publishing is not implemented, and an account must be connected
-| before the platform is reported as ready.
+| Social posts: see social-publishing.service.js (review -> approve -> scheduled publish).
 |--------------------------------------------------------------------------
 */
 
-export const SOCIAL_PLATFORMS = Object.freeze(['instagram', 'tiktok', 'youtube', 'pinterest']);
+import { SOCIAL_PLATFORMS } from './social-publishing.service.js';
+import { platformStatus } from './social-platforms.js';
+
+export { SOCIAL_PLATFORMS };
 
 // Environment names each integration needs. Only presence is reported.
 const INTEGRATION_ENV = Object.freeze({
     analytics: ['GA_PROPERTY_ID', 'GOOGLE_APPLICATION_CREDENTIALS'],
-    instagram: ['INSTAGRAM_ACCESS_TOKEN', 'INSTAGRAM_BUSINESS_ACCOUNT_ID'],
-    tiktok: ['TIKTOK_ACCESS_TOKEN'],
-    youtube: ['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET', 'YOUTUBE_REFRESH_TOKEN'],
-    pinterest: ['PINTEREST_ACCESS_TOKEN'],
 });
 
 function integrationStatus(names) {
@@ -365,120 +363,19 @@ export async function integrationsStatus({ actor }) {
     return {
         analytics: integrationStatus(INTEGRATION_ENV.analytics),
         socialAccounts: Object.fromEntries(
-            SOCIAL_PLATFORMS.map(platform => [platform, integrationStatus(INTEGRATION_ENV[platform])])
+            SOCIAL_PLATFORMS.map(platform => [platform, platformStatus(platform)])
         ),
     };
 }
 
-const POST_LIMITS = { title: 200, body: 2200 };
-
-function validatePostInput(input) {
-    const errors = [];
-    const platform = String(input.platform || '').toLowerCase();
-    if (!SOCIAL_PLATFORMS.includes(platform)) errors.push('platform must be one of: ' + SOCIAL_PLATFORMS.join(', '));
-    const title = String(input.title || '').trim();
-    if (!title || title.length > POST_LIMITS.title) errors.push(`title is required (max ${POST_LIMITS.title} characters)`);
-    const body = String(input.body || '').trim();
-    if (!body || body.length > POST_LIMITS.body) errors.push(`body is required (max ${POST_LIMITS.body} characters)`);
-    let mediaUrl = null;
-    if (input.mediaUrl) {
-        try {
-            const url = new URL(String(input.mediaUrl));
-            if (url.protocol !== 'https:') errors.push('mediaUrl must use https');
-            mediaUrl = url.toString();
-        } catch {
-            errors.push('mediaUrl must be a valid URL');
-        }
-    }
-    if (errors.length) {
-        throw Object.assign(new Error(errors.join('; ')), { statusCode: 400, code: 'VALIDATION' });
-    }
-    return { platform, title, body, mediaUrl };
-}
-
-// Maps a social_post_drafts row to the camelCase shape the console reads.
-function toDraft(row) {
-    return {
-        id: row.id,
-        platform: row.platform,
-        title: row.title,
-        body: row.body,
-        mediaUrl: row.media_url,
-        status: row.status,
-        createdAt: row.created_at,
-        updatedAt: row.updated_at,
-    };
-}
-
-export async function listSocialDrafts({ actor, platform }) {
-    await assertActiveAdmin(actor);
-    const filter = platform ? String(platform).toLowerCase() : null;
-    const result = await query(
-        `SELECT id, platform, title, body, media_url, status, created_at, updated_at
-         FROM social_post_drafts
-         WHERE ($1::text IS NULL OR platform = $1)
-         ORDER BY updated_at DESC
-         LIMIT 200`,
-        [filter]
-    );
-    return {
-        drafts: result.rows.map(toDraft),
-    };
-}
-
-export async function createSocialDraft({ actor, input }) {
-    await assertActiveAdmin(actor);
-    const post = validatePostInput(input);
-    const result = await query(
-        `INSERT INTO social_post_drafts (platform, title, body, media_url, status, created_by)
-         VALUES ($1, $2, $3, $4, 'draft', $5)
-         RETURNING id, platform, title, body, media_url, status, created_at, updated_at`,
-        [post.platform, post.title, post.body, post.mediaUrl, actor.id]
-    );
-    await query(
-        `INSERT INTO admin_audit_logs (admin_user_id, action, entity_type, entity_id, details)
-         VALUES ($1, 'social_post.draft_created', 'social_post', $2, $3::jsonb)`,
-        [actor.id, String(result.rows[0].id), JSON.stringify({ platform: post.platform })]
-    );
-    return { draft: toDraft(result.rows[0]) };
-}
-
-export async function updateSocialDraft({ actor, draftId, input }) {
-    await assertActiveAdmin(actor);
-    const post = validatePostInput(input);
-    const updated = await query(
-        `UPDATE social_post_drafts
-         SET platform = $2, title = $3, body = $4, media_url = $5, updated_at = NOW()
-         WHERE id = $1 AND status = 'draft'
-         RETURNING id, platform, title, body, media_url, status, created_at, updated_at`,
-        [draftId, post.platform, post.title, post.body, post.mediaUrl]
-    );
-    if (!updated.rows.length) {
-        throw Object.assign(new Error('Draft not found, or it is no longer a draft.'), { statusCode: 404, code: 'NOT_FOUND' });
-    }
-    await query(
-        `INSERT INTO admin_audit_logs (admin_user_id, action, entity_type, entity_id, details)
-         VALUES ($1, 'social_post.draft_updated', 'social_post', $2, $3::jsonb)`,
-        [actor.id, String(draftId), JSON.stringify({ platform: post.platform })]
-    );
-    return { draft: toDraft(updated.rows[0]) };
-}
-
-/*
- * Publishing is not implemented in this build. The request is refused for every platform, and the
- * reason says whether the account is connected, so the operator knows what is missing.
- */
-export async function publishSocialDraft({ actor, draftId }) {
-    await assertActiveAdmin(actor);
-    const draft = await query(`SELECT platform FROM social_post_drafts WHERE id = $1`, [draftId]);
-    if (!draft.rows.length) {
-        throw Object.assign(new Error('Draft not found.'), { statusCode: 404, code: 'NOT_FOUND' });
-    }
-    const status = integrationStatus(INTEGRATION_ENV[draft.rows[0].platform]);
-    throw Object.assign(
-        new Error(status.connected
-            ? 'Publishing is not available in this build yet. The draft is saved.'
-            : `Publishing is disabled until the ${draft.rows[0].platform} account is connected. Missing configuration: ${status.missingConfig.join(', ')}.`),
-        { statusCode: 409, code: 'PUBLISHING_UNAVAILABLE' }
-    );
-}
+// Social drafts, approval and publishing live in social-publishing.service.js.
+export {
+    listSocialDrafts,
+    createSocialDraft,
+    updateSocialDraft,
+    publishSocialDraft,
+    approveSocialDraft,
+    rejectSocialDraft,
+    unscheduleSocialDraft,
+    uploadSocialMediaAdmin,
+} from './social-publishing.service.js';

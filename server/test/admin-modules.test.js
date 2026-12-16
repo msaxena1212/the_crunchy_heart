@@ -167,16 +167,16 @@ describe('Admin modules', () => {
         assert.equal(updated.draft.platform, 'pinterest');
     });
 
-    test('9. Publishing is refused with no provider call, and names the missing configuration', async () => {
+    test('9. Approval is refused with no provider call, and names the missing configuration', async () => {
         const admin = await createAdmin();
-        const created = await modules.createSocialDraft({ actor: admin, input: { platform: 'tiktok', title: 'Clip', body: 'Short clip caption.' } });
+        const created = await modules.createSocialDraft({ actor: admin, input: { platform: 'x', title: 'Clip', body: 'Short caption.' } });
         fixtureDraftIds.push(created.draft.id);
 
         await assert.rejects(
             () => modules.publishSocialDraft({ actor: admin, draftId: created.draft.id }),
-            err => err.code === 'PUBLISHING_UNAVAILABLE' && err.statusCode === 409 && /TIKTOK_ACCESS_TOKEN/.test(err.message)
+            err => err.code === 'ACCOUNT_NOT_CONNECTED' && err.statusCode === 409 && /X_API_KEY/.test(err.message)
         );
         const row = await query(`SELECT status FROM social_post_drafts WHERE id = $1`, [created.draft.id]);
-        assert.equal(row.rows[0].status, 'draft', 'the draft is not marked published');
+        assert.equal(row.rows[0].status, 'draft', 'the draft is not approved or published');
     });
 });

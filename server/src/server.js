@@ -6,6 +6,7 @@ import orderRoutes from './routes/order.routes.js';
 import paymentRoutes from './routes/payment.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import customerAuthRoutes from './routes/customer-auth.routes.js';
+import socialIngestRoutes from './routes/social-ingest.routes.js';
 import { cashfreeWebhook } from './controllers/payment.controller.js';
 import { securityHeadersMiddleware, createIpRateLimiter } from './middleware/security.js';
 import { query } from './db/pool.js';
@@ -204,6 +205,8 @@ app.use('/api/checkout', checkoutRateLimiter, checkoutRoutes);
 app.use('/api/orders', ordersRateLimiter, orderRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+// Claude social generation routine: media upload + review drafts only (token auth, rate limited).
+app.use('/api/social/ingest', createIpRateLimiter({ windowMs: 60 * 1000, maxRequests: 60, code: 'SOCIAL_INGEST_RATE_LIMIT' }), socialIngestRoutes);
 // Only OTP send/verify is brute-forceable; session checks (/me), orders and cancel are not limited here.
 app.use('/api/auth/customer/otp', customerAuthRateLimiter);
 app.use('/api/auth/customer', customerAuthRoutes);

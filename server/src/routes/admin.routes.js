@@ -11,6 +11,7 @@ import {
     getOrderAdmin,
     dispatchOrderAdmin,
     cancelOrderAdmin,
+    cancelRefundOrderAdmin,
     getPendingRefundsAdmin,
 } from '../controllers/admin.controller.js';
 
@@ -30,6 +31,7 @@ router.get('/orders', getOrdersAdmin);
 router.get('/orders/:orderNumber', getOrderAdmin);
 router.post('/orders/:orderNumber/dispatch', dispatchOrderAdmin);
 router.post('/orders/:orderNumber/cancel', cancelOrderAdmin);
+router.post('/orders/:orderNumber/cancel-refund', cancelRefundOrderAdmin);
 
 // Refund exception reviews (read-only)
 router.get('/refunds/pending', getPendingRefundsAdmin);
