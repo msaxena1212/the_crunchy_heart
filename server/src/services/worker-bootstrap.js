@@ -34,6 +34,10 @@ export function parseAlertIntervalMs(raw) {
 export function startConfiguredWorkers({ env = process.env, intervalMs } = {}) {
     const started = [];
     const interval = Number(intervalMs || env.WORKER_INTERVAL_MS || 60000);
+    // Hold expiry and social publishing default to every minute. On Neon, any query keeps the
+    // compute awake, so production sets these longer to let the database scale to zero.
+    const holdInterval = Number(intervalMs || env.INVENTORY_HOLD_INTERVAL_MS || 60000);
+    const socialInterval = Number(intervalMs || env.SOCIAL_PUBLISH_INTERVAL_MS || 60000);
     // Alerts use their own interval so changing it never changes provider lookup frequency.
     const alertInterval = intervalMs ? Number(intervalMs) : parseAlertIntervalMs(env.OPS_ALERTS_INTERVAL_MS);
 
@@ -75,7 +79,7 @@ export function startConfiguredWorkers({ env = process.env, intervalMs } = {}) {
     if (workerEnabled('inventory_hold_expiry', env)) {
         startWorker({
             name: 'inventory_hold_expiry',
-            intervalMs: 60 * 1000, // Sweep every 60 seconds
+            intervalMs: holdInterval,
             run: async () => {
                 const sessions = await expireOverdueHolds();
                 const orders = await runInventoryHoldExpirySweep();
@@ -87,7 +91,7 @@ export function startConfiguredWorkers({ env = process.env, intervalMs } = {}) {
 
     if (workerEnabled('social_publish', env)) {
         // Publishes only posts an administrator approved, once their scheduled time arrives.
-        startWorker({ name: 'social_publish', intervalMs: 60 * 1000, run: () => runSocialPublishSweep({ limit: 3, e: env }) });
+        startWorker({ name: 'social_publish', intervalMs: socialInterval, run: () => runSocialPublishSweep({ limit: 3, e: env }) });
         started.push('social_publish');
     }
 
