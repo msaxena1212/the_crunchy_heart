@@ -200,6 +200,8 @@ export interface PaymentStatusResponse {
   orderId: string;
   orderNumber: string;
   status: string;
+  settled?: boolean;
+  gatewayPending?: boolean;
   latestAttempt: {
     providerOrderId: string;
     gatewayStatus: string;

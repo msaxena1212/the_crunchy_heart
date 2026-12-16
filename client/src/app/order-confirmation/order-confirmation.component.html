@@ -200,6 +200,11 @@
           <div class="info-card actions-card">
             <h2>Order Actions</h2>
 
+            <p *ngIf="isCheckingPayment" class="payment-checking" role="status" aria-live="polite">
+              <span class="spinner-small"></span> Checking your payment with the bank. This page updates on its own.
+            </p>
+            <p *ngIf="cancelSuccessMessage" class="payment-checking" role="status">{{ cancelSuccessMessage }}</p>
+
             <!-- RETRY PAYMENT BUTTON (WHEN ELIGIBLE) -->
             <div *ngIf="orderDetails.canRetry" class="retry-wrap">
               <p class="retry-hint">Your payment has not yet been completed. You can safely complete it now:</p>
@@ -215,13 +220,14 @@
               </button>
             </div>
 
-            <!-- CANCEL COD ORDER (until dispatched) -->
+            <!-- CANCEL ORDER (until dispatched; paid online orders are refunded) -->
             <div *ngIf="canCancelOrder()" class="cancel-wrap">
               <button *ngIf="!showCancelConfirm" type="button" class="secondary-btn cancel-order-btn" (click)="showCancelConfirm = true">
                 Cancel this order
               </button>
               <div *ngIf="showCancelConfirm" class="cancel-confirm" role="alertdialog" aria-live="polite">
                 <p>Cancel order <strong>{{ orderDetails.order.orderNumber }}</strong>? You can cancel until it is dispatched.</p>
+                <p *ngIf="isPaidOnline()" class="cancel-refund-note">You paid online, so the full ₹{{ orderDetails.order.totalAmount | number:'1.0-2' }} will be refunded to your original payment method (usually 5–7 working days).</p>
                 <div class="cancel-confirm-actions">
                   <button type="button" class="secondary-btn" [disabled]="isCancelling" (click)="showCancelConfirm = false">Keep order</button>
                   <button type="button" class="primary-btn danger-btn" [disabled]="isCancelling" (click)="onCancelOrder()">

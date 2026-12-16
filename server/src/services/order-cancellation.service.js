@@ -226,3 +226,114 @@ export async function cancelAndRefundOnlineOrder({ orderNumber, actor, reason = 
         alreadyCancelled: false,
     };
 }
+
+/*
+|--------------------------------------------------------------------------
+| Customer: cancel any order before it ships
+|--------------------------------------------------------------------------
+| - COD: as cancelCodOrder.
+| - ONLINE, unpaid: Cashfree is asked first. A payment that went through is
+|   settled (then refunded below); one still in flight blocks the cancel so
+|   money is never taken for a cancelled order. Otherwise the order is
+|   cancelled and its stock released; retries are refused for cancelled orders.
+| - ONLINE, paid: the order is cancelled, stock released, and a full refund
+|   intent is recorded for the admin to approve in Refunds.
+*/
+export async function cancelOrderByCustomer({ orderNumber, reason = null, authorize }) {
+    if (!orderNumber || typeof orderNumber !== 'string') {
+        throw fail(400, 'ORDER_NUMBER_REQUIRED', 'A valid order number is required.');
+    }
+    const cleanReason = reason ? String(reason).trim().slice(0, 300) : null;
+    const { query } = await import('../db/pool.js');
+
+    const found = await query(
+        `SELECT id, order_number, status, payment_status, payment_method, phone, customer_id
+         FROM orders WHERE order_number = $1`,
+        [orderNumber.trim()]
+    );
+    if (!found.rows.length) throw fail(404, 'ORDER_NOT_FOUND', `Order ${orderNumber} was not found.`);
+    const order = found.rows[0];
+    if (!(await authorize(order))) {
+        throw fail(403, 'NOT_ORDER_OWNER', 'You are not allowed to cancel this order.');
+    }
+
+    if (order.payment_method === 'COD') {
+        return cancelCodOrder({ orderNumber, actor: 'customer', reason: cleanReason });
+    }
+    if (order.status === 'cancelled') {
+        return { orderNumber: order.order_number, status: 'cancelled', alreadyCancelled: true };
+    }
+    if (!CANCELLABLE_STATUSES.has(order.status)) {
+        throw fail(409, 'ORDER_ALREADY_SHIPPED',
+            `Order ${order.order_number} is already '${order.status}' and can no longer be cancelled. Please contact support for a return.`);
+    }
+
+    if (order.payment_status !== 'paid') {
+        const { syncOrderPaymentsWithGateway } = await import('./payment-sync.service.js');
+        const sync = await syncOrderPaymentsWithGateway(order.id);
+        if (!sync.settled && sync.gatewayPending) {
+            throw fail(409, 'PAYMENT_IN_PROGRESS',
+                'A payment for this order is still being processed by the bank. Please try again in a few minutes.');
+        }
+    }
+
+    return withTransaction(async (client) => {
+        const res = await client.query(
+            `SELECT id, order_number, status, payment_status FROM orders WHERE id = $1 FOR UPDATE`,
+            [order.id]
+        );
+        const locked = res.rows[0];
+        if (locked.status === 'cancelled') {
+            return { orderNumber: locked.order_number, status: 'cancelled', alreadyCancelled: true };
+        }
+        if (!CANCELLABLE_STATUSES.has(locked.status)) {
+            throw fail(409, 'ORDER_ALREADY_SHIPPED',
+                `Order ${locked.order_number} is already '${locked.status}' and can no longer be cancelled.`);
+        }
+        const paid = locked.payment_status === 'paid';
+
+        await releaseOrderInventoryReservations(client, {
+            orderId: locked.id,
+            notes: `Online order ${locked.order_number} cancelled by customer`,
+        });
+        await releaseCouponRedemption(client, locked.id);
+
+        const note = `[CANCELLED by customer${paid ? ', refund requested' : ''}${cleanReason ? `: ${cleanReason}` : ''}]`;
+        await client.query(
+            `UPDATE orders
+             SET status = 'cancelled',
+                 payment_status = CASE WHEN $3 THEN 'refund_pending' ELSE payment_status END,
+                 notes = CASE WHEN notes IS NULL OR notes = '' THEN $2 ELSE notes || E'\n' || $2 END,
+                 updated_at = NOW()
+             WHERE id = $1`,
+            [locked.id, note, paid]
+        );
+        return { orderNumber: locked.order_number, status: 'cancelled', paid, alreadyCancelled: false };
+    }).then(async (result) => {
+        if (!result.paid || result.alreadyCancelled) return result;
+        // Record the full refund after the cancel commits; it is idempotent per order.
+        const { createRefundIntent } = await import('./refund.service.js');
+        const pay = await query(
+            `SELECT id, amount, currency FROM payments
+             WHERE order_id = $1 AND status = 'paid' ORDER BY updated_at DESC LIMIT 1`,
+            [order.id]
+        );
+        if (pay.rows.length) {
+            try {
+                const intent = await createRefundIntent({
+                    orderId: order.id,
+                    paymentId: pay.rows[0].id,
+                    amount: Number(pay.rows[0].amount),
+                    currency: pay.rows[0].currency,
+                    reason: cleanReason ? `Cancelled by customer: ${cleanReason}` : 'Cancelled by customer before shipping',
+                    origin: 'customer_cancellation',
+                    idempotencyKey: `customer-cancel-refund:${order.id}`,
+                });
+                return { ...result, refundId: intent.refundId, refundStatus: 'pending' };
+            } catch (error) {
+                console.error('[HIGH] Customer cancel: refund intent not recorded', { orderId: order.id, message: error.message });
+            }
+        }
+        return { ...result, refundStatus: 'needs_review' };
+    });
+}
