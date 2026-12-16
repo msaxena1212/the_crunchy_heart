@@ -21,7 +21,7 @@ SET
 INSERT INTO products (id, category_id, name, slug, description, short_description, brand, is_active, is_featured, sort_order)
 VALUES
     (
-        'p0000000-0000-0000-0000-000000000001',
+        'b0000000-0000-0000-0000-000000000001',
         'c0000000-0000-0000-0000-000000000001',
         'Raw Makhana',
         'raw-makhana',
@@ -33,7 +33,7 @@ VALUES
         1
     ),
     (
-        'p0000000-0000-0000-0000-000000000002',
+        'b0000000-0000-0000-0000-000000000002',
         'c0000000-0000-0000-0000-000000000002',
         'Flavoured Makhana',
         'flavoured-makhana',
@@ -58,10 +58,10 @@ INSERT INTO product_variants (
     product_id, sku, variant_name, weight_grams, flavor, mrp, selling_price, cost_price, tax_rate, badge, tone, is_active, sort_order
 )
 VALUES
-    ('p0000000-0000-0000-0000-000000000001', 'TCH-RAW-100', '100g', 100, NULL, 249, 229, 120, 18, 'Trial Pack', 'sand', TRUE, 1),
-    ('p0000000-0000-0000-0000-000000000001', 'TCH-RAW-200', '200g', 200, NULL, 449, 399, 220, 18, 'Everyday Pack', 'sand', TRUE, 2),
-    ('p0000000-0000-0000-0000-000000000001', 'TCH-RAW-500', '500g', 500, NULL, 999, 899, 500, 18, 'Most Popular', 'sand', TRUE, 3),
-    ('p0000000-0000-0000-0000-000000000001', 'TCH-RAW-1KG', '1kg', 1000, NULL, 1899, 1649, 950, 18, 'Value Pack', 'sand', TRUE, 4)
+    ('b0000000-0000-0000-0000-000000000001', 'TCH-RAW-100', '100g', 100, NULL, 249, 229, 120, 18, 'Trial Pack', 'sand', TRUE, 1),
+    ('b0000000-0000-0000-0000-000000000001', 'TCH-RAW-200', '200g', 200, NULL, 449, 399, 220, 18, 'Everyday Pack', 'sand', TRUE, 2),
+    ('b0000000-0000-0000-0000-000000000001', 'TCH-RAW-500', '500g', 500, NULL, 999, 899, 500, 18, 'Most Popular', 'sand', TRUE, 3),
+    ('b0000000-0000-0000-0000-000000000001', 'TCH-RAW-1KG', '1kg', 1000, NULL, 1899, 1649, 950, 18, 'Value Pack', 'sand', TRUE, 4)
 ON CONFLICT (sku) DO UPDATE
 SET
     variant_name = EXCLUDED.variant_name,
@@ -81,14 +81,14 @@ INSERT INTO product_variants (
     product_id, sku, variant_name, weight_grams, flavor, mrp, selling_price, cost_price, tax_rate, badge, tone, is_active, sort_order
 )
 VALUES
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-HIMALAYAN', 'Himalayan Salt', 70, 'Himalayan Salt', 220, 199, 110, 18, 'Classic', 'himalayan', TRUE, 1),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-PERI', 'Peri Peri', 70, 'Peri Peri', 220, 199, 110, 18, 'Spicy', 'peri', TRUE, 2),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-PUDINA', 'Mint Pudina', 70, 'Mint Pudina', 220, 199, 110, 18, 'Refreshing', 'pudina', TRUE, 3),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-ONION', 'Cream & Onion', 70, 'Cream & Onion', 220, 195, 110, 18, 'Savory', 'onion', TRUE, 4),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-TOMATO', 'Tomato Tangy', 70, 'Tomato Tangy', 220, 199, 110, 18, 'Tangy', 'tomato', TRUE, 5),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-CHILLI', 'Chilli Garlic', 70, 'Chilli Garlic', 220, 199, 110, 18, 'Zesty', 'chilli', TRUE, 6),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-BIHARI', 'Bihari Chat', 70, 'Bihari Chat', 250, 229, 125, 18, 'Desi Spices', 'bihari', TRUE, 7),
-    ('p0000000-0000-0000-0000-000000000002', 'TCH-FLV-CHEESE', 'Cheese & Herbs', 70, 'Cheese & Herbs', 220, 199, 110, 18, 'Chef Special', 'cheese', TRUE, 8)
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-HIMALAYAN', 'Himalayan Salt', 70, 'Himalayan Salt', 220, 199, 110, 18, 'Classic', 'himalayan', TRUE, 1),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-PERI', 'Peri Peri', 70, 'Peri Peri', 220, 199, 110, 18, 'Spicy', 'peri', TRUE, 2),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-PUDINA', 'Mint Pudina', 70, 'Mint Pudina', 220, 199, 110, 18, 'Refreshing', 'pudina', TRUE, 3),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-ONION', 'Cream & Onion', 70, 'Cream & Onion', 220, 195, 110, 18, 'Savory', 'onion', TRUE, 4),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-TOMATO', 'Tomato Tangy', 70, 'Tomato Tangy', 220, 199, 110, 18, 'Tangy', 'tomato', TRUE, 5),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-CHILLI', 'Chilli Garlic', 70, 'Chilli Garlic', 220, 199, 110, 18, 'Zesty', 'chilli', TRUE, 6),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-BIHARI', 'Bihari Chat', 70, 'Bihari Chat', 250, 229, 125, 18, 'Desi Spices', 'bihari', TRUE, 7),
+    ('b0000000-0000-0000-0000-000000000002', 'TCH-FLV-CHEESE', 'Cheese & Herbs', 70, 'Cheese & Herbs', 220, 199, 110, 18, 'Chef Special', 'cheese', TRUE, 8)
 ON CONFLICT (sku) DO UPDATE
 SET
     variant_name = EXCLUDED.variant_name,
