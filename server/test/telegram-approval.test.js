@@ -53,18 +53,19 @@ const MP4 = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypisom')
 const batchIds = [];
 let adminId;
 
-async function draft(kind = 'image') {
+async function group(kind = 'image', platforms = ['instagram', 'facebook', 'x']) {
     const media = await social.saveSocialMedia(kind === 'video' ? MP4 : JPEG);
     const cover = kind === 'video' ? await social.saveSocialMedia(JPEG) : null;
     const res = await social.ingestSocialDrafts({
-        input: { posts: [{ platform: 'instagram', title: 'Chai time', body: 'Evening chai deserves a crunch.', mediaUrl: media.url, coverUrl: cover?.url, altText: 'Makhana' }] },
+        input: { posts: platforms.map(platform => ({ platform, title: 'Chai time', body: 'Evening chai deserves a crunch.', mediaUrl: media.url, coverUrl: cover?.url, altText: 'Makhana' })) },
     });
     batchIds.push(res.batchId);
-    return res.drafts[0];
+    return res.drafts;
 }
+const draft = async kind => (await group(kind, ['instagram']))[0];
 const status = async id => (await query(`SELECT status, body, scheduled_for FROM social_post_drafts WHERE id = $1`, [id])).rows[0];
 const tap = (data, from = APPROVER_ID) => tg.handleTelegramUpdate({
-    callback_query: { id: 'cb1', from: { id: Number(from) }, data, message: { chat: { id: Number(from) }, message_id: 5 } },
+    callback_query: { id: 'cb1', from: { id: Number(from) }, data, message: { chat: { id: Number(from) }, message_id: 5, video: {} } },
 });
 
 describe('Telegram approval', () => {
@@ -91,19 +92,41 @@ describe('Telegram approval', () => {
         assert.equal(tg.webhookSecretValid(undefined), false);
     });
 
-    test('a reel is sent as a streamable video with its cover, then the caption with buttons', async () => {
-        const post = await draft('video');
+    test('one message per post: the reel itself carries the caption, platforms and buttons', async () => {
+        const posts = await group('video');
         calls.length = 0;
-        await tg.notifyNewDrafts([post]);
-        const video = calls.find(c => c.method === 'sendVideo');
-        assert.ok(video, 'sendVideo was called');
-        assert.equal(video.body.supports_streaming, 'true');
-        assert.ok(video.body.video instanceof Blob && video.body.video.type === 'video/mp4');
-        assert.ok(video.body.thumbnail instanceof Blob);
-        const msg = calls.filter(c => c.method === 'sendMessage').pop();
-        assert.match(msg.body.text, /Evening chai deserves a crunch/);
-        const buttons = msg.body.reply_markup.inline_keyboard.flat().map(b => b.callback_data);
-        assert.deepEqual(buttons, [`a:${post.id}`, `n:${post.id}`, `e:${post.id}`, `r:${post.id}`]);
+        await tg.notifyNewDrafts(posts);
+        const videos = calls.filter(c => c.method === 'sendVideo');
+        assert.equal(videos.length, 1, 'three platforms, one message');
+        const v = videos[0].body;
+        assert.equal(v.supports_streaming, 'true');
+        assert.ok(v.video instanceof Blob && v.video.type === 'video/mp4');
+        assert.ok(v.thumbnail instanceof Blob);
+        assert.ok(v.caption.length <= 1024);
+        assert.match(v.caption, /Evening chai deserves a crunch/);
+        assert.match(v.caption, /Instagram: .*waiting[\s\S]*Facebook: [\s\S]*X: /);
+        const buttons = JSON.parse(v.reply_markup).inline_keyboard.flat().map(b => b.text);
+        assert.ok(buttons.includes('✅ Approve all 3 (next slot)'));
+        assert.ok(buttons.includes('✅ Instagram only') && buttons.includes('✅ X only'));
+        assert.ok(buttons.includes('❌ Reject all'));
+    });
+
+    test('Approve all approves every connected platform and reports the one that is not', async () => {
+        const posts = await group();
+        const res = await tap(`A:${posts[0].id}`);
+        assert.equal(res.ok, 2);
+        assert.match(res.notes.join(' '), /^X: /);
+        const byP = Object.fromEntries(await Promise.all(posts.map(async p => [p.platform, (await status(p.id)).status])));
+        assert.deepEqual(byP, { instagram: 'approved', facebook: 'approved', x: 'review' });
+        assert.ok(calls.some(c => c.method === 'editMessageCaption'));
+    });
+
+    test('one platform only', async () => {
+        const posts = await group();
+        const fb = posts.find(p => p.platform === 'facebook');
+        assert.equal((await tap(`o:${fb.id}`)).done, 'approved_one');
+        assert.equal((await status(fb.id)).status, 'approved');
+        assert.equal((await status(posts.find(p => p.platform === 'instagram').id)).status, 'review');
     });
 
     test('Approve schedules the next slot as the mapped admin, audited via telegram', async () => {
@@ -116,7 +139,7 @@ describe('Telegram approval', () => {
         const { rows } = await query(
             `SELECT details FROM admin_audit_logs WHERE entity_id = $1 AND action = 'social_post.approved'`, [post.id]);
         assert.equal(rows[0].details.via, 'telegram');
-        assert.ok(calls.some(c => c.method === 'editMessageText' && /Approved for/.test(c.body.text)));
+        assert.ok(calls.some(c => c.method === 'editMessageCaption' && /✅/.test(c.body.caption)));
     });
 
     test('someone not in TELEGRAM_APPROVERS cannot approve', async () => {
@@ -130,7 +153,7 @@ describe('Telegram approval', () => {
         const post = await draft();
         assert.equal((await tap(`n:${post.id}`)).done, 'confirm_now');
         assert.equal((await status(post.id)).status, 'review');
-        assert.equal((await tap(`N:${post.id}`)).done, 'publish_now');
+        assert.equal((await tap(`Q:${post.id}`)).done, 'publish_now');
         const row = await status(post.id);
         assert.equal(row.status, 'approved');
         assert.ok(new Date(row.scheduled_for) <= new Date());
@@ -138,7 +161,7 @@ describe('Telegram approval', () => {
 
     test('Edit caption: a reply to the prompt updates the caption', async () => {
         const post = await draft();
-        await tap(`e:${post.id}`);
+        await tap(`E:${post.id}`);
         const prompt = calls.find(c => c.method === 'sendMessage' && c.body.reply_markup?.force_reply);
         assert.ok(prompt.body.reply_markup.force_reply);
         const res = await tg.handleTelegramUpdate({
@@ -150,9 +173,9 @@ describe('Telegram approval', () => {
 
     test('Reject, and a second action on a rejected post shows an error instead of throwing', async () => {
         const post = await draft();
-        assert.equal((await tap(`r:${post.id}`)).done, 'rejected');
+        assert.equal((await tap(`R:${post.id}`)).done, 'rejected');
         assert.equal((await status(post.id)).status, 'rejected');
-        const again = await tap(`a:${post.id}`);
+        const again = await tap(`o:${post.id}`);
         assert.ok(again.error);
         assert.ok(calls.some(c => c.method === 'answerCallbackQuery' && c.body.show_alert));
     });
