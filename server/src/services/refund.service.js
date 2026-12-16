@@ -53,7 +53,7 @@ export const IN_FLIGHT_REFUND_STATUSES = [
     'manual_review',
 ];
 
-export const REFUND_ORIGINS = new Set(['stock_shortage', 'duplicate_capture', 'operator']);
+export const REFUND_ORIGINS = new Set(['stock_shortage', 'duplicate_capture', 'operator', 'customer_cancellation']);
 
 export const REFUND_SWEEP_LOCK_KEY = 738412020;
 

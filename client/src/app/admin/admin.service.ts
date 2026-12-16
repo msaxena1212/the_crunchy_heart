@@ -647,6 +647,15 @@ export class AdminService {
     );
   }
 
+  /** Approve a pending refund, optionally for a lower amount (a deduction). */
+  approveRefund(refundId: string, amount?: number | null, deductionNote?: string | null): Observable<{ success: boolean; status?: string }> {
+    return this.http.post<{ success: boolean; status?: string }>(
+      `${this.api}/refunds/${encodeURIComponent(refundId)}/approve`,
+      { amount: amount ?? null, deductionNote: deductionNote || null },
+      { withCredentials: true }
+    );
+  }
+
   /* ---------- Dashboard, catalogue, inventory, coupons, customers, integrations, social ---------- */
 
   getDashboard(): Observable<AdminDashboardResponse> {

@@ -28,6 +28,10 @@ export class OrderConfirmationComponent implements OnInit {
   isCancelling = false;
   showCancelConfirm = false;
   cancelErrorMessage = '';
+  cancelSuccessMessage = '';
+  private static readonly MAX_POLLS = 24;
+  private pollAttempts = 0;
+  private pollTimer: ReturnType<typeof setTimeout> | null = null;
 
   orderDetails: OrderDetailsResponse | null = null;
   paymentStatus: PaymentStatusResponse | null = null;
@@ -40,6 +44,7 @@ export class OrderConfirmationComponent implements OnInit {
   cartRestoredMessage = '';
 
   ngOnInit(): void {
+    this.destroyRef.onDestroy(() => this.clearPoll());
     // Read orderNumber from route param or query params
     const routeParam = this.route.snapshot.paramMap.get('orderNumber');
     const queryParam = this.route.snapshot.queryParamMap.get('order_id') ||
@@ -120,35 +125,80 @@ export class OrderConfirmationComponent implements OnInit {
     });
   }
 
+  /** True while an online order is waiting for its payment to be confirmed. */
+  isAwaitingPayment(): boolean {
+    const o = this.orderDetails?.order;
+    return !!o && o.paymentMethod === 'ONLINE' && o.paymentStatus !== 'paid' &&
+      !['cancelled', 'confirmed', 'paid'].includes(o.status);
+  }
+
+  /**
+   * The server checks Cashfree directly on every status call and settles a
+   * confirmed payment, so polling here confirms the order without waiting
+   * for the webhook. Polls every 5s for about 2 minutes after landing.
+   */
   fetchPaymentStatus(): void {
     if (!this.orderNumber || !this.guestToken) return;
+    this.clearPoll();
 
     this.checkoutService.getPaymentStatus(this.orderNumber, this.guestToken).subscribe({
       next: (status) => {
         this.paymentStatus = status;
+        if (status.settled && this.isAwaitingPayment()) {
+          this.pollAttempts = 0;
+          this.loadOrderData();
+          return;
+        }
+        this.schedulePoll();
       },
       error: (err) => {
         console.warn('Could not refresh payment status:', err);
+        this.schedulePoll();
       }
     });
+  }
+
+  private schedulePoll(): void {
+    if (!this.isAwaitingPayment() || this.pollAttempts >= OrderConfirmationComponent.MAX_POLLS) return;
+    this.pollAttempts++;
+    this.pollTimer = setTimeout(() => this.fetchPaymentStatus(), 5000);
+  }
+
+  private clearPoll(): void {
+    if (this.pollTimer) {
+      clearTimeout(this.pollTimer);
+      this.pollTimer = null;
+    }
+  }
+
+  get isCheckingPayment(): boolean {
+    return this.isAwaitingPayment() && this.pollAttempts > 0 && this.pollAttempts < OrderConfirmationComponent.MAX_POLLS;
+  }
+
+  isPaidOnline(): boolean {
+    const o = this.orderDetails?.order;
+    return !!o && o.paymentMethod === 'ONLINE' && o.paymentStatus === 'paid';
   }
 
   isCancelled(): boolean {
     return this.orderDetails?.order.status === 'cancelled';
   }
 
-  /** A COD order can be cancelled by the customer until it is dispatched. */
+  /** Any order can be cancelled by the customer until it is dispatched. Paid online orders are refunded in full. */
   canCancelOrder(): boolean {
     const o = this.orderDetails?.order;
-    return !!o && o.paymentMethod === 'COD' && ['pending', 'confirmed', 'processing'].includes(o.status);
+    return !!o && ['pending', 'confirmed', 'processing'].includes(o.status);
   }
 
   onCancelOrder(): void {
     if (!this.orderNumber || !this.guestToken || this.isCancelling) return;
     this.isCancelling = true;
     this.cancelErrorMessage = '';
+    this.cancelSuccessMessage = '';
+    this.clearPoll();
     this.checkoutService.cancelCodOrder(this.orderNumber, this.guestToken).subscribe({
-      next: () => {
+      next: (res) => {
+        this.cancelSuccessMessage = res?.message || 'Your order has been cancelled.';
         this.isCancelling = false;
         this.showCancelConfirm = false;
         this.loadOrderData();

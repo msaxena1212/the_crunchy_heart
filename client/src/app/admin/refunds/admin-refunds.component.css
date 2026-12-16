@@ -441,3 +441,11 @@
 @media (max-width: 720px) {
   .dashboard-main { padding-bottom: 8px; }
 }
+
+.btn-approve { margin-top: 6px; border: none; cursor: pointer; }
+.approve-panel { display: grid; gap: 6px; margin-top: 8px; min-width: 200px; font-size: 0.8rem; }
+.approve-panel label { display: grid; gap: 2px; }
+.approve-panel input { padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+.approve-deduction { font-weight: 600; }
+.approve-error { color: #b42318; }
+.approve-actions { display: flex; gap: 6px; }

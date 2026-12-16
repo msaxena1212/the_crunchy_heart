@@ -10,6 +10,7 @@ import {
 } from '../services/payment.service.js';
 
 import { query } from '../db/pool.js';
+import { syncOrderPaymentsWithGateway } from '../services/payment-sync.service.js';
 import { loadOrderAttempts, summarizeAttempts } from '../services/payment-creation.service.js';
 
 import {
@@ -70,7 +71,7 @@ export async function getPaymentStatus(
         // or a provider_order_id (e.g. TCH-20261017-ABCDEF-R1).
         const orderResult = await query(
             `
-            SELECT o.id, o.order_number, o.phone, o.customer_id, o.created_at
+            SELECT o.id, o.order_number, o.phone, o.customer_id, o.created_at, o.status AS order_status, o.payment_status AS order_payment_status, o.payment_method
             FROM orders o
             LEFT JOIN payments p ON p.order_id = o.id
             WHERE o.order_number = $1 OR p.provider_order_id = $1
@@ -122,6 +123,17 @@ export async function getPaymentStatus(
         }
 
 
+        // 3a. If the order is still unpaid, ask Cashfree directly and settle a
+        // confirmed payment now, so the page does not wait on the webhook.
+        let syncResult = null;
+        if (order.payment_method === 'ONLINE' && order.order_payment_status !== 'paid' && order.order_status !== 'cancelled') {
+            try {
+                syncResult = await syncOrderPaymentsWithGateway(order.id);
+            } catch (syncError) {
+                console.warn('Payment status sync failed:', syncError.message);
+            }
+        }
+
         // 3. Authorized - fetch local attempts and query Cashfree for relevant attempt
         const attemptsResult = await query(
             `
@@ -171,6 +183,8 @@ export async function getPaymentStatus(
             orderId,
             orderNumber: order.order_number,
             status,
+            settled: !!syncResult?.settled,
+            gatewayPending: !!syncResult?.gatewayPending,
             latestAttempt,
             attempts: localAttempts.map(a => ({
                 providerOrderId: a.provider_order_id,

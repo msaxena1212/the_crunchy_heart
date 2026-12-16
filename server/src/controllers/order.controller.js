@@ -1,4 +1,4 @@
-import { cancelCodOrder } from '../services/order-cancellation.service.js';
+import { cancelOrderByCustomer } from '../services/order-cancellation.service.js';
 import {
     getSessionCustomer,
     normalizePhone,
@@ -960,9 +960,8 @@ export async function cancelOrderByGuest(req, res, next) {
                 : null;
         const token = req.headers['x-guest-access-token'] || bearerToken || null;
 
-        const result = await cancelCodOrder({
+        const result = await cancelOrderByCustomer({
             orderNumber,
-            actor: 'customer',
             reason: req.body?.reason,
             authorize: async (order) => {
                 const guestVerification = verifyGuestAccessToken({ token, orderNumber: order.order_number, order });
@@ -984,7 +983,13 @@ export async function cancelOrderByGuest(req, res, next) {
                 return false;
             },
         });
-        return res.json({ success: true, message: 'Your order has been cancelled.', ...result });
+        return res.json({
+            success: true,
+            message: result.paid
+                ? 'Your order has been cancelled. Your refund request has been sent to our team for review; any applicable charges will be deducted and the rest returned to your original payment method.'
+                : 'Your order has been cancelled.',
+            ...result,
+        });
     } catch (error) {
         next(error);
     }

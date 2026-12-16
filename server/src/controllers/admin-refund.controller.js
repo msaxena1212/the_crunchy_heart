@@ -32,7 +32,12 @@ export async function getRefund(req, res, next) {
 
 export async function approveRefund(req, res, next) {
     try {
-        const result = await approveRefundAdmin({ actor: actorOf(req), refundId: req.params.refundId });
+        const result = await approveRefundAdmin({
+            actor: actorOf(req),
+            refundId: req.params.refundId,
+            amount: req.body?.amount ?? null,
+            deductionNote: req.body?.deductionNote ?? null,
+        });
         return res.json({ success: true, ...result });
     } catch (error) {
         next(error);

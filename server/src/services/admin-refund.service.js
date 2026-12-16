@@ -200,8 +200,55 @@ export async function assertActiveAdmin(actor) {
     await requireActiveAdmin(actor);
 }
 
-export async function approveRefundAdmin({ actor, refundId }) {
+/**
+ * Approve a pending refund. An optional lower `amount` applies a deduction
+ * (e.g. shipping or gateway charges on a customer cancellation); it can
+ * only be set while the refund is still pending and never above the
+ * amount recorded, so it cannot exceed what was paid.
+ */
+export async function approveRefundAdmin({ actor, refundId, amount = null, deductionNote = null }) {
     await requireActiveAdmin(actor);
+
+    if (amount !== null && amount !== undefined && amount !== '') {
+        const newCents = Math.round(Number(amount) * 100);
+        if (!Number.isFinite(Number(amount)) || newCents <= 0) {
+            throw adminError('INVALID_REFUND_AMOUNT', 'Refund amount must be more than zero.', 400);
+        }
+        const note = deductionNote ? String(deductionNote).trim().slice(0, 300) : null;
+
+        await withTransaction(async (client) => {
+            const res = await client.query(
+                `SELECT id, amount, status, reason FROM refunds WHERE id = $1 FOR UPDATE`, [refundId]);
+            const refund = res.rows[0];
+            if (!refund) throw adminError('REFUND_NOT_FOUND', 'Refund not found.', 404);
+            if (refund.status !== 'pending') {
+                throw adminError('REFUND_NOT_PENDING', 'The amount can only be changed before the refund is approved.', 409);
+            }
+            const oldCents = Math.round(Number(refund.amount) * 100);
+            if (newCents > oldCents) {
+                throw adminError('REFUND_AMOUNT_TOO_HIGH', `Refund cannot exceed ₹${(oldCents / 100).toFixed(2)}.`, 400);
+            }
+            if (newCents === oldCents) return;
+
+            const deduction = ((oldCents - newCents) / 100).toFixed(2);
+            const reasonLine = `Deduction ₹${deduction}${note ? `: ${note}` : ''}`;
+            await client.query(
+                `UPDATE refunds
+                 SET amount = $2,
+                     reason = CASE WHEN reason IS NULL OR reason = '' THEN $3 ELSE reason || ' | ' || $3 END
+                 WHERE id = $1`,
+                [refundId, newCents / 100, reasonLine]
+            );
+            await client.query(
+                `INSERT INTO admin_audit_logs (admin_user_id, action, entity_type, entity_id, details)
+                 VALUES ($1, 'refund.amount_adjusted', 'refund', $2, $3::jsonb)`,
+                [actor.id, String(refundId), JSON.stringify({
+                    previousAmount: oldCents / 100, newAmount: newCents / 100, deduction: Number(deduction), note,
+                })]
+            );
+        });
+    }
+
     return approveRefund({ refundId, actorAdminId: actor.id });
 }
 
