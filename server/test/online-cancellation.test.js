@@ -237,4 +237,41 @@ describe('Customer cancellation of online orders', () => {
         assert.equal(res.status, 'cancelled');
         assert.deepEqual(await inv(v.id), { onHand: 10, reserved: 0 });
     });
+
+    test('6. Admin can approve a customer-cancel refund with a deduction, never above what was paid', async () => {
+        const { approveRefundAdmin } = await import('../src/services/admin-refund.service.js');
+        const admin = (await query(
+            `INSERT INTO admin_users (email, password_hash, full_name, role, is_active)
+             VALUES ($1, 'x', 'Deduction Admin', 'ADMIN', true) RETURNING id`,
+            [`deduct-${Date.now()}@example.test`]
+        )).rows[0].id;
+        const actor = { id: admin, role: 'ADMIN' };
+
+        const v = await createFixtureVariant({ stock: 10, reserved: 0 });
+        const o = await placeOrder(v.id, 1, 'ONLINE');
+        const total = Number((await query('SELECT total_amount FROM orders WHERE id = $1', [o.order.id])).rows[0].total_amount);
+        await query(
+            `INSERT INTO payments (order_id, provider, provider_order_id, amount, currency, status)
+             VALUES ($1, 'cashfree', $2, $3, 'INR', 'paid')`,
+            [o.order.id, o.order.order_number + '-R1', total]
+        );
+        await query("UPDATE orders SET payment_status = 'paid', status = 'confirmed' WHERE id = $1", [o.order.id]);
+        const { refundId } = await cancelOrderByCustomer({ orderNumber: o.order.order_number, authorize: allow });
+
+        await assert.rejects(() => approveRefundAdmin({ actor, refundId, amount: total + 1 }),
+            (e) => e.code === 'REFUND_AMOUNT_TOO_HIGH');
+        await assert.rejects(() => approveRefundAdmin({ actor, refundId, amount: 0 }),
+            (e) => e.code === 'INVALID_REFUND_AMOUNT');
+
+        const reduced = Math.round((total - 50) * 100) / 100;
+        await approveRefundAdmin({ actor, refundId, amount: reduced, deductionNote: 'shipping charges' });
+        const r = (await query('SELECT amount, status, reason FROM refunds WHERE id = $1', [refundId])).rows[0];
+        assert.equal(Number(r.amount), reduced);
+        assert.equal(r.status, 'approved');
+        assert.match(r.reason, /Deduction ₹50\.00: shipping charges/);
+
+        await assert.rejects(() => approveRefundAdmin({ actor, refundId, amount: 10 }),
+            (e) => e.code === 'REFUND_NOT_PENDING');
+        await query('DELETE FROM admin_audit_logs WHERE admin_user_id = $1', [admin]);
+    });
 });

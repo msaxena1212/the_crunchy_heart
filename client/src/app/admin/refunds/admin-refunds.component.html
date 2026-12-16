@@ -109,6 +109,29 @@
                 <a [routerLink]="['/admin/orders', item.orderNumber]" class="btn-inspect">
                   Inspect
                 </a>
+                <button *ngIf="canApprove(item) && approvingId !== item.refundId" type="button" class="btn-inspect btn-approve" (click)="startApprove(item)">
+                  Approve…
+                </button>
+                <div *ngIf="approvingId === item.refundId" class="approve-panel">
+                  <label>
+                    Refund amount (₹)
+                    <input type="number" min="0.01" [max]="item.amount" step="0.01" [(ngModel)]="approveAmount" />
+                  </label>
+                  <div class="approve-deduction" *ngIf="deductionFor(item) > 0">
+                    Deduction: ₹{{ deductionFor(item) | number:'1.2-2' }}
+                  </div>
+                  <label *ngIf="deductionFor(item) > 0">
+                    Reason for deduction
+                    <input type="text" maxlength="300" [(ngModel)]="approveNote" placeholder="e.g. shipping + gateway charges" />
+                  </label>
+                  <div class="approve-error" *ngIf="approveError">{{ approveError }}</div>
+                  <div class="approve-actions">
+                    <button type="button" class="btn-page" [disabled]="isApproving" (click)="cancelApprove()">Back</button>
+                    <button type="button" class="btn-inspect btn-approve" [disabled]="isApproving" (click)="confirmApprove(item)">
+                      {{ isApproving ? 'Approving…' : 'Approve ₹' + (approveAmount | number:'1.2-2') }}
+                    </button>
+                  </div>
+                </div>
               </td>
             </tr>
           </tbody>

@@ -227,7 +227,7 @@
               </button>
               <div *ngIf="showCancelConfirm" class="cancel-confirm" role="alertdialog" aria-live="polite">
                 <p>Cancel order <strong>{{ orderDetails.order.orderNumber }}</strong>? You can cancel until it is dispatched.</p>
-                <p *ngIf="isPaidOnline()" class="cancel-refund-note">You paid online, so the full ₹{{ orderDetails.order.totalAmount | number:'1.0-2' }} will be refunded to your original payment method (usually 5–7 working days).</p>
+                <p *ngIf="isPaidOnline()" class="cancel-refund-note">You paid online. Your refund will be reviewed by our team and sent to your original payment method. Shipping and payment-gateway charges may be deducted from the ₹{{ orderDetails.order.totalAmount | number:'1.0-2' }} paid.</p>
                 <div class="cancel-confirm-actions">
                   <button type="button" class="secondary-btn" [disabled]="isCancelling" (click)="showCancelConfirm = false">Keep order</button>
                   <button type="button" class="primary-btn danger-btn" [disabled]="isCancelling" (click)="onCancelOrder()">

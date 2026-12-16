@@ -986,7 +986,7 @@ export async function cancelOrderByGuest(req, res, next) {
         return res.json({
             success: true,
             message: result.paid
-                ? 'Your order has been cancelled. A full refund to your original payment method has been requested.'
+                ? 'Your order has been cancelled. Your refund request has been sent to our team for review; any applicable charges will be deducted and the rest returned to your original payment method.'
                 : 'Your order has been cancelled.',
             ...result,
         });

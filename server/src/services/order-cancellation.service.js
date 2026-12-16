@@ -236,8 +236,9 @@ export async function cancelAndRefundOnlineOrder({ orderNumber, actor, reason = 
 |   settled (then refunded below); one still in flight blocks the cancel so
 |   money is never taken for a cancelled order. Otherwise the order is
 |   cancelled and its stock released; retries are refused for cancelled orders.
-| - ONLINE, paid: the order is cancelled, stock released, and a full refund
-|   intent is recorded for the admin to approve in Refunds.
+| - ONLINE, paid: the order is cancelled, stock released, and a refund
+|   intent for the amount paid is recorded as pending. The admin reviews it
+|   in Refunds and may lower it (deductions) before approving.
 */
 export async function cancelOrderByCustomer({ orderNumber, reason = null, authorize }) {
     if (!orderNumber || typeof orderNumber !== 'string') {
