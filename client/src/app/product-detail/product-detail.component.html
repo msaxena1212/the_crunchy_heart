@@ -156,13 +156,13 @@
 
                         <span class="variant-title">
                             {{
-                            product.category.slug === 'raw-makhana' || product.category.slug === 'dry-fruits' || product.category.slug === 'spices'
-                            ? 'Choose Pack Size'
-                            : (product.category.slug === 'bulk-wholesale'
-                                ? 'Choose Suta Grade & Packaging'
-                                : (product.category.slug === 'festive-gifting'
-                                    ? 'Choose Gift Box'
-                                    : 'Choose Flavour'))
+                            product.category.slug === 'bulk-wholesale'
+                            ? 'Choose Grade & Packaging'
+                            : (product.category.slug === 'festive-gifting'
+                                ? 'Choose Gift Box'
+                                : (product.category.slug === 'flavoured-makhana'
+                                    ? 'Choose Flavour'
+                                    : 'Choose Pack Size'))
                             }}
                         </span>
 

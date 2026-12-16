@@ -68,6 +68,61 @@ export class HomeComponent
   festiveProducts: Product[] = [];
   bulkProducts: Product[] = [];
 
+  /** Featured picks from the rest of the pantry (dry fruits, seeds, spices, grains). */
+  pantryGroups: Array<{ key: string; title: string; blurb: string; route: string; products: Product[] }> = [];
+
+  private static readonly PANTRY_GROUPS = [
+    {
+      key: 'dry-fruits',
+      title: 'Dry Fruits & Nuts',
+      blurb: 'Almonds, cashews, walnuts, raisins, dates and more, sorted by grade and packed fresh.',
+      route: '/category/dry-fruits',
+      slugs: ['dry-fruits']
+    },
+    {
+      key: 'seeds-superfoods',
+      title: 'Seeds & Superfoods',
+      blurb: 'Chia, pumpkin, sunflower, flax and sabja for breakfast bowls, smoothies and snacking.',
+      route: '/category/seeds-superfoods',
+      slugs: ['seeds-superfoods', 'seeds-and-superfoods']
+    },
+    {
+      key: 'spices',
+      title: 'Spices & Masalas',
+      blurb: 'Whole spices, ground spices and blended masalas for everyday Indian cooking.',
+      route: '/category/spices',
+      slugs: ['spices', 'whole-spices', 'ground-spices', 'blended-masalas']
+    },
+    {
+      key: 'grains-millets',
+      title: 'Grains & Millets',
+      blurb: 'Heritage grains and millets for wholesome everyday meals.',
+      route: '/category/grains-millets',
+      slugs: ['grains-millets', 'grains-and-millets']
+    }
+  ];
+
+  private buildPantryGroups(products: Product[]): HomeComponent["pantryGroups"] {
+    return HomeComponent.PANTRY_GROUPS.map(group => {
+      const seen = new Set<string>();
+      const picks: Product[] = [];
+      for (const product of products) {
+        const inGroup =
+          group.slugs.includes(product.category?.slug ?? '') ||
+          group.slugs.includes(product.subcategory?.slug ?? '');
+        if (!inGroup || seen.has(product.id)) {
+          continue;
+        }
+        seen.add(product.id);
+        picks.push(product);
+        if (picks.length === 4) {
+          break;
+        }
+      }
+      return { key: group.key, title: group.title, blurb: group.blurb, route: group.route, products: picks };
+    }).filter(group => group.products.length > 0);
+  }
+
   loading = true;
   error = '';
 
@@ -587,6 +642,8 @@ export class HomeComponent
             product => product.category?.slug === 'bulk-wholesale'
           );
 
+          this.pantryGroups = this.buildPantryGroups(products);
+
           this.loading = false;
 
           requestAnimationFrame(() => {
@@ -602,6 +659,7 @@ export class HomeComponent
           this.products = [];
           this.rawProducts = [];
           this.flavourProducts = [];
+          this.pantryGroups = [];
 
           this.error =
             'We could not load our products right now. Please try again.';
@@ -664,6 +722,9 @@ export class HomeComponent
     const sku = product.variant?.sku ?? '';
     if (this.productImages[sku]) {
       return this.productImages[sku];
+    }
+    if (product.imageUrl) {
+      return product.imageUrl;
     }
     if (sku.startsWith('TCH-BLK')) {
       return 'assets/bulk-makhana.webp';
@@ -798,6 +859,17 @@ export class HomeComponent
         count: dry
       },
       {
+        key: 'seeds-superfoods',
+        name: 'Seeds & Superfoods',
+        blurb: 'Chia, pumpkin, sunflower, flax and sabja.',
+        icon: '🌱',
+        target: '',
+        route: '/category/seeds-superfoods',
+        available: true,
+        image: 'assets/categories/seeds-superfoods.webp',
+        count: count('seeds-superfoods')
+      },
+      {
         key: 'spices',
         name: 'Spices',
         blurb: 'Whole and ground spices, freshly packed from source.',
@@ -807,6 +879,17 @@ export class HomeComponent
         available: true,
         image: 'assets/categories/spices.webp',
         count: spices
+      },
+      {
+        key: 'grains-millets',
+        name: 'Grains & Millets',
+        blurb: 'Heritage grains and millets for everyday meals.',
+        icon: '🌾',
+        target: '',
+        route: '/category/grains-millets',
+        available: true,
+        image: 'assets/categories/grains-millets.webp',
+        count: count('grains-millets')
       },
       {
         key: 'gifting',
