@@ -24,6 +24,7 @@ import {
 
 import {
     createCashfreeOrder,
+    getCheckoutMode,
 } from './cashfree.service.js';
 
 import {
@@ -2135,6 +2136,7 @@ export async function retryPaymentAttempt({
                 cfOrderId: raw.cf_order_id || null,
                 paymentSessionId: raw.payment_session_id,
                 orderStatus: raw.order_status || null,
+                mode: getCheckoutMode(),
             },
         };
     }
@@ -2205,6 +2207,7 @@ export async function retryPaymentAttempt({
                 cfOrderId: cashfreeOrder.cf_order_id || null,
                 paymentSessionId: cashfreeOrder.payment_session_id,
                 orderStatus: cashfreeOrder.order_status || null,
+                mode: getCheckoutMode(),
             },
         };
     }

@@ -113,6 +113,8 @@ export interface CreateOrderResponse {
     orderId: string;
     cfOrderId: string | null;
     paymentSessionId: string;
+    /** Cashfree mode that created the session; the browser checkout must use the same one. */
+    mode?: 'sandbox' | 'production';
     orderStatus: string | null;
   };
 }
@@ -485,7 +487,7 @@ export class CheckoutService {
     return this.sdkLoadPromise;
   }
 
-  async launchCashfreePayment(paymentSessionId: string): Promise<void> {
+  async launchCashfreePayment(paymentSessionId: string, serverMode?: string | null): Promise<void> {
     if (!isPlatformBrowser(this.platformId)) {
       throw new Error('Cashfree payment cannot be launched outside the browser.');
     }
@@ -495,16 +497,26 @@ export class CheckoutService {
       throw new Error('Cashfree SDK is not available.');
     }
 
-    const isProduction = typeof window !== 'undefined' && (
-      (window as any).__CASHFREE_MODE__ === 'production' ||
-      window.location.hostname === 'thecrunchyheart.com' ||
-      window.location.hostname === 'www.thecrunchyheart.com'
-    );
-    const mode = isProduction ? 'production' : 'sandbox';
+    // The server says which Cashfree keys created the session. A mismatch makes Cashfree
+    // reject the session ("payment_session_id is not present or is invalid").
+    let mode: 'sandbox' | 'production';
+    if (serverMode === 'production' || serverMode === 'sandbox') {
+      mode = serverMode;
+    } else {
+      const isProduction = typeof window !== 'undefined' && (
+        (window as any).__CASHFREE_MODE__ === 'production' ||
+        window.location.hostname === 'thecrunchyheart.com' ||
+        window.location.hostname === 'www.thecrunchyheart.com'
+      );
+      mode = isProduction ? 'production' : 'sandbox';
+    }
     const cashfree = CashfreeFactory({ mode });
-    cashfree.checkout({
+    const result: any = await cashfree.checkout({
       paymentSessionId,
       redirectTarget: '_self'
     });
+    if (result?.error) {
+      throw new Error(result.error.message || 'Payment page could not be opened.');
+    }
   }
 }

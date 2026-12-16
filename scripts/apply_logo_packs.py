@@ -36,13 +36,44 @@ ITEMS = [
     ("pk-workbreak.png",       "social-work-break.webp",   778, 504, 251, 0),
 ]
 
+ROOT_NAMES = {
+    "bihari-chat.webp": "BIHARI CHAT.png",
+    "cheese-herbs.webp": "cheese-herbs.png",
+    "chilli-garlic.webp": "CHILLI GARLIC.png",
+    "cream-onion.webp": "CREAM & ONION.png",
+    "himalayan-salt.webp": "HIMALAYAN SALT.png",
+    "peri-peri.webp": "PERI PERI.png",
+    "pudina.webp": "PUDINA.png",
+    "tomato-tangy.webp": "TOMATO TANGY.png",
+    "raw-makhana-100g.webp": "RAW MAKHANA - 100g.png",
+    "raw-makhana-200g.webp": "RAW MAKHANA - 200g.png",
+    "raw-makhana-500g.webp": "RAW MAKHANA - 500g.png",
+    "raw-makhana-1kg.webp": "RAW MAKHANA - 1kg.png",
+    "instagram-packaging.webp": "INSTAGRAM IMAGE 5 \u2014 PACKAGING + INGREDIENT.png",
+    "instagram-product.webp": "INSTAGRAM IMAGE 1 \u2014 HERO PRODUCT STILL LIFE.png",
+    "social-work-break.webp": "SOCIAL IMAGE 1 \u2014 WORK BREAK.png",
+}
+
+to_root = "--root" in sys.argv   # also rebuild the 1254px source PNGs in assets/
+
 for src, out, cx, cy, d, cyl in ITEMS:
+    if to_root:
+        if out not in ROOT_NAMES:
+            continue
+        size = 1254
+        dest = ROOT / "assets" / ROOT_NAMES[out]
+    else:
+        size = SIZE
+        dest = C / out
     raw = Image.open(R / src).convert("RGB")
-    im = raw.resize((SIZE, SIZE), Image.LANCZOS)
-    k = SIZE / raw.width
+    im = raw.resize((size, size), Image.LANCZOS)
+    k = size / raw.width
     im = print_logo(im, LOGO, cx * k, cy * k, d * k, cylinder=cyl, ref=WHITE)
-    im.save(C / out, "WEBP", quality=90, method=6)
-    prev = im.copy()
-    prev.thumbnail((640, 640))
-    prev.save(ROOT / f"assets/generated/raw/w_pk_{Path(out).stem}.jpg", quality=88)
-    print("ok", out)
+    if to_root:
+        im.save(dest, "PNG", optimize=True)
+    else:
+        im.save(dest, "WEBP", quality=90, method=6)
+        prev = im.copy()
+        prev.thumbnail((640, 640))
+        prev.save(ROOT / f"assets/generated/raw/w_pk_{Path(out).stem}.jpg", quality=88)
+    print("ok", dest.name)
