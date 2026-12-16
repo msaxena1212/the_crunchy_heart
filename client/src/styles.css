@@ -7680,3 +7680,20 @@ body.modal-open {
   .hero-puff { animation: none; }
   .hero-puff, .hero-shine { display: none; }
 }
+
+/* "See all" link under each pantry group on the home page */
+.pantry-see-all {
+  margin: 20px 0 0;
+  text-align: center;
+}
+
+.pantry-see-all a {
+  color: #14563c;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.pantry-see-all a:hover {
+  color: #9a6039;
+}

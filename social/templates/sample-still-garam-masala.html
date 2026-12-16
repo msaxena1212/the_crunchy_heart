@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 1080px; height: 1350px; position: relative; background: var(--surface-warm); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(2px); }
+  .b1 { width: 760px; height: 760px; background: var(--bg-soft); right: -220px; top: 260px; }
+  .b2 { width: 260px; height: 260px; background: var(--green-soft); left: -80px; bottom: 120px; }
+  .top { position: absolute; left: 80px; right: 80px; top: 80px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .copy { position: absolute; left: 80px; top: 220px; width: 440px; z-index: 2; }
+  .copy .headline { margin-top: 26px; }
+  .copy p { margin-top: 28px; font: 400 32px/1.45 var(--sans); color: var(--muted); }
+  .copy .headline { font-size: 88px; }
+  .card { position: absolute; right: 64px; bottom: 150px; width: 500px; height: 600px; border-radius: 36px; overflow: hidden;
+          box-shadow: 0 40px 80px rgba(58,36,18,.22); transform: rotate(3deg); background: #fff; }
+  .tag { position: absolute; left: 80px; bottom: 190px; background: var(--green); color: #fff; padding: 22px 30px; border-radius: 999px;
+         font: 600 30px/1 var(--sans); }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 80px; display: flex; justify-content: space-between; align-items: center;
+          border-top: 2px solid rgba(117,68,38,.18); padding-top: 30px; }
+</style></head>
+<body class="grain">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="top"><span class="eyebrow">Spice cabinet</span><img class="logo" src="../../client/src/assets/brand/the-crunchy-heart-logo.png" alt=""></div>
+  <div class="copy">
+    <span class="eyebrow" style="color:var(--green)">Garam masala</span>
+    <h1 class="headline">Sunday dal<br>deserves<br><em>the good<br>stuff.</em></h1>
+    <p>Warm, fragrant, and ready for your kadhai.</p>
+  </div>
+  <div class="card"><img class="photo" src="../../client/src/assets/products/garam-masala.webp" alt=""></div>
+  <div class="tag">Shop the spice range</div>
+  <div class="foot"><span class="url">thecrunchyheart.com</span><span class="url" style="color:var(--brown)">@thecrunchyheart</span></div>
+</body></html>

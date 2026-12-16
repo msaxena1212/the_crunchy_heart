@@ -145,17 +145,21 @@ export class BulkComponent implements OnInit, AfterViewInit, OnDestroy {
       a: 'Yes. Ask for a sample pack and the laboratory COA report when you send your enquiry, and we will share both.'
     },
     {
-      q: 'How is bulk makhana packed and shipped?',
+      q: 'Do you supply dry fruits and spices in bulk too?',
+      a: 'Yes. The grades and prices above are for phool makhana. For dry fruits and spices, send the product and quantity on WhatsApp and we will quote you directly.'
+    },
+    {
+      q: 'How is bulk stock packed and shipped?',
       a: 'Food-grade, moisture-barrier bags inside master export cartons, shipped with PAN-India transport.'
     }
   ];
 
   ngOnInit(): void {
-    this.title.setTitle('Bulk & Wholesale Makhana (4, 5, 6 & 7 Suta) | The Crunchy Heart');
+    this.title.setTitle('Bulk & Wholesale Makhana, Dry Fruits & Spices | The Crunchy Heart');
     this.meta.updateTag({
       name: 'description',
       content:
-        'Buy phool makhana in bulk direct from Mithila. Choose 4, 5, 6 or 7 Suta, Normal or Handpicked quality, from 100 kg. Instant WhatsApp quote with GST invoice and COA.'
+        'Buy phool makhana (4, 5, 6 or 7 Suta, Normal or Handpicked), dry fruits and spices in bulk, from 100 kg. Instant WhatsApp quote with GST invoice and COA.'
     });
   }
 
@@ -175,7 +179,7 @@ export class BulkComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.title.setTitle('The Crunchy Heart | Premium Makhana');
+    this.title.setTitle('The Crunchy Heart | Premium Makhana, Dry Fruits & Spices');
 
     this.mediaQuery?.removeEventListener('change', this.onMediaChange);
     window.removeEventListener('scroll', this.onScroll);

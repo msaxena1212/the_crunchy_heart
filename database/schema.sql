@@ -1383,12 +1383,34 @@ CREATE TABLE IF NOT EXISTS social_post_drafts (
     created_by  UUID REFERENCES admin_users(id) ON DELETE SET NULL,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    -- social publishing (migration add_social_publishing.sql)
+    media_type       VARCHAR(10),
+    cover_url        TEXT,
+    alt_text         VARCHAR(1000),
+    source           VARCHAR(20) NOT NULL DEFAULT 'manual',
+    batch_id         UUID,
+    brief            JSONB,
+    scheduled_for    TIMESTAMPTZ,
+    approved_by      UUID REFERENCES admin_users(id) ON DELETE SET NULL,
+    approved_at      TIMESTAMPTZ,
+    external_post_id VARCHAR(255),
+    permalink        TEXT,
+    published_at     TIMESTAMPTZ,
+    publish_started_at TIMESTAMPTZ,
+    last_error       TEXT,
+    attempts         INT NOT NULL DEFAULT 0,
     CONSTRAINT chk_social_post_platform
-        CHECK (platform IN ('instagram', 'tiktok', 'youtube', 'pinterest')),
+        CHECK (platform IN ('instagram', 'facebook', 'x', 'pinterest', 'tiktok', 'youtube')),
     CONSTRAINT chk_social_post_status
-        CHECK (status IN ('draft', 'scheduled', 'published', 'failed'))
+        CHECK (status IN ('draft', 'review', 'approved', 'publishing', 'published', 'failed', 'rejected', 'scheduled')),
+    CONSTRAINT chk_social_post_media_type
+        CHECK (media_type IS NULL OR media_type IN ('image', 'video'))
 );
 
+CREATE INDEX IF NOT EXISTS ix_social_post_drafts_due
+    ON social_post_drafts (scheduled_for) WHERE status = 'approved';
+CREATE INDEX IF NOT EXISTS ix_social_post_drafts_status
+    ON social_post_drafts (status, updated_at DESC);
 CREATE INDEX IF NOT EXISTS ix_social_post_drafts_platform_updated
     ON social_post_drafts (platform, updated_at DESC);
 

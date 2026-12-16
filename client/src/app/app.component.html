@@ -180,7 +180,7 @@
   <!-- LOADING STATE -->
   <section class="catalog-state reveal-section" *ngIf="loading">
     <div class="loading-spinner"></div>
-    <p>Getting your crunch ready...</p>
+    <p>Getting your pantry ready...</p>
   </section>
 
   <!-- ERROR STATE -->
@@ -417,6 +417,89 @@
       <span>♡</span>
       <p>Our flavour collection is being prepared.</p>
     </div>
+  </section>
+
+  <!-- THE WIDER PANTRY: dry fruits, seeds, spices, grains -->
+  <section
+    *ngFor="let group of pantryGroups"
+    [id]="'pantry-' + group.key"
+    class="products-section reveal-section"
+    [hidden]="loading || !!error">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">From our pantry</span>
+        <h2>{{ group.title }}</h2>
+      </div>
+
+      <p>{{ group.blurb }}</p>
+    </div>
+
+    <div class="product-grid">
+      <article
+        class="product-card"
+        *ngFor="let product of group.products; trackBy: trackByProduct">
+
+        <a
+          [routerLink]="['/product', product.slug]"
+          class="product-image-wrap"
+          style="display:flex;text-decoration:none;color:inherit;">
+
+          <img
+            [src]="productImage(product)"
+            [alt]="'The Crunchy Heart ' + product.name"
+            loading="lazy"
+            (error)="handleImageError($event)" />
+
+          <span class="product-badge" *ngIf="product.variant.badge">
+            {{ product.variant.badge }}
+          </span>
+        </a>
+
+        <div class="product-info">
+          <a
+            [routerLink]="['/product', product.slug]"
+            class="product-name"
+            style="text-decoration:none;color:inherit;display:block;">
+            {{ product.name }}
+          </a>
+
+          <span class="product-weight">
+            {{ formatWeight(product) || getFlavorName(product) }}
+          </span>
+
+          <div class="product-price-row">
+            <strong *ngIf="getPrice(product) !== null">₹{{ getPrice(product) }}</strong>
+
+            <s class="product-mrp" *ngIf="getMrp(product) !== null">₹{{ getMrp(product) }}</s>
+
+            <span class="product-save" *ngIf="getDiscountPercent(product) > 0">
+              {{ getDiscountPercent(product) }}% off
+            </span>
+
+            <strong class="price-coming-soon" *ngIf="getPrice(product) === null">
+              Price coming soon
+            </strong>
+          </div>
+
+          <span class="product-stock-note" *ngIf="getStockNote(product)">
+            {{ getStockNote(product) }}
+          </span>
+
+          <button
+            class="add"
+            type="button"
+            [disabled]="!isAvailable(product)"
+            (click)="addToCart(product)">
+            {{ isAvailable(product) ? 'Add to Cart' : 'Sold Out' }}
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <p class="pantry-see-all">
+      <a [routerLink]="group.route">See all {{ group.title }} <span aria-hidden="true">→</span></a>
+    </p>
   </section>
 
   <!-- FESTIVE & GIFT BOXES (WITH CUSTOM COMBO BUILDER) -->

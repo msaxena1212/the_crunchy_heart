@@ -1,0 +1,11 @@
+{
+  "name": "crunchy-heart-social",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "node src/ingest.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}

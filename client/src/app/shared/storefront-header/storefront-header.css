@@ -65,22 +65,15 @@
   cursor: pointer;
 }
 
-.brand-heart {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  border: 1px solid #c6a45d;
-  border-radius: 50%;
-  background: #1e392a;
-  color: #f5df9f;
-  font-family: Georgia, serif;
-  font-size: 27px;
+.brand-logo {
+  display: block;
+  height: 62px;
+  width: auto;
   transition: transform 180ms ease;
 }
 
-.brand:hover .brand-heart {
-  transform: scale(1.06);
+.brand:hover .brand-logo {
+  transform: scale(1.04);
 }
 
 .brand-copy {
@@ -459,10 +452,8 @@ a:focus-visible {
     gap: 8px;
   }
 
-  .brand-heart {
-    width: 38px;
-    height: 38px;
-    font-size: 24px;
+  .brand-logo {
+    height: 50px;
   }
 
   .brand-copy strong {

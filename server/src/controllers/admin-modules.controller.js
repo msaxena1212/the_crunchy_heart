@@ -12,6 +12,10 @@ import {
     createSocialDraft,
     updateSocialDraft,
     publishSocialDraft,
+    approveSocialDraft,
+    rejectSocialDraft,
+    unscheduleSocialDraft,
+    uploadSocialMediaAdmin,
 } from '../services/admin-modules.service.js';
 import {
     getAdminProduct,
@@ -54,10 +58,14 @@ export const getCustomers = handler(req => listCustomers({ actor: actorOf(req), 
 export const getBusinessSettingsCtl = handler(() => getBusinessSettings());
 export const putBusinessSettings = handler(req => updateBusinessSettings({ fssaiLicenseNumber: req.body?.fssaiLicenseNumber }));
 export const getIntegrations = handler(req => integrationsStatus({ actor: actorOf(req) }));
-export const getSocialDrafts = handler(req => listSocialDrafts({ actor: actorOf(req), platform: req.query?.platform }));
+export const getSocialDrafts = handler(req => listSocialDrafts({ actor: actorOf(req), platform: req.query?.platform, status: req.query?.status }));
 export const postSocialDraft = handler(req => createSocialDraft({ actor: actorOf(req), input: req.body || {} }));
 export const putSocialDraft = handler(req => updateSocialDraft({ actor: actorOf(req), draftId: req.params.draftId, input: req.body || {} }));
 export const postPublishSocialDraft = handler(req => publishSocialDraft({ actor: actorOf(req), draftId: req.params.draftId }));
+export const postApproveSocialDraft = handler(req => approveSocialDraft({ actor: actorOf(req), draftId: req.params.draftId, scheduledFor: req.body?.scheduledFor }));
+export const postRejectSocialDraft = handler(req => rejectSocialDraft({ actor: actorOf(req), draftId: req.params.draftId, reason: req.body?.reason }));
+export const postUnscheduleSocialDraft = handler(req => unscheduleSocialDraft({ actor: actorOf(req), draftId: req.params.draftId }));
+export const postSocialMedia = handler(req => uploadSocialMediaAdmin({ actor: actorOf(req), buffer: Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0) }));
 
 export const getExportCatalogueCsv = async (req, res, next) => {
     try {

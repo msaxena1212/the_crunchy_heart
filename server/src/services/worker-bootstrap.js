@@ -4,6 +4,7 @@ import { runRefundSweep } from './refund.service.js';
 import { raiseRefundAlerts, deliverOperationalAlerts } from './ops-alert.service.js';
 import { createEmailAlertSender, readEmailConfig } from './ops-alert-email.service.js';
 import { expireOverdueHolds, runInventoryHoldExpirySweep } from './inventory-hold.service.js';
+import { runSocialPublishSweep } from './social-publishing.service.js';
 
 export const DEFAULT_ALERT_INTERVAL_MS = 60 * 1000;
 export const MIN_ALERT_INTERVAL_MS = 5 * 1000;
@@ -82,6 +83,12 @@ export function startConfiguredWorkers({ env = process.env, intervalMs } = {}) {
             }
         });
         started.push('inventory_hold_expiry');
+    }
+
+    if (workerEnabled('social_publish', env)) {
+        // Publishes only posts an administrator approved, once their scheduled time arrives.
+        startWorker({ name: 'social_publish', intervalMs: 60 * 1000, run: () => runSocialPublishSweep({ limit: 3, e: env }) });
+        started.push('social_publish');
     }
 
     return started;

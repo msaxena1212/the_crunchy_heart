@@ -148,15 +148,18 @@
   color: inherit;
 }
 
-.footer-brand-symbol {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1.5px solid var(--footer-gold);
-  color: var(--footer-gold);
-  font-size: 18px;
+.footer-logo-badge {
+  display: inline-flex;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: #fbf7ef;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.footer-brand-logo {
+  display: block;
+  height: 84px;
+  width: auto;
 }
 
 .footer-brand-copy {
