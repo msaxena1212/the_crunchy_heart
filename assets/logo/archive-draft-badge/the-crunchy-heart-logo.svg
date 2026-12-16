@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="cream" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#fffbef"/><stop offset="1" stop-color="#f6eed8"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d58a"/><stop offset=".5" stop-color="#c6922f"/><stop offset="1" stop-color="#f0c96b"/>
+    </linearGradient>
+    <radialGradient id="makhana" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f3e6c9"/><stop offset="1" stop-color="#dcc69a"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cbf3a"/><stop offset="1" stop-color="#2f7d1f"/>
+    </linearGradient>
+    <linearGradient id="almond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c98a52"/><stop offset="1" stop-color="#8a4f24"/>
+    </linearGradient>
+    <linearGradient id="cashew" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbeccb"/><stop offset="1" stop-color="#e2c48e"/>
+    </linearGradient>
+    <linearGradient id="chilli" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2382b"/><stop offset="1" stop-color="#a8161a"/>
+    </linearGradient>
+    <linearGradient id="anise" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a5a34"/><stop offset="1" stop-color="#5e2f17"/>
+    </linearGradient>
+    <path id="arcTop" d="M 165 500 A 335 335 0 0 1 835 500"/>
+    <path id="arcBottom" d="M 215 740 A 368 368 0 0 0 785 740"/>
+    <g id="leafShape">
+      <path d="M0 0 C 30 -40 95 -45 130 0 C 95 45 30 40 0 0 Z" fill="url(#leaf)"/>
+      <path d="M4 0 H 120" stroke="#d8efb4" stroke-width="3" fill="none" opacity=".8"/>
+    </g>
+    <g id="makhanaBall">
+      <circle r="1" fill="url(#makhana)"/>
+    </g>
+    <g id="dot"><circle r="7" fill="#c8662a"/><circle r="2.6" fill="#f2b45e"/></g>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="500" cy="500" r="490" fill="url(#gold)"/>
+  <circle cx="500" cy="500" r="472" fill="#2f7d1f"/>
+  <circle cx="500" cy="500" r="452" fill="#fffbef"/>
+  <circle cx="500" cy="500" r="440" fill="url(#cream)" stroke="#5aa02c" stroke-width="5"/>
+  <circle cx="500" cy="500" r="405" fill="none" stroke="#7cbf3a" stroke-width="3"/>
+
+  <!-- name -->
+  <text font-family="'Arial Rounded MT Bold','Nunito','Segoe UI Black',Arial,sans-serif" font-weight="900" font-size="92" fill="#1e5a1a" letter-spacing="4">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle">THE CRUNCHY HEART</textPath>
+  </text>
+
+  <!-- heart + sparks -->
+  <g transform="translate(500 300)">
+    <path d="M0 52 C -60 10 -66 -28 -40 -44 C -20 -56 -4 -42 0 -28 C 4 -42 20 -56 40 -44 C 66 -28 60 10 0 52 Z" fill="url(#leaf)"/>
+    <path d="M-26 -30 C -18 -38 -8 -34 -6 -26" stroke="#c9eb9b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#5aa02c">
+      <ellipse cx="-92" cy="-4" rx="9" ry="20" transform="rotate(-55 -92 -4)"/>
+      <ellipse cx="92" cy="-4" rx="9" ry="20" transform="rotate(55 92 -4)"/>
+      <ellipse cx="-70" cy="-48" rx="7" ry="16" transform="rotate(-30 -70 -48)"/>
+      <ellipse cx="70" cy="-48" rx="7" ry="16" transform="rotate(30 70 -48)"/>
+    </g>
+  </g>
+
+  <g transform="translate(500 515) scale(.9) translate(-500 -540)">
+  <!-- leaves behind the pile -->
+  <use href="#leafShape" transform="translate(470 520) rotate(200) scale(1.25)"/>
+  <use href="#leafShape" transform="translate(530 520) rotate(-20) scale(1.25)"/>
+  <use href="#leafShape" transform="translate(455 600) rotate(165) scale(1.1)"/>
+  <use href="#leafShape" transform="translate(545 600) rotate(15) scale(1.1)"/>
+
+  <!-- red chilli (spices), left -->
+  <g transform="translate(205 545) rotate(-22)">
+    <path d="M0 0 C 40 -34 140 -36 205 -10 C 150 -4 70 20 0 0 Z" fill="url(#chilli)"/>
+    <path d="M20 -10 C 70 -26 130 -26 180 -14" stroke="#ff8a74" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M200 -12 C 214 -16 226 -14 232 -24" stroke="#3f8a24" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M195 -22 C 206 -6 212 -6 214 -12 C 214 -20 206 -26 195 -22 Z" fill="#3f8a24"/>
+  </g>
+
+  <!-- star anise (spices) -->
+  <g transform="translate(300 715)">
+    <g fill="url(#anise)" stroke="#4a2410" stroke-width="2">
+      <path id="pod" d="M0 0 C 10 -12 14 -38 0 -52 C -14 -38 -10 -12 0 0 Z"/>
+      <use href="#pod" transform="rotate(45)"/><use href="#pod" transform="rotate(90)"/>
+      <use href="#pod" transform="rotate(135)"/><use href="#pod" transform="rotate(180)"/>
+      <use href="#pod" transform="rotate(225)"/><use href="#pod" transform="rotate(270)"/>
+      <use href="#pod" transform="rotate(315)"/>
+    </g>
+    <circle r="8" fill="#e7b46a"/>
+  </g>
+
+  <!-- almonds (dry fruits), right -->
+  <g transform="translate(700 560) rotate(30)">
+    <path d="M0 -58 C 34 -30 38 30 0 58 C -38 30 -34 -30 0 -58 Z" fill="url(#almond)" stroke="#6b3a17" stroke-width="2"/>
+    <path d="M-8 -36 C -16 -10 -16 14 -8 36" stroke="#e7b07c" stroke-width="4" fill="none" opacity=".7"/>
+  </g>
+  <g transform="translate(760 640) rotate(70)">
+    <path d="M0 -50 C 30 -26 33 26 0 50 C -33 26 -30 -26 0 -50 Z" fill="url(#almond)" stroke="#6b3a17" stroke-width="2"/>
+    <path d="M-7 -30 C -13 -8 -13 12 -7 30" stroke="#e7b07c" stroke-width="4" fill="none" opacity=".7"/>
+  </g>
+  <!-- cashew -->
+  <g transform="translate(690 700) rotate(-15)">
+    <path d="M-60 -10 C -60 -50 0 -62 40 -40 C 66 -26 70 10 50 30 C 40 40 28 34 30 22 C 34 0 20 -18 0 -20 C -24 -22 -36 -6 -36 12 C -36 30 -62 26 -60 -10 Z" fill="url(#cashew)" stroke="#b8935a" stroke-width="3"/>
+  </g>
+
+  <!-- makhana pile, centre -->
+  <g>
+    <g transform="translate(500 470)"><circle r="92" fill="url(#makhana)" stroke="#d2b98a" stroke-width="2"/>
+      <use href="#dot" x="-40" y="-30"/><use href="#dot" x="10" y="-55"/><use href="#dot" x="45" y="-10"/><use href="#dot" x="-55" y="20"/><use href="#dot" x="0" y="15"/><use href="#dot" x="40" y="45"/><use href="#dot" x="-20" y="60"/></g>
+    <g transform="translate(420 600)"><circle r="96" fill="url(#makhana)" stroke="#d2b98a" stroke-width="2"/>
+      <use href="#dot" x="-45" y="-35"/><use href="#dot" x="5" y="-60"/><use href="#dot" x="45" y="-20"/><use href="#dot" x="-60" y="15"/><use href="#dot" x="-5" y="10"/><use href="#dot" x="40" y="40"/><use href="#dot" x="-30" y="58"/></g>
+    <g transform="translate(580 600)"><circle r="96" fill="url(#makhana)" stroke="#d2b98a" stroke-width="2"/>
+      <use href="#dot" x="-40" y="-40"/><use href="#dot" x="15" y="-58"/><use href="#dot" x="55" y="-15"/><use href="#dot" x="-50" y="20"/><use href="#dot" x="5" y="12"/><use href="#dot" x="45" y="45"/><use href="#dot" x="-15" y="62"/></g>
+  </g>
+
+  <!-- front leaf -->
+  <use href="#leafShape" transform="translate(500 690) rotate(-8) scale(0.9)"/>
+
+  </g>
+  <!-- tagline -->
+  <text font-family="'Segoe Script','Brush Script MT','Comic Sans MS',cursive" font-weight="700" font-size="50" fill="#1e5a1a">
+    <textPath href="#arcBottom" startOffset="50%" text-anchor="middle">Goodness in Every Bite</textPath>
+  </text>
+  <g fill="#5aa02c">
+    <path transform="translate(200 690) scale(.42)" d="M0 52 C -60 10 -66 -28 -40 -44 C -20 -56 -4 -42 0 -28 C 4 -42 20 -56 40 -44 C 66 -28 60 10 0 52 Z"/>
+    <path transform="translate(800 690) scale(.42)" d="M0 52 C -60 10 -66 -28 -40 -44 C -20 -56 -4 -42 0 -28 C 4 -42 20 -56 40 -44 C 66 -28 60 10 0 52 Z"/>
+  </g>
+</svg>
