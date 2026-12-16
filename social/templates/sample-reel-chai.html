@@ -4,31 +4,31 @@
   body { width: 1080px; height: 1920px; position: relative; background: var(--green-dark); }
   .scene { position: absolute; inset: 0; overflow: hidden; }
   /* Scene 1: lifestyle photo, slow push-in, question */
-  .s1 img { animation: push 3.8s ease-out both; }
-  .s1 { animation: out 0.5s ease-in 3.30s forwards; }
+  .s1 img { animation: push 5.9s ease-out both; }
+  .s1 { animation: out 0.5s ease-in 5.40s forwards; }
   .s1 .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,60,41,0) 40%, rgba(11,60,41,.85) 100%); }
   .s1 h1 { position: absolute; left: 90px; right: 90px; bottom: 260px; color: #fff; font: 700 128px/1 var(--serif);
            animation: up .8s cubic-bezier(.2,.8,.2,1) .4s both; }
   .s1 h1 em { color: var(--cream); }
   /* Scene 2: three flavours stack in */
-  .s2 { background: var(--bg); animation: in .4s ease-out 3.30s both, out .5s ease-in 6.80s forwards; }
-  .s2 .eyebrow { position: absolute; left: 90px; top: 150px; animation: up .6s ease-out 3.40s both; }
-  .s2 h2 { position: absolute; left: 90px; right: 90px; top: 210px; font: 700 110px/1.02 var(--serif); animation: up .7s ease-out 3.45s both; }
+  .s2 { background: var(--bg); animation: in .4s ease-out 5.40s both, out .5s ease-in 10.00s forwards; }
+  .s2 .eyebrow { position: absolute; left: 90px; top: 150px; animation: up .6s ease-out 5.50s both; }
+  .s2 h2 { position: absolute; left: 90px; right: 90px; top: 210px; font: 700 110px/1.02 var(--serif); animation: up .7s ease-out 5.55s both; }
   .s2 h2 em { color: var(--green); font-style: italic; }
   .tile { position: absolute; width: 560px; height: 560px; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 70px rgba(58,36,18,.25); }
-  .t1 { left: 90px; top: 560px; transform: rotate(-4deg); animation: pop .7s cubic-bezier(.2,1.3,.4,1) 3.60s both; }
-  .t2 { right: 70px; top: 900px; transform: rotate(5deg); animation: pop .7s cubic-bezier(.2,1.3,.4,1) 3.90s both; }
-  .t3 { left: 140px; top: 1260px; transform: rotate(-2deg); animation: pop .7s cubic-bezier(.2,1.3,.4,1) 4.20s both; }
+  .t1 { left: 90px; top: 560px; transform: rotate(-4deg); animation: pop .7s cubic-bezier(.2,1.3,.4,1) 5.70s both; }
+  .t2 { right: 70px; top: 900px; transform: rotate(5deg); animation: pop .7s cubic-bezier(.2,1.3,.4,1) 6.00s both; }
+  .t3 { left: 140px; top: 1260px; transform: rotate(-2deg); animation: pop .7s cubic-bezier(.2,1.3,.4,1) 6.30s both; }
   .label { position: absolute; left: 24px; bottom: 24px; background: rgba(255,253,248,.94); padding: 14px 22px; border-radius: 999px;
            font: 700 32px/1 var(--sans); color: var(--green-dark); }
   /* Scene 3: brand end card */
   .s3 { background: var(--green); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px;
-        animation: in .5s ease-out 6.8s both; }
+        animation: in .5s ease-out 10.0s both; }
   .s3 .badge { width: 420px; height: 420px; border-radius: 50%; background: var(--surface); display: grid; place-items: center;
-               animation: pop .8s cubic-bezier(.2,1.3,.4,1) 7.00s both; }
+               animation: pop .8s cubic-bezier(.2,1.3,.4,1) 10.20s both; }
   .s3 .badge img { width: 340px; }
-  .s3 p { color: #fff; font: 600 italic 84px/1.1 var(--serif); text-align: center; animation: up .7s ease-out 7.40s both; }
-  .s3 .url { color: var(--cream); font-size: 40px; animation: up .7s ease-out 7.70s both; }
+  .s3 p { color: #fff; font: 600 italic 84px/1.1 var(--serif); text-align: center; animation: up .7s ease-out 10.60s both; }
+  .s3 .url { color: var(--cream); font-size: 40px; animation: up .7s ease-out 10.90s both; }
   @keyframes push { from { transform: scale(1.0); } to { transform: scale(1.12); } }
   @keyframes up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
   @keyframes in { from { opacity: 0; } to { opacity: 1; } }
@@ -36,16 +36,16 @@
   @keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 </style>
 <script type="application/json" id="voiceover">
-{"voice": "priyamvada", "speed": 1.05, "energy": 0.85, "pitch": 1.0,
- "music": {"style": "upbeat", "seed": 3, "volume": 0.9},
+{"voice": "swara", "style": "cheerful", "style_degree": 1.2, "speed": 0.97,
+ "music": {"style": "chill", "seed": 3, "volume": 0.7},
  "lines": [
-  {"at": 0.2, "text": "अरे वाह, चाय तैयार! क्रंच कहाँ है?"},
-  {"at": 3.5, "text": "पेरी पेरी, पुदीना, या क्रीम एंड ओनियन!"},
-  {"at": 7.2, "text": "द क्रंची हार्ट! शाम हो तो ऐसी!"}
+  {"at": 0.2, "text": "अरे, चाय बन गई? तो थोड़ा क्रंच भी हो जाए।"},
+  {"at": 5.6, "text": "पेरी पेरी, पुदीना, या क्रीम एंड ओनियन।"},
+  {"at": 10.2, "text": "द क्रंची हार्ट। प्यार से बना, आपके लिए।"}
  ]}
 </script>
 </head>
-<body data-duration="10.5">
+<body data-duration="15.5">
   <div class="scene s1"><img class="photo" src="../../client/src/assets/social-evening-chai.webp" alt=""><div class="shade"></div>
     <h1>Chai's ready.<br><em>Crunch?</em></h1></div>
   <div class="scene s2">

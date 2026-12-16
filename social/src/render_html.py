@@ -113,11 +113,20 @@ def azure_speak(text, spec, env):
                  "Content-Type": "application/ssml+xml",
                  "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
                  "User-Agent": "crunchy-social-render"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read()
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"Azure speech failed: HTTP {e.code} {e.reason} (check AZURE_SPEECH_KEY / AZURE_SPEECH_REGION)")
+    import http.client, time
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(2 * (attempt + 1)); continue
+            raise SystemExit(f"Azure speech failed: HTTP {e.code} {e.reason} (check AZURE_SPEECH_KEY / AZURE_SPEECH_REGION)")
+        except (http.client.IncompleteRead, ConnectionError, TimeoutError, urllib.error.URLError) as e:
+            if attempt == 3:
+                raise SystemExit(f"Azure speech failed after 4 tries: {type(e).__name__}")
+            time.sleep(2 * (attempt + 1))
     with wave.open(io.BytesIO(data)) as wf:
         pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16)
     audio = pcm.astype(np.float32) / 32768.0

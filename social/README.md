@@ -20,7 +20,8 @@ will design with them.
 
 Reels get a **lively Hindi voiceover over original Indian music**:
 - Claude writes punchy desi lines.
-- An offline Piper voice speaks them with expressive settings and a radio-style polish (free, runs on
+- Microsoft Azure's natural Hindi voices speak them (free tier; set `AZURE_SPEECH_KEY` in `.env`),
+  falling back to an offline Piper voice with expressive settings and a radio-style polish (free, runs on
   this PC; voices `priyamvada` female, `rohan` and `pratham` male).
 - `src/music.py` composes a fresh tabla/sitar-style groove for each reel (upbeat, festive or chill;
   no licensing), and it dips under the voice.
