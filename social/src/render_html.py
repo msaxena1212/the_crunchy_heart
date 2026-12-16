@@ -327,4 +327,14 @@ def reel(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
-    s = sp.add_parser("still"); s.add_argument("
+    s = sp.add_parser("still"); s.add_argument("design"); s.add_argument("out"); s.add_argument("--size", default="1080x1350")
+    s.set_defaults(fn=still)
+    r = sp.add_parser("reel"); r.add_argument("design"); r.add_argument("out"); r.add_argument("--size", default="1080x1920")
+    r.add_argument("--fps", type=int, default=30); r.add_argument("--no-voice", action="store_true"); r.add_argument("--seconds", type=float); r.add_argument("--cover")
+    r.set_defaults(fn=reel)
+    a = p.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()
