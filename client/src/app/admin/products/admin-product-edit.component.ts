@@ -1,3 +1,4 @@
+import { NUTRITION_ROWS, ProductLabelDetails, ProductNutrition } from '../../product.model';
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -68,6 +69,12 @@ export class AdminProductEditComponent implements OnInit {
     fssaiLicenseNumber: ''
   };
 
+  /** Pack-label details (FSSAI labelling). Edited as strings, sent as numbers. */
+  label = this.emptyLabel();
+  private labelSnapshot = '';
+  labelMissing: string[] = [];
+  readonly nutritionRows = NUTRITION_ROWS;
+
   isLoading = true;
   loadError = '';
   savingProduct = false;
@@ -120,6 +127,9 @@ export class AdminProductEditComponent implements OnInit {
       hsnCode: res.product.hsnCode ?? '',
       fssaiLicenseNumber: res.product.fssaiLicenseNumber ?? ''
     };
+    this.label = this.toLabelForm(res.product.labelDetails ?? null);
+    this.labelSnapshot = JSON.stringify(this.label);
+    this.labelMissing = res.product.labelMissing ?? [];
     this.imageBroken = false;
     this.rows = res.variants.map(v => this.toRow(v));
 
@@ -185,7 +195,8 @@ export class AdminProductEditComponent implements OnInit {
       this.form.productForm !== (this.product.productForm ?? '') ||
       this.form.heatLevel !== (this.product.heatLevel ?? '') ||
       this.form.hsnCode !== (this.product.hsnCode ?? '') ||
-      this.form.fssaiLicenseNumber !== (this.product.fssaiLicenseNumber ?? '')
+      this.form.fssaiLicenseNumber !== (this.product.fssaiLicenseNumber ?? '') ||
+      JSON.stringify(this.label) !== this.labelSnapshot
     );
   }
 
@@ -213,7 +224,8 @@ export class AdminProductEditComponent implements OnInit {
         productForm: this.form.productForm.trim() || null,
         heatLevel: this.form.heatLevel.trim() || null,
         hsnCode: this.form.hsnCode.trim() || null,
-        fssaiLicenseNumber: this.form.fssaiLicenseNumber.trim() || null
+        fssaiLicenseNumber: this.form.fssaiLicenseNumber.trim() || null,
+        labelDetails: this.fromLabelForm()
       })
       .subscribe({
         next: res => {
@@ -376,5 +388,47 @@ export class AdminProductEditComponent implements OnInit {
       return 'Your session has expired. Please sign in again.';
     }
     return err?.error?.message || fallback;
+  }
+
+  private emptyLabel() {
+    const nutrition = {} as Record<keyof ProductNutrition, string>;
+    for (const r of NUTRITION_ROWS) nutrition[r.key] = '';
+    return {
+      ingredients: '', allergens: '', veg: '' as '' | 'veg' | 'non-veg', shelfLifeMonths: '', storage: '',
+      manufacturer: '', countryOfOrigin: 'India', servingSizeG: '', nutrition,
+    };
+  }
+
+  private toLabelForm(d: ProductLabelDetails | null) {
+    const f = this.emptyLabel();
+    if (!d) return f;
+    const str = (v: number | null | undefined) => (v === null || v === undefined ? '' : String(v));
+    f.ingredients = d.ingredients ?? '';
+    f.allergens = d.allergens ?? '';
+    f.veg = d.veg ?? '';
+    f.shelfLifeMonths = str(d.shelfLifeMonths);
+    f.storage = d.storage ?? '';
+    f.manufacturer = d.manufacturer ?? '';
+    f.countryOfOrigin = d.countryOfOrigin ?? '';
+    f.servingSizeG = str(d.servingSizeG);
+    for (const r of NUTRITION_ROWS) f.nutrition[r.key] = str(d.nutrition?.[r.key]);
+    return f;
+  }
+
+  private fromLabelForm(): ProductLabelDetails {
+    const num = (v: string) => (String(v ?? '').trim() === '' ? null : Number(v));
+    const nutrition = {} as ProductNutrition;
+    for (const r of NUTRITION_ROWS) nutrition[r.key] = num(this.label.nutrition[r.key]);
+    return {
+      ingredients: this.label.ingredients.trim() || null,
+      allergens: this.label.allergens.trim() || null,
+      veg: this.label.veg || null,
+      shelfLifeMonths: num(this.label.shelfLifeMonths),
+      storage: this.label.storage.trim() || null,
+      manufacturer: this.label.manufacturer.trim() || null,
+      countryOfOrigin: this.label.countryOfOrigin.trim() || null,
+      servingSizeG: num(this.label.servingSizeG),
+      nutrition,
+    };
   }
 }

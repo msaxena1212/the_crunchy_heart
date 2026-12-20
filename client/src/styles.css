@@ -4196,7 +4196,8 @@ input:focus-visible {
     display: flex;
   }
 
-  .mobile-navigation button {
+  .mobile-navigation button,
+  .mobile-navigation > a {
     width: 100%;
     min-height: 46px;
     padding: 10px 12px;
@@ -7697,3 +7698,8 @@ body.modal-open {
 .pantry-see-all a:hover {
   color: #9a6039;
 }
+
+/* Homepage teaser links to standalone pages */
+.faq-more { text-align: center; margin: 20px 0 0; font-weight: 600; }
+.faq-more a, .story-more-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.story-more-link { display: inline-block; margin: 8px 0 16px; font-weight: 600; }

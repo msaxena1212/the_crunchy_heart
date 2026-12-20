@@ -112,7 +112,7 @@
       <span>You save (MRP)</span>
       <strong>−₹{{ totalSavings | number:'1.0-0' }}</strong>
     </div>
-    <p class="drawer-tax-note">Shipping (FREE above ₹499, else ₹149) &amp; taxes at checkout</p>
+    <p class="drawer-tax-note">{{ policy.taxLine }} · {{ policy.freeShippingLine }}, else ₹{{ policy.flatShipping }}</p>
 
     <div class="drawer-actions">
       <a routerLink="/checkout" (click)="close()" class="checkout-btn">

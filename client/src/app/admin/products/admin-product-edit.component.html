@@ -91,6 +91,37 @@
           </label>
         </div>
 
+        <fieldset class="label-fieldset">
+          <legend>Pack label details (shown on the product page)</legend>
+          <p class="label-hint">Copy these exactly from the physical pack label. Empty fields are hidden on the storefront.</p>
+          <p class="label-warn" *ngIf="labelMissing.length">Still missing: {{ labelMissing.join(', ') }}</p>
+
+          <label class="field"><span>Ingredients (descending order by weight)</span>
+            <textarea rows="2" [(ngModel)]="label.ingredients" maxlength="2000" placeholder="e.g. Fox nut (makhana) 92%, edible oil, salt, spices"></textarea></label>
+          <label class="field"><span>Allergen statement</span>
+            <input type="text" [(ngModel)]="label.allergens" maxlength="500" placeholder="e.g. Contains milk. May contain traces of nuts." /></label>
+          <div class="label-grid">
+            <label class="field"><span>Veg / non-veg mark</span>
+              <select [(ngModel)]="label.veg"><option value="">Not set</option><option value="veg">Veg (green dot)</option><option value="non-veg">Non-veg (brown dot)</option></select></label>
+            <label class="field"><span>Shelf life (months from packing)</span>
+              <input type="number" min="0" step="1" [(ngModel)]="label.shelfLifeMonths" /></label>
+            <label class="field"><span>Serving size (g)</span>
+              <input type="number" min="0" step="0.1" [(ngModel)]="label.servingSizeG" /></label>
+            <label class="field"><span>Country of origin</span>
+              <input type="text" [(ngModel)]="label.countryOfOrigin" maxlength="80" /></label>
+          </div>
+          <label class="field"><span>Storage instructions</span>
+            <input type="text" [(ngModel)]="label.storage" maxlength="500" placeholder="e.g. Store in a cool, dry place. Keep sealed after opening." /></label>
+          <label class="field"><span>Manufactured / packed by (name and address)</span>
+            <textarea rows="2" [(ngModel)]="label.manufacturer" maxlength="500"></textarea></label>
+
+          <p class="label-sub">Nutrition per 100 g</p>
+          <div class="label-grid">
+            <label class="field" *ngFor="let r of nutritionRows"><span>{{ r.label }} ({{ r.unit }})</span>
+              <input type="number" min="0" step="0.01" [(ngModel)]="label.nutrition[r.key]" /></label>
+          </div>
+        </fieldset>
+
         <div class="toggles">
           <label class="check"><input type="checkbox" [(ngModel)]="form.isActive" /> Visible on the storefront</label>
           <label class="check"><input type="checkbox" [(ngModel)]="form.isFeatured" /> Featured</label>

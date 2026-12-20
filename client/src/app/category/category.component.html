@@ -18,7 +18,7 @@
         <li><strong>{{ items.length }}</strong> products</li>
         <li *ngIf="info.perKg">Priced per kg</li>
         <li>Packed fresh to order</li>
-        <li>Free shipping above ₹499</li>
+        <li>{{ policy.freeShippingLine }}</li>
       </ul>
     </div>
   </section>
@@ -98,7 +98,7 @@
       <div class="cat-grid" *ngIf="visibleItems.length">
         <article class="cat-card" *ngFor="let item of visibleItems; trackBy: trackItem">
 
-          <a class="cat-card-media" [routerLink]="['/product', item.product.slug]" [attr.aria-label]="'View ' + item.product.name">
+          <a class="cat-card-media" [routerLink]="['/product', item.product.slug]" [queryParams]="{ variant: item.selected.sku.toLowerCase() }" [attr.aria-label]="'View ' + item.product.name">
             <img [src]="imageFor(item)" [alt]="item.product.name" loading="lazy" />
             <span class="cat-badge" *ngIf="item.selected.badge">{{ item.selected.badge }}</span>
           </a>
@@ -106,7 +106,7 @@
           <div class="cat-card-body">
             <span class="cat-family" *ngIf="item.product.subcategory">{{ item.product.subcategory.name }}</span>
 
-            <h3><a [routerLink]="['/product', item.product.slug]">{{ item.product.name }}</a></h3>
+            <h3><a [routerLink]="['/product', item.product.slug]" [queryParams]="{ variant: item.selected.sku.toLowerCase() }">{{ item.product.name }}</a></h3>
 
             <p class="cat-desc" *ngIf="item.product.shortDescription">{{ item.product.shortDescription }}</p>
 

@@ -1,3 +1,4 @@
+import { STORE_POLICY } from '../shared/store-policy';
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
@@ -16,6 +17,7 @@ import { CustomerAuthService } from '../shared/customer-auth.service';
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent implements OnInit {
+  readonly policy = STORE_POLICY;
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly cartService = inject(CartService);

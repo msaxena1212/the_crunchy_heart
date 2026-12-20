@@ -1,3 +1,4 @@
+import { STORE_POLICY } from '../shared/store-policy';
 import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -260,6 +261,7 @@ type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'name';
   styleUrl: './category.component.css'
 })
 export class CategoryComponent implements OnInit {
+  readonly policy = STORE_POLICY;
   private readonly route = inject(ActivatedRoute);
   private readonly productService = inject(ProductService);
   private readonly cartService = inject(CartService);
@@ -285,7 +287,7 @@ export class CategoryComponent implements OnInit {
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       this.slug = params.get('slug') ?? (this.route.snapshot.data['slug'] || 'all');
       this.activeFamily = 'all';
-      this.search = '';
+      this.search = this.route.snapshot.queryParamMap.get('q') ?? '';
       this.sort = 'featured';
       this.load();
     });

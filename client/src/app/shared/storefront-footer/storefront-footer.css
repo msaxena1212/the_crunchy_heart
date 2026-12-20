@@ -400,3 +400,14 @@
 }
 
 .footer-fssai { display: block; color: inherit; opacity: .85; font-size: .9rem; }
+
+.footer-legal {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.footer-legal p { margin: 0 0 4px; }
+.footer-legal a { color: inherit; text-decoration: underline; }

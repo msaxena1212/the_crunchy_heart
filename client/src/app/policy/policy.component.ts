@@ -1,3 +1,5 @@
+import { StoreInfoService } from '../shared/store-info.service';
+import { STORE_POLICY } from '../shared/store-policy';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -30,8 +32,8 @@ const POLICIES: Record<string, PolicyPage> = {
   shipping: {
     title: 'Shipping & Delivery',
     sections: [
-      { heading: 'Charges', body: 'Free delivery on orders of ₹499 and above. Orders below ₹499 have a flat ₹149 shipping charge.' },
-      { heading: 'Delivery time', body: 'Orders are dispatched within 1-2 business days. Delivery typically takes 3-7 business days depending on your location.' },
+      { heading: 'Charges', body: `${STORE_POLICY.freeShippingLine}. ${STORE_POLICY.flatShippingLine}` },
+      { heading: 'Delivery time', body: `Orders are dispatched within ${STORE_POLICY.dispatchSla}. Delivery typically takes ${STORE_POLICY.deliveryWindow} depending on your location.` },
       { heading: 'Tracking', body: 'You can track your order from the Orders page using your order number.' },
     ],
   },
@@ -74,5 +76,19 @@ const POLICIES: Record<string, PolicyPage> = {
 export class PolicyComponent {
   private route = inject(ActivatedRoute);
   private type = toSignal(this.route.paramMap.pipe(map(m => m.get('type') ?? '')), { initialValue: '' });
-  page = computed(() => POLICIES[this.type()] ?? null);
+  private info = inject(StoreInfoService).info;
+  page = computed(() => this.type() === 'grievance' ? this.grievancePage() : (POLICIES[this.type()] ?? null));
+
+  private grievancePage() {
+    const i = this.info();
+    return {
+      title: 'Grievance Redressal',
+      sections: [
+        { heading: 'Grievance Officer', body: `Complaints about orders, products, payments or your personal data can be sent to our Grievance Officer at ${i.grievanceOfficerEmail}.` },
+        { heading: 'Timelines', body: 'We acknowledge every complaint within 48 hours and aim to resolve it within 30 days of receipt.' },
+        { heading: 'What to include', body: 'Your name, phone number, order number (if any), a description of the issue and any photos.' },
+        { heading: 'Seller details', body: `${i.legalEntityName}, ${i.registeredAddress}.${i.gstin ? ' GSTIN: ' + i.gstin + '.' : ''}${i.fssaiLicenseNumber ? ' FSSAI Lic. No. ' + i.fssaiLicenseNumber + '.' : ''}` },
+      ],
+    };
+  }
 }

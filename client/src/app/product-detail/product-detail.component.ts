@@ -1,3 +1,4 @@
+import { STORE_POLICY } from '../shared/store-policy';
 
 import { StoreInfoService } from '../shared/store-info.service';
 import { DOCUMENT, CommonModule } from '@angular/common';
@@ -13,7 +14,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ProductService } from '../product.service';
-import { Product, ProductMedia, ProductVariant } from '../product.model';
+import { NUTRITION_ROWS, Product, ProductLabelDetails, ProductMedia, ProductVariant } from '../product.model';
 import { CartService } from '../cart.service';
 
 @Component({
@@ -24,12 +25,24 @@ import { CartService } from '../cart.service';
   styleUrl: './product-detail.component.css',
 })
 export class ProductDetailComponent implements OnInit {
+  readonly policy = STORE_POLICY;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly productService = inject(ProductService);
   private readonly cartService = inject(CartService);
   private readonly titleService = inject(Title);
-  readonly fssai = inject(StoreInfoService).fssaiLicenseNumber;
+  private readonly storeInfoService = inject(StoreInfoService);
+  readonly fssai = this.storeInfoService.fssaiLicenseNumber;
+  readonly storeInfo = this.storeInfoService.info;
+  readonly nutritionRows = NUTRITION_ROWS;
+
+  get label(): ProductLabelDetails | null {
+    return this.product?.labelDetails ?? null;
+  }
+
+  perServe(per100: number | null, servingG: number): string {
+    return per100 === null ? '' : (Math.round(per100 * servingG) / 100).toString();
+  }
   private readonly metaService = inject(Meta);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
@@ -87,8 +100,7 @@ export class ProductDetailComponent implements OnInit {
         next: product => {
           this.product = product;
           this.activeMediaIndex = 0;
-          this.selectedVariant =
-            product.variant ?? product.variants?.[0] ?? null;
+          this.selectedVariant = this.variantFromUrl(product);
 
           this.loading = false;
 
@@ -112,10 +124,28 @@ export class ProductDetailComponent implements OnInit {
       });
   }
 
+  /** Variant named by ?variant=<sku> (case-insensitive), else the product's default. */
+  private variantFromUrl(product: Product): ProductVariant | null {
+    const fallback = product.variant ?? product.variants?.[0] ?? null;
+    const wanted = this.route.snapshot.queryParamMap.get('variant')?.toLowerCase();
+    if (!wanted) return fallback;
+    const match = product.variants?.find(v => v.sku.toLowerCase() === wanted);
+    if (!match) {
+      void this.router.navigate([], { relativeTo: this.route, queryParams: { variant: null }, queryParamsHandling: 'merge', replaceUrl: true }).then(() => this.updateProductMetadata());
+    }
+    return match ?? fallback;
+  }
+
   selectVariant(variant: ProductVariant): void {
     this.selectedVariant = variant;
     this.quantity = 1;
     this.addedToCart = false;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { variant: variant.sku.toLowerCase() },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    }).then(() => this.updateProductMetadata()); // the router re-applies the route title on every navigation
 
     this.updateProductMetadata();
   }

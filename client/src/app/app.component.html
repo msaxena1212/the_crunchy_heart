@@ -218,6 +218,7 @@
 
         <a
           [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
           class="product-image-wrap raw-product-image"
           style="display:flex;text-decoration:none;color:inherit;">
 
@@ -238,6 +239,7 @@
           <div class="product-topline">
             <a
               [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
               class="product-name"
               style="text-decoration:none;color:inherit;">
               Raw Makhana
@@ -349,6 +351,7 @@
 
         <a
           [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
           class="product-image-wrap flavour-product-image"
           [class]="product.variant.tone || ''"
           style="display:flex;text-decoration:none;color:inherit;">
@@ -369,6 +372,7 @@
         <div class="product-info">
           <a
             [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
             class="product-name"
             style="text-decoration:none;color:inherit;cursor:pointer;display:block;">
             {{ getFlavorName(product) }} Makhana
@@ -442,6 +446,7 @@
 
         <a
           [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
           class="product-image-wrap"
           style="display:flex;text-decoration:none;color:inherit;">
 
@@ -459,6 +464,7 @@
         <div class="product-info">
           <a
             [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
             class="product-name"
             style="text-decoration:none;color:inherit;display:block;">
             {{ product.name }}
@@ -521,6 +527,8 @@
       </p>
     </div>
 
+    <p class="faq-more"><a routerLink="/gifting">Explore all gifting &amp; corporate hampers →</a></p>
+
     <!-- PRE-CURATED CHEF'S GIFT BOXES -->
     <div class="product-grid festive-curated-grid" *ngIf="festiveProducts.length">
       <article
@@ -529,6 +537,7 @@
 
         <a
           [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
           class="product-image-wrap festive-product-image"
           [class]="product.variant.tone || 'gold'"
           style="display:flex;text-decoration:none;color:inherit;">
@@ -549,6 +558,7 @@
         <div class="product-info">
           <a
             [routerLink]="['/product', product.slug]"
+          [queryParams]="variantQuery(product)"
             class="product-name"
             style="text-decoration:none;color:inherit;cursor:pointer;display:block;">
             {{ product.variant.name }}
@@ -941,6 +951,8 @@
         a family recipe or a festive gift.
       </p>
 
+      <a class="story-more-link" routerLink="/our-story">Read our full story →</a>
+
       <div class="story-signature">
         <span>♡</span>
         <span>Made with <strong>♥</strong> by The Crunchy Heart</span>
@@ -1018,7 +1030,7 @@
       </div>
 
       <a
-        href="https://www.instagram.com/thecrunchyheart/"
+        href="https://www.instagram.com/thcrunchyheart_official/"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Follow The Crunchy Heart on Instagram"
@@ -1083,7 +1095,7 @@
           <span class="guarantee-pill">🌱 100% Satvik &amp; Natural</span>
           <span class="guarantee-pill">🔥 0% Palm Oil • Slow Roasted</span>
           <span class="guarantee-pill">✨ Grade-Sorted, No Fillers</span>
-          <span class="guarantee-pill">⚡ Dispatched Within 24 Hours</span>
+          <span class="guarantee-pill">⚡ {{ policy.dispatchLine }}</span>
         </div>
       </div>
     </div>
@@ -1092,7 +1104,7 @@
   <!-- CUSTOMER TESTIMONIALS -->
   <section class="testimonials-section reveal-section">
     <div class="section-heading centered">
-      <span class="eyebrow">The happy shoutouts</span>
+      <span class="eyebrow">Customer stories</span>
       <h2>Good crunch deserves <em>good company.</em></h2>
       <p>
         Loved by mindful snackers, home cooks, fitness enthusiasts, and gifting families across India.
@@ -1102,15 +1114,7 @@
     <div class="reviews-grid">
       <article class="review-card" *ngFor="let review of reviews">
         <div class="review-header">
-          <div class="review-stars" aria-label="5 stars rating">
-            <span *ngFor="let s of [1,2,3,4,5]">★</span>
-          </div>
-          <span class="review-verified-badge">
-            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
-              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
-            </svg>
-            {{ review.tag }}
-          </span>
+          <span class="review-verified-badge">{{ review.tag }}</span>
         </div>
         <p class="review-quote">“{{ review.text }}”</p>
         <div class="review-footer">
@@ -1137,7 +1141,7 @@
     <div class="faq-container">
       <div
         class="faq-item"
-        *ngFor="let item of faqs; let i = index"
+        *ngFor="let item of faqs.slice(0, 4); let i = index"
         [class.is-open]="item.open">
         <button
           type="button"
@@ -1152,6 +1156,7 @@
         </div>
       </div>
     </div>
+    <p class="faq-more"><a routerLink="/faq">See all FAQs →</a></p>
   </section>
 
   <!-- CRUNCH CLUB / NEWSLETTER -->

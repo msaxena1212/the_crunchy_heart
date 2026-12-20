@@ -1,3 +1,5 @@
+import { ProductLabelDetails } from '../product.model';
+import { StoreInfo } from '../shared/store-info.service';
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpEvent, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
@@ -270,6 +272,8 @@ export interface AdminProductDetail {
   heatLevel?: string | null;
   hsnCode?: string | null;
   fssaiLicenseNumber?: string | null;
+  labelDetails?: ProductLabelDetails | null;
+  labelMissing?: string[];
   updatedAt: string;
 }
 
@@ -320,6 +324,7 @@ export interface AdminProductInput {
   heatLevel?: string | null;
   hsnCode?: string | null;
   fssaiLicenseNumber?: string | null;
+  labelDetails?: ProductLabelDetails | null;
 }
 
 export interface AdminVariantInput {
@@ -617,14 +622,14 @@ export class AdminService {
     );
   }
 
-  getBusinessSettings(): Observable<{ success: boolean; fssaiLicenseNumber: string | null }> {
-    return this.http.get<{ success: boolean; fssaiLicenseNumber: string | null }>(
+  getBusinessSettings(): Observable<{ success: boolean } & StoreInfo> {
+    return this.http.get<{ success: boolean } & StoreInfo>(
       `${this.api}/settings/business`, { withCredentials: true });
   }
 
-  saveBusinessSettings(fssaiLicenseNumber: string): Observable<{ success: boolean; fssaiLicenseNumber: string | null }> {
-    return this.http.put<{ success: boolean; fssaiLicenseNumber: string | null }>(
-      `${this.api}/settings/business`, { fssaiLicenseNumber }, { withCredentials: true, headers: this.getCsrfHeaders() });
+  saveBusinessSettings(settings: Partial<StoreInfo>): Observable<{ success: boolean } & StoreInfo> {
+    return this.http.put<{ success: boolean } & StoreInfo>(
+      `${this.api}/settings/business`, settings, { withCredentials: true, headers: this.getCsrfHeaders() });
   }
 
   dispatchCodOrder(orderNumber: string): Observable<any> {

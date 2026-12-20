@@ -232,8 +232,16 @@ async function buildDynamicSitemapXml(baseUrl) {
   const staticRoutes = [
     { loc: `${cleanBase}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${cleanBase}/shop`, priority: '0.9', changefreq: 'daily' },
-    { loc: `${cleanBase}/gifting`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${cleanBase}/bulk`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${cleanBase}/gifting`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${cleanBase}/our-story`, priority: '0.6', changefreq: 'monthly' },
+    { loc: `${cleanBase}/faq`, priority: '0.6', changefreq: 'monthly' },
+    { loc: `${cleanBase}/quality`, priority: '0.5', changefreq: 'monthly' },
+    { loc: `${cleanBase}/policy/shipping`, priority: '0.4', changefreq: 'monthly' },
+    { loc: `${cleanBase}/policy/refunds`, priority: '0.4', changefreq: 'monthly' },
+    { loc: `${cleanBase}/policy/privacy`, priority: '0.3', changefreq: 'monthly' },
+    { loc: `${cleanBase}/policy/terms`, priority: '0.3', changefreq: 'monthly' },
+    { loc: `${cleanBase}/policy/grievance`, priority: '0.3', changefreq: 'monthly' },
   ];
 
   const urls = [];
@@ -495,6 +503,7 @@ app.get('/api/products/:slug', async (req, res, next) => {
           p.brand,
           p.is_featured,
           p.sort_order,
+          p.label_details,
 
           c.id AS category_id,
           c.name AS category_name,
@@ -576,6 +585,7 @@ app.get('/api/products/:slug', async (req, res, next) => {
       slug: first.slug,
       description: first.description,
       shortDescription: first.short_description,
+      labelDetails: first.label_details ?? null,
       brand: first.brand,
       featured: first.is_featured,
       imageUrl: first.image_url ?? null,
