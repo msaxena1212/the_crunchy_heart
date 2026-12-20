@@ -1,3 +1,4 @@
+import { ProductLabelDetails } from './product.model';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
@@ -23,6 +24,7 @@ export interface ProductDetail {
   imageUrl?: string | null;
   media?: { url: string; type: 'image' | 'video'; alt?: string | null }[];
   subcategory?: { name: string; slug: string } | null;
+  labelDetails?: ProductLabelDetails | null;
 
   category: {
     name: string;
@@ -208,6 +210,9 @@ export class ProductService {
 
             subcategory:
               detail.subcategory ?? null,
+
+            labelDetails:
+              detail.labelDetails ?? null,
 
             category:
               detail.category,

@@ -1,6 +1,7 @@
+import { STORE_POLICY } from '../store-policy';
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, HostListener, OnDestroy, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../cart.service';
 import { CustomerAuthService, CustomerUser } from '../customer-auth.service';
 import { ScrollLockService } from '../scroll-lock.service';
@@ -8,11 +9,12 @@ import { ScrollLockService } from '../scroll-lock.service';
 @Component({
   selector: 'tch-storefront-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './storefront-header.html',
   styleUrl: './storefront-header.css',
 })
 export class StorefrontHeader implements OnDestroy {
+  readonly policy = STORE_POLICY;
   private readonly router = inject(Router);
   private readonly cartService = inject(CartService);
   private readonly customerAuthService = inject(CustomerAuthService);

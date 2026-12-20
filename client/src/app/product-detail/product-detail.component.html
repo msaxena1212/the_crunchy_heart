@@ -274,8 +274,8 @@
 
                 <!-- Delivery assurances -->
                 <ul class="product-assurances">
-                    <li><span aria-hidden="true">🚚</span> Free shipping above ₹499</li>
-                    <li><span aria-hidden="true">📦</span> Dispatched within 24 hours</li>
+                    <li><span aria-hidden="true">🚚</span> {{ policy.freeShippingLine }}</li>
+                    <li><span aria-hidden="true">📦</span> {{ policy.dispatchLine }}</li>
                     <li><span aria-hidden="true">🔒</span> Secure online payments</li>
                     <li *ngIf="fssai()"><span aria-hidden="true">✓</span> FSSAI Lic. No. {{ fssai() }}</li>
                 </ul>
@@ -299,6 +299,44 @@
                     </p>
 
                 </div>
+
+                <!-- Pack label information (Admin → Products → Pack label details) -->
+                <section class="product-label-info" aria-labelledby="label-info-heading">
+                    <h2 id="label-info-heading">Product Information</h2>
+                    <ng-container *ngIf="label as l">
+                        <p class="label-veg" *ngIf="l.veg">
+                            <span class="veg-mark" [class.non-veg]="l.veg === 'non-veg'" aria-hidden="true"><span></span></span>
+                            {{ l.veg === 'veg' ? 'Vegetarian' : 'Non-vegetarian' }}
+                        </p>
+                        <dl class="label-list">
+                            <ng-container *ngIf="l.ingredients"><dt>Ingredients</dt><dd>{{ l.ingredients }}</dd></ng-container>
+                            <ng-container *ngIf="l.allergens"><dt>Allergens</dt><dd>{{ l.allergens }}</dd></ng-container>
+                            <ng-container *ngIf="l.shelfLifeMonths"><dt>Shelf life</dt><dd>Best before {{ l.shelfLifeMonths }} months from packing</dd></ng-container>
+                            <ng-container *ngIf="l.storage"><dt>Storage</dt><dd>{{ l.storage }}</dd></ng-container>
+                            <ng-container *ngIf="l.manufacturer"><dt>Manufactured / packed by</dt><dd>{{ l.manufacturer }}</dd></ng-container>
+                            <ng-container *ngIf="l.countryOfOrigin"><dt>Country of origin</dt><dd>{{ l.countryOfOrigin }}</dd></ng-container>
+                        </dl>
+                        <table class="nutrition-table" *ngIf="l.nutrition">
+                            <caption>Nutrition information</caption>
+                            <thead><tr><th scope="col">Nutrient</th><th scope="col">Per 100 g</th><th scope="col" *ngIf="l.servingSizeG">Per serve ({{ l.servingSizeG }} g)</th></tr></thead>
+                            <tbody>
+                                <ng-container *ngFor="let r of nutritionRows">
+                                    <tr *ngIf="l.nutrition[r.key] !== null">
+                                        <th scope="row">{{ r.label }}</th>
+                                        <td>{{ l.nutrition[r.key] }} {{ r.unit }}</td>
+                                        <td *ngIf="l.servingSizeG">{{ perServe(l.nutrition[r.key], l.servingSizeG) }} {{ r.unit }}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </ng-container>
+                    <dl class="label-list">
+                        <ng-container *ngIf="selectedVariant.weightGrams"><dt>Net quantity</dt><dd>{{ selectedVariant.weightGrams }} g</dd></ng-container>
+                        <dt>Marketed by</dt><dd>{{ storeInfo().legalEntityName }}, {{ storeInfo().registeredAddress }}</dd>
+                        <dt>Customer care</dt><dd><a [href]="'mailto:' + storeInfo().grievanceOfficerEmail">{{ storeInfo().grievanceOfficerEmail }}</a></dd>
+                        <ng-container *ngIf="fssai()"><dt>FSSAI Lic. No.</dt><dd>{{ fssai() }}</dd></ng-container>
+                    </dl>
+                </section>
 
                 <!-- Product Highlights -->
                 <div class="product-highlights">

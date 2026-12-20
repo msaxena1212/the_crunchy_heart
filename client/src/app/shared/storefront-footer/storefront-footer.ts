@@ -1,3 +1,4 @@
+import { STORE_POLICY } from '../store-policy';
 
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
@@ -11,9 +12,12 @@ import { StoreInfoService } from '../store-info.service';
   styleUrl: './storefront-footer.css',
 })
 export class StorefrontFooter {
+  readonly policy = STORE_POLICY;
   private readonly router = inject(Router);
 
-  readonly fssai = inject(StoreInfoService).fssaiLicenseNumber;
+  private readonly storeInfo = inject(StoreInfoService);
+  readonly fssai = this.storeInfo.fssaiLicenseNumber;
+  readonly info = this.storeInfo.info;
 
   readonly currentYear = new Date().getFullYear();
 

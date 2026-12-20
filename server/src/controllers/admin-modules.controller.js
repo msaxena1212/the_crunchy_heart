@@ -56,7 +56,17 @@ export const putCoupon = handler(req => updateCoupon({ actor: actorOf(req), coup
 export const getCoupons = handler(req => listCoupons({ actor: actorOf(req), limit: req.query?.limit }));
 export const getCustomers = handler(req => listCustomers({ actor: actorOf(req), search: req.query?.search, limit: req.query?.limit }));
 export const getBusinessSettingsCtl = handler(() => getBusinessSettings());
-export const putBusinessSettings = handler(req => updateBusinessSettings({ fssaiLicenseNumber: req.body?.fssaiLicenseNumber }));
+export const putBusinessSettings = handler(req => {
+    const b = req.body || {};
+    return updateBusinessSettings({
+        fssaiLicenseNumber: b.fssaiLicenseNumber,
+        gstin: b.gstin,
+        legalEntityName: b.legalEntityName,
+        registeredAddress: b.registeredAddress,
+        grievanceOfficerEmail: b.grievanceOfficerEmail,
+        claims: b.claims,
+    });
+});
 export const getIntegrations = handler(req => integrationsStatus({ actor: actorOf(req) }));
 export const getSocialDrafts = handler(req => listSocialDrafts({ actor: actorOf(req), platform: req.query?.platform, status: req.query?.status }));
 export const postSocialDraft = handler(req => createSocialDraft({ actor: actorOf(req), input: req.body || {} }));

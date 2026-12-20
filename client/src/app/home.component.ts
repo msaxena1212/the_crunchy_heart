@@ -1,3 +1,5 @@
+import { HOME_FAQS } from './shared/site-content';
+import { STORE_POLICY } from './shared/store-policy';
 
 import {
   AfterViewInit,
@@ -17,7 +19,7 @@ import {
 
 import { Product } from './product.model';
 import { ProductService } from './product.service';
-import { SUTA_GUIDES } from './bulk/bulk.data';
+import { BULK_MOQ_KG, SUTA_GUIDES } from './bulk/bulk.data';
 
 import { Subject, takeUntil } from 'rxjs';
 
@@ -43,6 +45,13 @@ interface InstagramItem {
 })
 export class HomeComponent
   implements OnInit, AfterViewInit, OnDestroy {
+  readonly policy = STORE_POLICY;
+
+  /** Carries the card's variant to the PDP so the same pack/flavour opens. */
+  variantQuery(product: Product): { variant: string } | null {
+    const sku = product.variant?.sku;
+    return sku ? { variant: sku.toLowerCase() } : null;
+  }
 
   /* =========================================================
      SERVICES
@@ -411,43 +420,8 @@ export class HomeComponent
      FAQ ACCORDION
      ========================================================= */
 
-  faqs = [
-    {
-      q: 'What makes 6+ Suta Jumbo Makhana different from regular lotus seeds?',
-      a: 'Suta is the authentic size-grading measurement in Mithilanchal (Bihar). 6+ Suta represents the highest export quality — jumbo in diameter, uniformly popped, and remarkably light and fluffy with almost zero bitter unpopped kernels.',
-      open: true
-    },
-    {
-      q: 'Where do your makhana, dry fruits and spices come from?',
-      a: 'Our makhana comes from farmer collectives across the wetlands of Darbhanga and Madhubani in Bihar, India\'s GI-tagged home of Mithila Makhana. Our dry fruits and spices are sourced from trusted growing regions and packers, and each product page lists its origin.',
-      open: false
-    },
-    {
-      q: 'Are your flavoured fox nuts fried or roasted?',
-      a: '100% slow dry-roasted, never fried! We use zero palm oil, zero artificial colors, and no trans fats. You get full superfood nutrition and guilt-free crunch in every bite.',
-      open: false
-    },
-    {
-      q: 'Can I consume your Makhana during religious fasts (Vrat)?',
-      a: 'Absolutely! Raw Makhana is a pure, satvik superfood revered for fasting during Navratri, Shivratri, and Ekadashi. For fasting cravings, we recommend our Raw Makhana varieties and Himalayan Pink Salt.',
-      open: false
-    },
-    {
-      q: 'What is the difference between your almond grades?',
-      a: 'Mamra almonds are small, curved and naturally rich in oil, prized for taste and nutrition. Gurbandi almonds are small and flavourful too. California almonds (Premium and Regular) are larger, milder and great for everyday snacking and cooking. Each product page explains its grade.',
-      open: false
-    },
-    {
-      q: 'How should I store makhana, dry fruits and spices?',
-      a: 'Keep every pack sealed in a cool, dry place away from sunlight. Makhana can be re-crisped in a dry pan for 60 seconds in humid weather. In summer, dry fruits keep best in the fridge, and whole spices hold their aroma longer than ground ones, so grind small batches as you need them.',
-      open: false
-    },
-    {
-      q: 'How fast is delivery and can I place bulk / corporate gifting orders?',
-      a: 'Orders are dispatched within 24 hours and delivered across India in 2–4 business days. All orders above ₹499 enjoy free shipping. For bulk orders (5kg to 500kg+) or bespoke wedding/corporate gifting hampers, contact us directly via our WhatsApp button for custom quotes and packaging.',
-      open: false
-    }
-  ];
+  faqs = HOME_FAQS.map((f, i) => ({ ...f, open: i === 0 }));
+
 
   toggleFaq(index: number): void {
     if (this.faqs[index]) {
@@ -463,15 +437,13 @@ export class HomeComponent
     {
       name: 'Priya Sharma',
       city: 'Mumbai',
-      rating: 5,
-      tag: 'Verified Buyer',
+      tag: 'Evening Snacker',
       text: 'The Himalayan Salt and Cheese & Herbs are unbelievable! So much lighter and crunchier than grocery store brands. My evening chai routine is officially incomplete without it.',
       pack: 'All 8 Flavours Gift Set'
     },
     {
       name: 'Vikramaditya Roy',
       city: 'Bengaluru',
-      rating: 5,
       tag: 'Fitness Enthusiast',
       text: 'As someone tracking macros, the jumbo 6+ Suta raw makhana is a game-changer. Almost zero unpopped hard seeds, clean taste, and fills you up with clean plant protein.',
       pack: 'Raw Makhana 1kg Pack'
@@ -479,7 +451,6 @@ export class HomeComponent
     {
       name: 'Ananya Deshmukh',
       city: 'Pune',
-      rating: 5,
       tag: 'Wedding Gifting',
       text: 'Ordered 60 custom gift hampers for our family celebration. The team was super helpful on WhatsApp, and our guests loved having a healthy, crunchy alternative to traditional sweets!',
       pack: 'Celebration 4-Pack Hampers'
@@ -487,7 +458,6 @@ export class HomeComponent
     {
       name: 'Rohit Kulkarni',
       city: 'Delhi NCR',
-      rating: 5,
       tag: 'Daily Snacker',
       text: 'The Peri Peri and Bihari Chat have the perfect kick without feeling greasy or overly salty. Love that it uses zero palm oil. You can taste the quality in every bite.',
       pack: 'Peri Peri & Bihari Chat'

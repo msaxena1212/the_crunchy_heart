@@ -53,6 +53,38 @@ export const routes: Routes = [
     },
 
     {
+        path: 'faq',
+        title: 'FAQs | The Crunchy Heart',
+        loadComponent: () =>
+            import('./pages/faq-page.component')
+                .then(m => m.FaqPageComponent)
+    },
+
+    {
+        path: 'our-story',
+        title: 'Our Story | The Crunchy Heart',
+        loadComponent: () =>
+            import('./pages/our-story-page.component')
+                .then(m => m.OurStoryPageComponent)
+    },
+
+    {
+        path: 'gifting',
+        title: 'Gifting & Hampers | The Crunchy Heart',
+        loadComponent: () =>
+            import('./pages/gifting-page.component')
+                .then(m => m.GiftingPageComponent)
+    },
+
+    {
+        path: 'quality',
+        title: 'Quality & Certifications | The Crunchy Heart',
+        loadComponent: () =>
+            import('./pages/quality-page.component')
+                .then(m => m.QualityPageComponent)
+    },
+
+    {
         path: 'cart',
         title: 'Your Cart | The Crunchy Heart',
         loadComponent: () =>
@@ -180,6 +212,9 @@ export const routes: Routes = [
 
     {
         path: '**',
-        redirectTo: ''
+        title: 'Page Not Found | The Crunchy Heart',
+        loadComponent: () =>
+            import('./not-found/not-found.component')
+                .then(m => m.NotFoundComponent)
     }
 ];

@@ -67,7 +67,7 @@
                   id="cust-name"
                   type="text"
                   formControlName="name"
-                  placeholder="e.g. Priyanshu Sharma"
+                  placeholder="Full name"
                   [class.has-error]="checkoutForm.get('name')?.invalid && checkoutForm.get('name')?.touched" />
                 <span class="field-error" *ngIf="checkoutForm.get('name')?.invalid && checkoutForm.get('name')?.touched">
                   Full name is required (minimum 2 characters).
@@ -82,7 +82,7 @@
                     id="cust-phone"
                     type="tel"
                     formControlName="phone"
-                    placeholder="9876543210"
+                    placeholder="10-digit mobile number"
                     maxlength="10"
                     [class.has-error]="checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched" />
                 </div>
@@ -97,7 +97,7 @@
                   id="cust-email"
                   type="email"
                   formControlName="email"
-                  placeholder="name@example.com"
+                  placeholder="Email (optional)"
                   [class.has-error]="checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched" />
                 <span class="field-error" *ngIf="checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched">
                   Please enter a valid email format.
@@ -120,7 +120,7 @@
                   id="addr-line1"
                   type="text"
                   formControlName="addressLine1"
-                  placeholder="Flat 402, Sunshine Apartments, MG Road"
+                  placeholder="House / flat no., building, street"
                   [class.has-error]="checkoutForm.get('addressLine1')?.invalid && checkoutForm.get('addressLine1')?.touched" />
                 <span class="field-error" *ngIf="checkoutForm.get('addressLine1')?.invalid && checkoutForm.get('addressLine1')?.touched">
                   Delivery address is required (minimum 5 characters).
@@ -133,7 +133,7 @@
                   id="addr-line2"
                   type="text"
                   formControlName="addressLine2"
-                  placeholder="Floor 4, Block B" />
+                  placeholder="Area, floor, block (optional)" />
               </div>
 
               <div class="form-group">
@@ -142,7 +142,7 @@
                   id="addr-landmark"
                   type="text"
                   formControlName="landmark"
-                  placeholder="Near Central Park" />
+                  placeholder="Landmark (optional)" />
               </div>
 
               <div class="form-group">
@@ -151,7 +151,7 @@
                   id="addr-pincode"
                   type="text"
                   formControlName="pincode"
-                  placeholder="110001"
+                  placeholder="6-digit pincode"
                   maxlength="6"
                   [class.has-error]="checkoutForm.get('pincode')?.invalid && checkoutForm.get('pincode')?.touched" />
                 <span class="field-error" *ngIf="checkoutForm.get('pincode')?.invalid && checkoutForm.get('pincode')?.touched">
@@ -165,7 +165,7 @@
                   id="addr-city"
                   type="text"
                   formControlName="city"
-                  placeholder="New Delhi"
+                  placeholder="City"
                   [class.has-error]="checkoutForm.get('city')?.invalid && checkoutForm.get('city')?.touched" />
                 <span class="field-error" *ngIf="checkoutForm.get('city')?.invalid && checkoutForm.get('city')?.touched">
                   City is required.
@@ -348,8 +348,8 @@
                 <span *ngIf="preview.shippingAmount > 0">₹{{ preview.shippingAmount | number:'1.0-0' }}</span>
               </div>
 
-              <div class="shipping-threshold-info" *ngIf="preview.subtotal < 499">
-                <span>Add ₹{{ 499 - preview.subtotal | number:'1.0-0' }} more for FREE delivery</span>
+              <div class="shipping-threshold-info" *ngIf="preview.subtotal < policy.freeShippingThreshold">
+                <span>Add ₹{{ policy.freeShippingThreshold - preview.subtotal | number:'1.0-0' }} more for FREE delivery</span>
               </div>
 
               <div class="summary-line tax-note">

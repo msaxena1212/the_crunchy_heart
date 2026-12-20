@@ -1,3 +1,4 @@
+import { missingLabelFields, normaliseLabelDetails } from '../utils/product-label.js';
 import { query } from '../db/pool.js';
 import { withTransaction } from '../db/transaction.js';
 import { assertActiveAdmin } from './admin-refund.service.js';
@@ -112,7 +113,7 @@ async function loadAdminProduct(runner, productId) {
     try {
         product = await runner.query(
             `SELECT p.id, p.name, p.slug, p.description, p.short_description, p.brand, p.is_active, p.is_featured,
-                    p.publication_status, p.variety, p.grade, p.origin, p.product_form, p.heat_level, p.fssai_license_number,
+                    p.publication_status, p.variety, p.grade, p.origin, p.product_form, p.heat_level, p.fssai_license_number, p.label_details,
                     p.updated_at, c.name AS category_name, c.slug AS category_slug, sc.name AS subcategory_name,
                     img.image_url
              FROM products p
@@ -226,6 +227,8 @@ async function loadAdminProduct(runner, productId) {
             heatLevel: row.heat_level || null,
             hsnCode: firstVariantHsn,
             fssaiLicenseNumber: row.fssai_license_number || null,
+            labelDetails: row.label_details || null,
+            labelMissing: missingLabelFields(row.label_details || null),
             updatedAt: row.updated_at,
         },
         variants: variants.rows.map(toAdminVariant),
@@ -273,6 +276,7 @@ export async function updateAdminProduct({ actor, productId, input }) {
     const productForm = body.productForm !== undefined ? (String(body.productForm || '').trim().slice(0, 60) || null) : undefined;
     const heatLevel = body.heatLevel !== undefined ? (String(body.heatLevel || '').trim().slice(0, 40) || null) : undefined;
     const hsnCode = body.hsnCode !== undefined ? (String(body.hsnCode || '').trim().slice(0, 20) || null) : undefined;
+    const labelDetails = body.labelDetails !== undefined ? normaliseLabelDetails(body.labelDetails) : undefined;
     const fssaiLicenseNumber = body.fssaiLicenseNumber !== undefined ? (String(body.fssaiLicenseNumber || '').trim().slice(0, 30) || null) : undefined;
 
     return withTransaction(async client => {
@@ -330,6 +334,14 @@ export async function updateAdminProduct({ actor, productId, input }) {
         }
         if (!updated.rows.length) {
             throw notFound('Product not found.');
+        }
+
+        // Label details need the add_product_label_details migration; a missing column fails loudly here.
+        if (labelDetails !== undefined) {
+            await client.query(
+                `UPDATE products SET label_details = $2::jsonb, updated_at = NOW() WHERE id = $1`,
+                [id, labelDetails === null ? null : JSON.stringify(labelDetails)]
+            );
         }
 
         // The primary product image: update it, create it, or remove it.

@@ -1461,7 +1461,8 @@ ALTER TABLE products
   ADD COLUMN IF NOT EXISTS storage_instructions text,
   ADD COLUMN IF NOT EXISTS fssai_license_number varchar(32),
   ADD COLUMN IF NOT EXISTS shelf_life_days integer DEFAULT 180,
-  ADD COLUMN IF NOT EXISTS publication_status varchar(30) NOT NULL DEFAULT 'active';
+  ADD COLUMN IF NOT EXISTS publication_status varchar(30) NOT NULL DEFAULT 'active',
+  ADD COLUMN IF NOT EXISTS label_details jsonb;
 
 CREATE INDEX IF NOT EXISTS idx_products_publication_status ON products(publication_status);
 CREATE INDEX IF NOT EXISTS idx_products_subcategory ON products(subcategory_id);

@@ -1,3 +1,4 @@
+import { STORE_POLICY } from '../store-policy';
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -13,6 +14,7 @@ import { ScrollLockService } from '../scroll-lock.service';
   styleUrl: './mini-cart-drawer.component.css'
 })
 export class MiniCartDrawerComponent implements OnInit, OnDestroy {
+  readonly policy = STORE_POLICY;
   readonly cartService = inject(CartService);
   private readonly scrollLockService = inject(ScrollLockService);
   private readonly sub = new Subscription();

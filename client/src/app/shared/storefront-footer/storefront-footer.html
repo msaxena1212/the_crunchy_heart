@@ -51,7 +51,7 @@
 
       <a
         class="footer-instagram-link"
-        href="https://www.instagram.com/thecrunchyheart/"
+        href="https://www.instagram.com/thcrunchyheart_official/"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Visit The Crunchy Heart on Instagram">
@@ -71,7 +71,7 @@
       <a routerLink="/category/seeds-superfoods">Seeds &amp; Superfoods</a>
       <a routerLink="/category/spices">Spices</a>
       <a routerLink="/category/grains-millets">Grains &amp; Millets</a>
-      <a routerLink="/category/festive-gifting">Gifting &amp; Hampers</a>
+      <a routerLink="/gifting">Gifting &amp; Hampers</a>
       <a routerLink="/bulk">Bulk &amp; Wholesale</a>
       <a routerLink="/cart">Your Shopping Cart</a>
     </nav>
@@ -80,13 +80,14 @@
     <nav class="footer-column" aria-label="Discover our brand">
       <h2>Our Little World</h2>
 
-      <a routerLink="/" fragment="our-story">Our Story</a>
+      <a routerLink="/our-story">Our Story</a>
       <a routerLink="/" fragment="why-us">Why The Crunchy Heart?</a>
-      <a routerLink="/" fragment="faqs">FAQs</a>
+      <a routerLink="/faq">FAQs</a>
+      <a routerLink="/quality">Quality &amp; Certifications</a>
       <a routerLink="/" fragment="socials">Our Community</a>
 
       <a
-        href="https://www.instagram.com/thecrunchyheart/"
+        href="https://www.instagram.com/thcrunchyheart_official/"
         target="_blank"
         rel="noopener noreferrer">
         Follow Along on Instagram ↗
@@ -115,11 +116,11 @@
 
       <p class="footer-shipping-note">
         <span aria-hidden="true">♡</span>
-        Free shipping on orders above ₹499.
+        {{ policy.freeShippingLine }}.
       </p>
 
       <p class="footer-shipping-detail">
-        Orders below ₹499 have a flat ₹149 shipping charge.
+        {{ policy.flatShippingLine }}
       </p>
     </div>
 
@@ -131,6 +132,7 @@
       <a routerLink="/policy/terms">Terms of Service</a>
       <a routerLink="/policy/shipping">Shipping &amp; Delivery</a>
       <a routerLink="/policy/refunds">Returns &amp; Refund Policy</a>
+      <a routerLink="/policy/grievance">Grievance Redressal</a>
     </nav>
 
   </div>
@@ -160,10 +162,23 @@
     }
   </div>
 
+  <!-- LEGAL DISCLOSURES (managed in Admin → Settings) -->
+  <div class="footer-legal" aria-label="Legal disclosures">
+    <p>
+      <strong>{{ info().legalEntityName }}</strong> · Registered address: {{ info().registeredAddress }}
+      @if (info().gstin) { · GSTIN: {{ info().gstin }} }
+      @if (fssai()) { · FSSAI Lic. No. {{ fssai() }} }
+    </p>
+    <p>
+      Grievance Officer: <a [href]="'mailto:' + info().grievanceOfficerEmail">{{ info().grievanceOfficerEmail }}</a>
+      · <a routerLink="/policy/grievance">Grievance Redressal</a>
+    </p>
+  </div>
+
   <!-- COPYRIGHT AND BACK TO TOP -->
   <div class="footer-bottom">
     <p>
-      © {{ currentYear }} The Crunchy Heart. All rights reserved.@if (fssai()) { · FSSAI Lic. No. {{ fssai() }} }
+      © {{ currentYear }} {{ info().legalEntityName }}. All rights reserved.
     </p>
 
     <p class="footer-bottom-love">
