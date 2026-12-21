@@ -12,9 +12,8 @@
 .announcement-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  overflow: hidden;
+  white-space: nowrap;
   min-height: 34px;
   padding: 7px 14px;
   background: #183c2b;
@@ -628,3 +627,14 @@ a:focus-visible {
 
 .main-nav > a,
 .mobile-navigation > a { text-decoration: none; }
+
+/* Trust ticker */
+.ticker-track { display: flex; width: max-content; animation: tch-ticker 40s linear infinite; }
+.announcement-bar:hover .ticker-track, .announcement-bar:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-group { display: flex; align-items: center; gap: 10px; padding-right: 10px; }
+@keyframes tch-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker-group[aria-hidden="true"] { display: none; }
+  .announcement-bar { justify-content: center; }
+}

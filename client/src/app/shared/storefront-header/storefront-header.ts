@@ -1,6 +1,7 @@
 import { STORE_POLICY } from '../store-policy';
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, OnDestroy, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, computed, inject } from '@angular/core';
+import { StoreInfoService } from '../store-info.service';
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../cart.service';
 import { CustomerAuthService, CustomerUser } from '../customer-auth.service';
@@ -16,6 +17,20 @@ import { ScrollLockService } from '../scroll-lock.service';
 export class StorefrontHeader implements OnDestroy {
   readonly policy = STORE_POLICY;
   private readonly router = inject(Router);
+  private readonly storeInfo = inject(StoreInfoService).info;
+
+  /** Each item is either a store policy (always true) or a claim the owner has verified with evidence. */
+  readonly tickerItems = computed(() => {
+    const info = this.storeInfo();
+    return [
+      this.policy.freeShippingLine,
+      this.policy.dispatchLine,
+      'Cash on delivery available',
+      ...info.claims.map(c => c.claim),
+      ...(info.fssaiLicenseNumber ? ['FSSAI licensed'] : []),
+      'Damaged on arrival? We replace or refund',
+    ];
+  });
   private readonly cartService = inject(CartService);
   private readonly customerAuthService = inject(CustomerAuthService);
   private readonly scrollLockService = inject(ScrollLockService);

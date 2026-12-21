@@ -216,6 +216,31 @@ export class HomeComponent
     return 0;
   }
 
+  /** The most common 70 g flavour price, used to quote bundle prices. */
+  get comboStandardPackPrice(): number {
+    const counts = new Map<number, number>();
+    for (const p of this.flavourProducts) {
+      const price = p.variant?.sellingPrice;
+      if (price) counts.set(price, (counts.get(price) || 0) + 1);
+    }
+    let best = 0, bestCount = 0;
+    for (const [price, n] of counts) {
+      if (n > bestCount || (n === bestCount && price < best)) { best = price; bestCount = n; }
+    }
+    return best;
+  }
+
+  /** "4 for ₹756" style quotes, from the same milestone discounts the server applies. */
+  get comboBundlePrices(): { count: number; total: number; perPack: number }[] {
+    const price = this.comboStandardPackPrice;
+    if (!price) return [];
+    return this.comboMilestones.map(m => {
+      const subtotal = price * m.count;
+      const total = subtotal - Math.round(subtotal * (m.percent / 100));
+      return { count: m.count, total, perPack: total / m.count };
+    });
+  }
+
   get comboSubtotal(): number {
     let subtotal = 0;
     for (const [sku, count] of Object.entries(this.comboCounts)) {

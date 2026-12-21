@@ -411,3 +411,9 @@
 }
 .footer-legal p { margin: 0 0 4px; }
 .footer-legal a { color: inherit; text-decoration: underline; }
+
+.footer-payments { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 0; font-size: 0.82rem; }
+.footer-payments-label { font-weight: 600; opacity: 0.85; }
+.footer-payments ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.footer-payments li { padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
+.footer-payments-secure { opacity: 0.8; }
