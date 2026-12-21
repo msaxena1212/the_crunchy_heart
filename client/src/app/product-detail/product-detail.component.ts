@@ -1,4 +1,4 @@
-import { STORE_POLICY } from '../shared/store-policy';
+import { STORE_POLICY, estimateDeliveryRange } from '../shared/store-policy';
 
 import { StoreInfoService } from '../shared/store-info.service';
 import { DOCUMENT, CommonModule } from '@angular/common';
@@ -35,6 +35,14 @@ export class ProductDetailComponent implements OnInit {
   readonly fssai = this.storeInfoService.fssaiLicenseNumber;
   readonly storeInfo = this.storeInfoService.info;
   readonly nutritionRows = NUTRITION_ROWS;
+  readonly deliveryEstimate = estimateDeliveryRange();
+
+  /** "Free shipping" when this pack alone crosses the threshold, else how much more to add. */
+  get freeShippingNote(): string {
+    const price = (this.selectedVariant?.sellingPrice ?? 0) * this.quantity;
+    const gap = STORE_POLICY.freeShippingThreshold - price;
+    return gap <= 0 ? 'Free shipping on this order' : `Add ₹${Math.ceil(gap)} more for free shipping`;
+  }
 
   get label(): ProductLabelDetails | null {
     return this.product?.labelDetails ?? null;
@@ -293,34 +301,48 @@ export class ProductDetailComponent implements OnInit {
     return 'assets/hero-image.webp';
   }
 
-  /** Three highlight badges, worded for the product's category. */
-  get highlights(): Array<{ title: string; text: string; trust: string }> {
+  /** Four icon highlights, worded for the product's category (one line each). */
+  get highlights(): Array<{ icon: string; title: string; text: string; trust: string }> {
     const slug = this.product?.category?.slug ?? '';
+    const grams = this.selectedVariant?.weightGrams;
+    const pack = grams ? (grams >= 1000 ? `${grams / 1000} kg` : `${grams} g`) : '';
+    if (slug === 'flavoured-makhana') {
+      return [
+        { icon: '🔥', title: 'Roasted, Never Fried', text: 'Slow-roasted for a light, clean crunch.', trust: 'Slow-roasted, never fried' },
+        { icon: '🚫', title: 'Zero Palm Oil', text: 'No palm oil and no trans fat.', trust: '' },
+        { icon: '💪', title: 'Protein & Fibre', text: 'Makhana is naturally rich in plant protein and fibre.', trust: '' },
+        { icon: '🎒', title: pack ? `${pack} On-the-Go Pack` : 'On-the-Go Pack', text: 'Sized for desks, travel and tea-time.', trust: '' },
+      ];
+    }
     if (slug.includes('makhana') || slug.startsWith('bulk')) {
       return [
-        { title: 'Premium Makhana', text: 'Carefully selected for quality and taste.', trust: 'Carefully selected makhana' },
-        { title: 'Light & Crunchy', text: 'A deliciously crisp snacking experience.', trust: '' },
-        { title: 'Everyday Snacking', text: 'Perfect for your everyday cravings.', trust: '' }
+        { icon: '🌾', title: 'Mithila Origin', text: 'From the wetlands of Darbhanga and Madhubani, Bihar.', trust: 'Sourced from Mithila, Bihar' },
+        { icon: '📏', title: 'Suta-Graded', text: 'Sorted by size for big, uniform pops.', trust: '' },
+        { icon: '✨', title: 'No Broken Pieces', text: 'Hand-sorted to remove broken and black-shell seeds.', trust: '' },
+        { icon: '🍳', title: 'Roast, Cook or Snack', text: 'Roast at home, add to kheer or curries, or snack plain.', trust: '' },
       ];
     }
     if (slug === 'dry-fruits') {
       return [
-        { title: 'Grade-Sorted', text: 'Sorted by size and grade for consistent quality.', trust: 'Sorted by grade, packed fresh' },
-        { title: 'Naturally Wholesome', text: 'No added colours or preservatives.', trust: '' },
-        { title: 'Snack, Cook or Gift', text: 'Great on its own, in recipes, or in a festive box.', trust: '' }
+        { icon: '📏', title: 'Grade-Sorted', text: 'Sorted by size and grade for consistent quality.', trust: 'Sorted by grade, packed fresh' },
+        { icon: '🌿', title: 'Naturally Wholesome', text: 'No added colours or preservatives.', trust: '' },
+        { icon: '📦', title: 'Packed Fresh', text: 'Sealed in small batches to keep them crunchy.', trust: '' },
+        { icon: '🎁', title: 'Snack, Cook or Gift', text: 'Great on its own, in recipes or in a festive box.', trust: '' },
       ];
     }
     if (slug.includes('gift') || slug.includes('festive')) {
       return [
-        { title: 'Curated With Care', text: 'A hand-picked mix of our best products.', trust: 'Curated from our best sellers' },
-        { title: 'Gift-Ready', text: 'Beautifully packed and ready to give.', trust: '' },
-        { title: 'For Every Occasion', text: 'Festivals, weddings and corporate gifting.', trust: '' }
+        { icon: '⭐', title: 'Curated With Care', text: 'A hand-picked mix of our best products.', trust: 'Curated from our best sellers' },
+        { icon: '🎁', title: 'Gift-Ready', text: 'Beautifully packed and ready to give.', trust: '' },
+        { icon: '🎉', title: 'For Every Occasion', text: 'Festivals, weddings and corporate gifting.', trust: '' },
+        { icon: '💬', title: 'Bulk Orders Welcome', text: 'Custom quantities and message cards on WhatsApp.', trust: '' },
       ];
     }
     return [
-      { title: 'Pure & Authentic', text: 'Single-origin pantry staples with zero fillers.', trust: 'Sourced from trusted growers' },
-      { title: 'Small-Batch Craft', text: 'Prepared and sorted for natural aroma and flavour.', trust: '' },
-      { title: 'Everyday Kitchen Essential', text: 'Ideal for wholesome everyday Indian cooking.', trust: '' }
+      { icon: '🌿', title: 'Pure & Authentic', text: 'Single-origin pantry staples with zero fillers.', trust: 'Sourced from trusted growers' },
+      { icon: '🔬', title: 'Small-Batch Craft', text: 'Sorted for natural aroma and flavour.', trust: '' },
+      { icon: '📦', title: 'Packed Fresh', text: 'Sealed carefully to keep it fresh.', trust: '' },
+      { icon: '🍲', title: 'Everyday Essential', text: 'Ideal for everyday Indian cooking.', trust: '' },
     ];
   }
 

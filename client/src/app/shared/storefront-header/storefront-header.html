@@ -1,9 +1,15 @@
-<div class="announcement-bar">
-  <span>{{ policy.freeShippingLine }}</span>
-  <span class="announcement-separator">•</span>
-  <span>Pure &amp; premium pantry staples</span>
-  <span class="announcement-separator">•</span>
-  <span>Heartfully crunched</span>
+<!-- Trust ticker: policy facts plus only the claims verified in Admin → Settings -->
+<div class="announcement-bar" role="region" aria-label="Store highlights">
+  <div class="ticker-track">
+    @for (copy of [0, 1]; track copy) {
+      <div class="ticker-group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+        @for (item of tickerItems(); track item) {
+          <span>{{ item }}</span>
+          <span class="announcement-separator" aria-hidden="true">•</span>
+        }
+      </div>
+    }
+  </div>
 </div>
 
 <header class="site-header">

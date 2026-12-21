@@ -601,6 +601,15 @@
             Curate your dream hamper from our 8 gourmet 70g flavours, up to {{ maxComboLimit }} packs per box.
             Unlock progressive discounts: <strong>4 packs = 5% OFF</strong> • <strong>7 packs = 8% OFF</strong> • <strong>10+ packs = 10% OFF!</strong>
           </p>
+          <ul class="bundle-price-chips" *ngIf="comboBundlePrices.length" aria-label="Bundle prices">
+            <li *ngFor="let b of comboBundlePrices" [class.best]="b.count === maxComboLimit">
+              <strong>{{ b.count }} for ₹{{ b.total | number:'1.0-0' }}</strong>
+              <span>₹{{ b.perPack | number:'1.0-0' }} a pack</span>
+            </li>
+          </ul>
+          <p class="bundle-price-note" *ngIf="comboBundlePrices.length">
+            With standard ₹{{ comboStandardPackPrice | number:'1.0-0' }} packs. Premium flavours cost a little more.
+          </p>
         </div>
 
         <div class="builder-counter-badge" [class.full]="totalComboCount === maxComboLimit">
@@ -760,6 +769,11 @@
               <div class="price-line">
                 <span class="summary-label">Box Subtotal:</span>
                 <span class="summary-val">₹{{ comboSubtotal }}</span>
+              </div>
+
+              <div class="price-line" *ngIf="totalComboCount > 0">
+                <span class="summary-label">Per pack:</span>
+                <span class="summary-val">₹{{ comboFinalPrice / totalComboCount | number:'1.0-0' }}</span>
               </div>
 
               <div class="price-line discount-line" *ngIf="comboDiscountPercent > 0">

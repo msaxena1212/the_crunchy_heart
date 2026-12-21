@@ -272,10 +272,18 @@
 
                 </div>
 
+                <!-- Delivery estimate -->
+                <div class="delivery-estimate" role="note">
+                    <span class="delivery-estimate-icon" aria-hidden="true">🚚</span>
+                    <div>
+                        <strong>Get it by {{ deliveryEstimate }}</strong>
+                        <span>{{ policy.dispatchLine }} · {{ freeShippingNote }}</span>
+                    </div>
+                </div>
+
                 <!-- Delivery assurances -->
                 <ul class="product-assurances">
-                    <li><span aria-hidden="true">🚚</span> {{ policy.freeShippingLine }}</li>
-                    <li><span aria-hidden="true">📦</span> {{ policy.dispatchLine }}</li>
+                    <li><span aria-hidden="true">💳</span> UPI, cards &amp; cash on delivery</li>
                     <li><span aria-hidden="true">🔒</span> Secure online payments</li>
                     <li *ngIf="fssai()"><span aria-hidden="true">✓</span> FSSAI Lic. No. {{ fssai() }}</li>
                 </ul>
@@ -298,6 +306,20 @@
                         {{ product.description }}
                     </p>
 
+                </div>
+
+                <!-- Product Highlights -->
+                <div class="product-highlights">
+                    <h2>Why You'll Love It</h2>
+                    <div class="highlight-grid">
+                        <div class="highlight-item" *ngFor="let h of highlights">
+                            <span class="highlight-icon" aria-hidden="true">{{ h.icon }}</span>
+                            <div>
+                                <strong>{{ h.title }}</strong>
+                                <span>{{ h.text }}</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Pack label information (Admin → Products → Pack label details) -->
@@ -338,78 +360,7 @@
                     </dl>
                 </section>
 
-                <!-- Product Highlights -->
-                <div class="product-highlights">
 
-                    <h2>
-                        Why You'll Love It
-                    </h2>
-
-                    <div class="highlight-grid">
-
-                        <div class="highlight-item">
-
-                            <span class="highlight-icon">
-                                ◉
-                            </span>
-
-                            <div>
-                                <strong>{{ highlights[0].title }}</strong>
-                                <span>
-                                    {{ highlights[0].text }}
-                                </span>
-                            </div>
-
-                        </div>
-
-                        <div class="highlight-item">
-
-                            <span class="highlight-icon">
-                                ✦
-                            </span>
-
-                            <div>
-                                <strong>{{ highlights[1].title }}</strong>
-                                <span>
-                                    {{ highlights[1].text }}
-                                </span>
-                            </div>
-
-                        </div>
-
-                        <div class="highlight-item">
-
-                            <span class="highlight-icon">
-                                ♡
-                            </span>
-
-                            <div>
-                                <strong>{{ highlights[2].title }}</strong>
-                                <span>
-                                    {{ highlights[2].text }}
-                                </span>
-                            </div>
-
-                        </div>
-
-                        <div class="highlight-item">
-
-                            <span class="highlight-icon">
-                                ✓
-                            </span>
-
-                            <div>
-                                <strong>Made With Care</strong>
-                                <span>
-                                    Packed carefully to maintain freshness.
-                                </span>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
 
                 <!-- Product Information -->
                 <div class="product-meta">

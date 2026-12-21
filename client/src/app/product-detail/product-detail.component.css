@@ -801,3 +801,9 @@
 .nutrition-table th, .nutrition-table td { padding: 6px 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); text-align: left; }
 .nutrition-table thead th { font-weight: 600; }
 @media (max-width: 480px) { .label-list { grid-template-columns: 1fr; } .label-list dd { margin-bottom: 6px; } }
+
+/* Delivery estimate */
+.delivery-estimate { display: flex; gap: 12px; align-items: center; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--pd-line); border-radius: 12px; background: rgba(30, 57, 42, 0.04); }
+.delivery-estimate-icon { font-size: 22px; }
+.delivery-estimate strong { display: block; font-size: 15px; }
+.delivery-estimate span { font-size: 13px; color: var(--pd-muted); }
