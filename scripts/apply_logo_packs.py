@@ -1,18 +1,19 @@
 """Rebuild the flavour-jar, raw-pouch, bulk and lifestyle pack images with the real logo.
 
 Reads the blank-pack generations from assets/generated/raw/v2/ and prints
-assets/logo/the-crunchy-heart-logo.png into each blank circle.
+assets/logo/the-crunchy-heart-logo-green.png (red-free) into each blank circle.
 """
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image
 from print_logo_on_pack import print_logo, square_canvas
+from recolor_maroon import recolor_guided, anchors_from_items, save_retry
 
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / "assets/generated/raw/v2/"
 C = ROOT / "client/src/assets/"
-LOGO = square_canvas(Image.open(ROOT / "assets/logo/the-crunchy-heart-logo.png"), fill=0.80)
+LOGO = square_canvas(Image.open(ROOT / "assets/logo/the-crunchy-heart-logo-green.png"), fill=0.80)
 WHITE = (255, 255, 255)
 SIZE = 1100
 
@@ -66,13 +67,14 @@ for src, out, cx, cy, d, cyl in ITEMS:
         size = SIZE
         dest = C / out
     raw = Image.open(R / src).convert("RGB")
+    raw = recolor_guided(raw, anchors_from_items([(cx, cy, d, cyl)]))[0]   # maroon packaging -> forest green
     im = raw.resize((size, size), Image.LANCZOS)
     k = size / raw.width
     im = print_logo(im, LOGO, cx * k, cy * k, d * k, cylinder=cyl, ref=WHITE)
     if to_root:
-        im.save(dest, "PNG", optimize=True)
+        save_retry(im, dest, "PNG", optimize=True)
     else:
-        im.save(dest, "WEBP", quality=90, method=6)
+        save_retry(im, dest, "WEBP", quality=90, method=6)
         prev = im.copy()
         prev.thumbnail((640, 640))
         prev.save(ROOT / f"assets/generated/raw/w_pk_{Path(out).stem}.jpg", quality=88)

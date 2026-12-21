@@ -4,12 +4,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image, ImageDraw, ImageOps
 from print_logo_on_pack import print_logo, square_canvas, paper_disc
+from recolor_maroon import recolor_guided, anchors_from_items, save_retry
 
 ROOT = Path(__file__).resolve().parent.parent
 R = ROOT / "assets/generated/raw/v2/"
 G = ROOT / "assets/generated/"
 C = ROOT / "client/src/assets/"
-LOGO = square_canvas(Image.open(ROOT / "assets/logo/the-crunchy-heart-logo.png"), fill=0.80)
+LOGO = square_canvas(Image.open(ROOT / "assets/logo/the-crunchy-heart-logo-green.png"), fill=0.80)
 WHITE = (255, 255, 255)
 
 def put(im, cx, cy, d, cyl=0.0, disc=False):
@@ -19,10 +20,10 @@ def put(im, cx, cy, d, cyl=0.0, disc=False):
 
 def save(im, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    im.save(path, "WEBP", quality=90, method=6)
+    save_retry(im, path, "WEBP", quality=90, method=6)
 
 def standard(src, size, items, out, wide=False):
-    raw = Image.open(R / src).convert("RGB")
+    raw = recolor_guided(Image.open(R / src).convert("RGB"), anchors_from_items(items))[0]   # red packs -> green
     if wide:
         im = ImageOps.fit(raw, size, Image.LANCZOS); k = size[0] / raw.width; off = (raw.height * k - size[1]) / 2
     else:
@@ -33,7 +34,8 @@ def standard(src, size, items, out, wide=False):
 
 # 1 hero
 k = 2000 / 1280
-base = Image.open(R / "1.png").convert("RGB").resize((2000, 1600), Image.LANCZOS)
+_h = [(459, 410, 232, 0), (978, 422, 170, 0), (1034, 660, 92, .55), (1182, 683, 100, .55), (138, 480, 116, .55)]
+base = recolor_guided(Image.open(R / "1.png").convert("RGB"), anchors_from_items(_h), exclude=[(620, 0, 880, 200)])[0].resize((2000, 1600), Image.LANCZOS)
 orig = base.copy()
 S = lambda v: v * k
 im = put(base, S(459), S(410), S(232))
@@ -69,7 +71,7 @@ for _n, _f in [("69","social-chai-dry-fruits"),("70","social-kitchen-spices"),("
     save(_im, C / f"{_f}.webp")
 
 # 8 bulk: the chilli sack overlaps sack 2, so restore it after printing
-raw = Image.open(R / "8.png").convert("RGB")
+raw = recolor_guided(Image.open(R / "8.png").convert("RGB"), anchors_from_items([(1031, 458, 224, 0), (1396, 440, 170, 0)]), exclude=[(1440, 250, 1792, 768)])[0]
 size = (2400, 1000)
 base8 = ImageOps.fit(raw, size, Image.LANCZOS); k8 = size[0] / raw.width; off = (raw.height * k8 - size[1]) / 2
 im = put(base8, 1031 * k8, 458 * k8 - off, 224 * k8)
