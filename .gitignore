@@ -16,3 +16,10 @@ reports/
 __pycache__/
 *.pyc
 server/uploads/
+
+# Scratch image generations, grids and review sheets (large, regenerable)
+assets/generated/
+# Template PNG intermediates (stickers stay; mockups/bases are committed as webp)
+assets/templates/bases/*.png
+assets/templates/flavours/*/jar-*.png
+assets/templates/flavours/*/pouch-*.png
