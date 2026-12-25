@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [ "$EUID" -eq 0 ] || { echo "Run this as root: sudo bash deploy/setup.sh you@example.com"; exit 1; }
 
-DOMAINS="thecrunchyheart.com www.thecrunchyheart.com api.thecrunchyheart.com"
+DOMAINS=(thecrunchyheart.com www.thecrunchyheart.com api.thecrunchyheart.com)
 CERT=/etc/letsencrypt/live/thecrunchyheart.com/fullchain.pem
 ENV_FILE=/etc/thecrunchyheart/api.env
 EMAIL="${1:-}"
@@ -80,19 +80,18 @@ echo ">>> [7/7] HTTPS certificate and web server"
 rm -f /etc/nginx/sites-enabled/default
 if [ ! -f "$CERT" ]; then
     MY_IP=$(curl -4fsS https://api.ipify.org)
-    for d in $DOMAINS; do
+    for d in "${DOMAINS[@]}"; do
         [ "$(getent ahostsv4 "$d" | awk 'NR==1{print $1}')" = "$MY_IP" ] && continue
         echo
         echo "Almost done: $d does not point to this server yet."
-        echo "In Hostinger's DNS settings, point $DOMAINS to $MY_IP, wait a few minutes, and run this again."
+        echo "In Hostinger's DNS settings, point ${DOMAINS[*]} to $MY_IP, wait a few minutes, and run this again."
         exit 1
     done
     cp deploy/nginx/thecrunchyheart-bootstrap.conf /etc/nginx/sites-available/thecrunchyheart.conf
     ln -sfn /etc/nginx/sites-available/thecrunchyheart.conf /etc/nginx/sites-enabled/thecrunchyheart.conf
     nginx -t && systemctl reload-or-restart nginx
-    # shellcheck disable=SC2046
     certbot certonly --webroot -w /var/www/certbot --non-interactive --agree-tos -m "$EMAIL" \
-        --deploy-hook "systemctl reload nginx" $(printf -- '-d %s ' $DOMAINS)
+        --deploy-hook "systemctl reload nginx" "${DOMAINS[@]/#/--domain=}"
 fi
 cp deploy/nginx/thecrunchyheart.conf /etc/nginx/sites-available/thecrunchyheart.conf
 ln -sfn /etc/nginx/sites-available/thecrunchyheart.conf /etc/nginx/sites-enabled/thecrunchyheart.conf
