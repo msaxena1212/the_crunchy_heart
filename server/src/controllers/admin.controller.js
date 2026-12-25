@@ -1,5 +1,5 @@
 import { cancelCodOrder, cancelAndRefundOnlineOrder } from '../services/order-cancellation.service.js';
-import { markOrderDelivered, recordCashReceived } from '../services/order-fulfilment.service.js';
+import { markOrderDelivered, markOrderReturned, recordCashReceived, recordCashRefunded } from '../services/order-fulfilment.service.js';
 import { query } from '../db/pool.js';
 import {
     verifyPassword,
@@ -370,6 +370,31 @@ export async function deliverOrderAdmin(req, res, next) {
 export async function cashReceivedOrderAdmin(req, res, next) {
     try {
         const result = await recordCashReceived({ orderNumber: req.params.orderNumber, adminUserId: req.admin?.id || null });
+        return res.json({ success: true, ...result });
+    } catch (error) {
+        next(error);
+    }
+}
+
+/**
+ * Mark a dispatched or delivered order as returned
+ */
+export async function returnOrderAdmin(req, res, next) {
+    try {
+        const { reason, restock } = req.body || {};
+        const result = await markOrderReturned({ orderNumber: req.params.orderNumber, adminUserId: req.admin?.id || null, reason, restock });
+        return res.json({ success: true, ...result });
+    } catch (error) {
+        next(error);
+    }
+}
+
+/**
+ * Record that a returned Cash on Delivery customer has their money back
+ */
+export async function cashRefundedOrderAdmin(req, res, next) {
+    try {
+        const result = await recordCashRefunded({ orderNumber: req.params.orderNumber, adminUserId: req.admin?.id || null });
         return res.json({ success: true, ...result });
     } catch (error) {
         next(error);

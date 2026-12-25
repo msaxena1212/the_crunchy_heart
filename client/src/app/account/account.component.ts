@@ -107,10 +107,10 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
                       {{ order.status | titlecase }}
                     </span>
                     <span
-                      *ngIf="!(order.status?.toUpperCase() === 'CANCELLED' && order.payment_status?.toUpperCase() === 'PENDING')"
+                      *ngIf="!(['CANCELLED', 'RETURNED'].includes((order.status || '').toUpperCase()) && order.payment_status?.toUpperCase() === 'PENDING')"
                       class="pay-badge"
                       [ngClass]="'pay-' + (order.payment_status || 'unpaid').toLowerCase()">
-                      {{ order.payment_status | titlecase }}
+                      {{ (order.payment_status || '').replace('_', ' ') | titlecase }}
                     </span>
                   </div>
                 </div>
@@ -514,6 +514,11 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
       color: #1a73e8;
     }
 
+    .status-returned {
+      background: #e8eaed;
+      color: #3c4043;
+    }
+
     .status-pending {
       background: #fef7e0;
       color: #b06000;
@@ -529,7 +534,7 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
       color: #137333;
     }
 
-    .pay-unpaid, .pay-pending {
+    .pay-unpaid, .pay-pending, .pay-refund_pending {
       background: #fef7e0;
       color: #b06000;
     }

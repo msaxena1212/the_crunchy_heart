@@ -12,6 +12,8 @@ import {
     dispatchOrderAdmin,
     deliverOrderAdmin,
     cashReceivedOrderAdmin,
+    returnOrderAdmin,
+    cashRefundedOrderAdmin,
     cancelOrderAdmin,
     cancelRefundOrderAdmin,
     getPendingRefundsAdmin,
@@ -34,6 +36,8 @@ router.get('/orders/:orderNumber', getOrderAdmin);
 router.post('/orders/:orderNumber/dispatch', dispatchOrderAdmin);
 router.post('/orders/:orderNumber/deliver', deliverOrderAdmin);
 router.post('/orders/:orderNumber/cash-received', cashReceivedOrderAdmin);
+router.post('/orders/:orderNumber/return', returnOrderAdmin);
+router.post('/orders/:orderNumber/cash-refunded', cashRefundedOrderAdmin);
 router.post('/orders/:orderNumber/cancel', cancelOrderAdmin);
 router.post('/orders/:orderNumber/cancel-refund', cancelRefundOrderAdmin);
 

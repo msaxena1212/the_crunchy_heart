@@ -824,6 +824,7 @@ export async function getOrderDetails(req, res, next) {
         // enforces the same rule, so a disabled retry matches a refused one.
         const canRetry =
             order.payment_method === 'ONLINE' &&
+            !['cancelled', 'returned'].includes(order.status) &&
             !isPaid &&
             !isAmbiguous &&
             attemptSummary.state !== 'CONFLICT' &&

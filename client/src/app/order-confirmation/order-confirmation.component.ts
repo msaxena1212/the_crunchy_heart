@@ -129,7 +129,7 @@ export class OrderConfirmationComponent implements OnInit {
   isAwaitingPayment(): boolean {
     const o = this.orderDetails?.order;
     return !!o && o.paymentMethod === 'ONLINE' && o.paymentStatus !== 'paid' &&
-      !['cancelled', 'confirmed', 'paid'].includes(o.status);
+      !['cancelled', 'returned', 'confirmed', 'paid'].includes(o.status);
   }
 
   /**
@@ -187,6 +187,11 @@ export class OrderConfirmationComponent implements OnInit {
 
   isCancelled(): boolean {
     return this.orderDetails?.order.status === 'cancelled';
+  }
+
+  /** The parcel came back to the shop, refused at the door or sent back later. */
+  isReturned(): boolean {
+    return this.orderDetails?.order.status === 'returned';
   }
 
   /** Any order can be cancelled by the customer until it is dispatched. Paid online orders are refunded in full. */
@@ -299,6 +304,9 @@ export class OrderConfirmationComponent implements OnInit {
     if (this.isCancelled()) {
       return 'badge-danger';
     }
+    if (this.isReturned()) {
+      return 'badge-info';
+    }
 
     // 1. Exceptions and Ambiguous states get warning badges
     if (this.isStockShortage() || this.isDuplicatePaymentSettled() || this.isAmbiguousTimeout()) {
@@ -327,6 +335,9 @@ export class OrderConfirmationComponent implements OnInit {
 
     if (this.isCancelled()) {
       return 'Order Cancelled';
+    }
+    if (this.isReturned()) {
+      return 'Order Returned';
     }
 
     // Precedence 1: Stock Shortage Exception
@@ -374,6 +385,16 @@ export class OrderConfirmationComponent implements OnInit {
       return order.paymentMethod === 'COD'
         ? 'This order has been cancelled. Nothing was charged. You can place a new order any time.'
         : 'This order has been cancelled. If you were charged, the amount will be refunded.';
+    }
+
+    if (this.isReturned()) {
+      const back = 'This parcel came back to us.';
+      switch (order.paymentStatus) {
+        case 'refund_pending': return `${back} Our team is arranging your refund.`;
+        case 'refunded': return `${back} Your refund has been made.`;
+        case 'partially_refunded': return `${back} Your refund has been made, less any charges.`;
+        default: return `${back} Nothing was charged. You can place a new order any time.`;
+      }
     }
 
     // Precedence 1: Stock shortage message

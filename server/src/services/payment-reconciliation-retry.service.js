@@ -27,7 +27,7 @@ export const BASE_BACKOFF_MS = 30 * 1000;
 export const MAX_BACKOFF_MS = 6 * 60 * 60 * 1000;
 
 // Terminal order states that must never be settled by a retry.
-const TERMINAL_ORDER_STATUSES = new Set(['cancelled', 'refunded']);
+const TERMINAL_ORDER_STATUSES = new Set(['cancelled', 'refunded', 'returned']);
 
 // Errors that will not change on retry. They go to manual review.
 const DETERMINISTIC_ERROR_CODES = new Set([

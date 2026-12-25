@@ -1815,9 +1815,9 @@ export async function retryPaymentAttempt({
             throw error;
         }
 
-        // 5. Reject cancelled orders
-        if (order.status === 'cancelled') {
-            const error = new Error('Cancelled orders cannot be retried.');
+        // 5. Reject cancelled and returned orders
+        if (order.status === 'cancelled' || order.status === 'returned') {
+            const error = new Error(`${order.status === 'returned' ? 'Returned' : 'Cancelled'} orders cannot be retried.`);
             error.statusCode = 400;
             throw error;
         }

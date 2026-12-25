@@ -154,6 +154,7 @@ export async function createRefundIntent({
     origin,
     idempotencyKey,
     actorAdminId = null,
+    client: callerClient = null, // pass one to record the refund inside the caller's own transaction
 }) {
     if (!orderId || !paymentId || !idempotencyKey) {
         throw refundError('VALIDATION', 'orderId, paymentId and idempotencyKey are required.', 400);
@@ -170,7 +171,8 @@ export async function createRefundIntent({
 
     const requestedCurrency = String(currency || '').trim().toUpperCase();
 
-    return withTransaction(async client => {
+    const run = callerClient ? work => work(callerClient) : withTransaction;
+    return run(async client => {
         // Lock order: order first, then payment.
         const orderLock = await client.query(`SELECT id FROM orders WHERE id = $1 FOR UPDATE`, [orderId]);
         if (!orderLock.rows.length) {
