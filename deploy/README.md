@@ -1,108 +1,89 @@
-# The Crunchy Heart — AWS Deployment Guide
+# Putting the shop online (Hostinger VPS)
 
-This directory contains the production infrastructure configuration for hosting **thecrunchyheart.com** on **AWS EC2** (Ubuntu LTS) with **Amazon RDS PostgreSQL**.
+One server runs everything: the website (nginx), the API (Node.js) and the database (PostgreSQL).
+Until you run `go-live.sh`, visitors need a preview password.
 
----
+## 1. Buy and connect
 
-## Architecture Overview
+1. Buy a Hostinger **KVM 2** VPS. Choose **Ubuntu 24.04** (plain, no control panel) and an **India** location.
+2. In Hostinger's DNS settings for `thecrunchyheart.com`, change the **A** records for `@`, `www` and `api` to the
+   new server's IP address. They still point to the old AWS address, which someone else could be given.
+   Remove any **AAAA** records for those names.
+3. Open the server's terminal from hPanel, or run `ssh root@SERVER_IP`.
 
-```
-                      HTTPS (:443)
-Customers ───────────────────────────────────► Nginx Reverse Proxy (AWS EC2)
-                                                 │
-                                                 ├──► [/*] Serves Angular Storefront (/var/www/thecrunchyheart/browser)
-                                                 │
-                                                 └──► [/api/*] Proxies to Node.js Express (127.0.0.1:5000)
-                                                                 │
-                                                                 ▼ (TLS verify-full)
-                                                         Amazon RDS PostgreSQL
-                                                         (Private Subnet in ap-south-1)
-```
+## 2. Set up the server
 
-- **Domain**: `thecrunchyheart.com` and `www.thecrunchyheart.com` (DNS managed on Hostinger).
-- **Origin**: Unified Origin (both Storefront and API share the same domain to eliminate cross-origin cookie restrictions and preflight latency).
-- **API Supervisor**: systemd unit `thecrunchyheart-api.service`.
-- **Database**: AWS RDS PostgreSQL (Multi-AZ recommended, private VPC subnet).
-
----
-
-## 1. Initial EC2 Instance Setup
-
-1. **Launch an EC2 Instance**:
-   - Region: `ap-south-1` (Mumbai).
-   - AMI: Ubuntu 24.04 or 22.04 LTS.
-   - Instance Type: `t3.medium` or `t4g.medium` (2 vCPU, 4 GiB).
-   - Security Group:
-     - Inbound `80` (HTTP from `0.0.0.0/0`)
-     - Inbound `443` (HTTPS from `0.0.0.0/0`)
-     - Inbound `22` (SSH restricted to your admin IP, or use AWS Systems Manager)
-
-2. **Clone Repository & Run Bootstrap**:
-   ```bash
-   git clone <repo-url> /home/ubuntu/the-crunchy-heart
-   cd /home/ubuntu/the-crunchy-heart
-   chmod +x deploy/aws-setup.sh deploy/aws-deploy.sh
-   ./deploy/aws-setup.sh
-   ```
-
-3. **Configure Environment Secrets**:
-   Copy `deploy/production.env.example` to `/etc/thecrunchyheart/api.env`:
-   ```bash
-   sudo cp deploy/production.env.example /etc/thecrunchyheart/api.env
-   sudo nano /etc/thecrunchyheart/api.env
-   sudo chmod 600 /etc/thecrunchyheart/api.env
-   sudo chown tch-api:tch-api /etc/thecrunchyheart/api.env
-   ```
-
-4. **Obtain SSL Certificate via Certbot**:
-   Point your domain's A records to the EC2 Elastic IP first, then run:
-   ```bash
-   sudo certbot --nginx -d thecrunchyheart.com -d www.thecrunchyheart.com
-   ```
-
----
-
-## 2. Deploying the Application
-
-Run the zero-downtime deployment script:
 ```bash
-./deploy/aws-deploy.sh
+git clone https://github.com/msaxena1212/the_crunchy_heart.git /opt/the-crunchy-heart
+cd /opt/the-crunchy-heart
+bash deploy/setup.sh you@example.com
+bash deploy/deploy.sh
 ```
 
-This script:
-1. Builds the Angular storefront in production mode.
-2. Copies the static browser bundle to `/var/www/thecrunchyheart/browser`.
-3. Creates a timestamped release in `/var/www/thecrunchyheart-api/releases/`.
-4. Installs production Node dependencies (`npm ci --omit=dev`).
-5. Atomically switches the `/var/www/thecrunchyheart-api/current` symlink.
-6. Gracefully restarts the systemd service and reloads Nginx.
+If setup says the domain does not point to the server yet, wait a few minutes and run it again.
+It ends by showing the **preview password** and the **backup passphrase**. Save both in a password manager:
+backups cannot be opened without the passphrase.
 
----
+Create your admin login (it asks for the password):
 
-## 3. RDS Database Setup
+```bash
+cd /var/www/thecrunchyheart-api/current
+ENV_FILE=/etc/thecrunchyheart/api.env node src/scripts/create-owner.js you@example.com "Your Name"
+```
 
-1. Run the canonical database schema and production seed on RDS:
-   ```bash
-   PGPASSWORD="<db-password>" psql -h <rds-endpoint> -U tch_prod_app -d crunchy_heart -f database/schema.sql
-   PGPASSWORD="<db-password>" psql -h <rds-endpoint> -U tch_prod_app -d crunchy_heart -f database/production-seed.sql
-   ```
-2. Download the AWS RDS Global CA bundle to `/etc/ssl/certs/global-bundle.pem`:
-   ```bash
-   sudo curl -o /etc/ssl/certs/global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
-   ```
-3. Create the initial administrator account:
-   ```bash
-   cd /var/www/thecrunchyheart-api/current
-   node src/scripts/create-owner.js
-   ```
+## 3. Backups
 
----
+Every night at 02:30 the database is backed up, encrypted, and copied off the server with the uploaded photos.
+Backups stay 14 days on the server and 60 days in the other place. **The copy off the server only works after this step.**
 
-## 4. Useful Operations Commands
+Run `rclone --config /etc/thecrunchyheart/rclone.conf config` and add storage you own, with the name `backup`. Backblaze B2, Google Drive and many others work.
+If the storage needs a bucket, first add it under another name, then add an `alias` called `backup` that points to the
+bucket, for example `b2:my-bucket`. Then check it:
 
-- **Check API Status**: `sudo systemctl status thecrunchyheart-api`
-- **View Live API Logs**: `sudo journalctl -u thecrunchyheart-api -f`
-- **Test Health Endpoint**: `curl http://127.0.0.1:5000/api/health`
-- **Nginx Configuration Test**: `sudo nginx -t`
-- **Nginx Error Log**: `sudo tail -f /var/log/nginx/error.log`
+```bash
+systemctl start thecrunchyheart-backup && journalctl -u thecrunchyheart-backup -n 5
+```
 
+Check that a backup opens, or restore it:
+
+```bash
+ls /var/backups/thecrunchyheart
+tch-restore /var/backups/thecrunchyheart/FILE              # only checks it
+tch-restore /var/backups/thecrunchyheart/FILE --replace    # makes it the shop's database
+```
+
+## 4. Payments and email
+
+Edit the settings, then restart: `nano /etc/thecrunchyheart/api.env && systemctl restart thecrunchyheart-api`
+
+- **Cashfree:** use the test keys first, with `CASHFREE_ENVIRONMENT=sandbox`. Change to the live keys and `production` before launch.
+- **Email:** create a mailbox for the domain, then set `SMTP_USER`, `SMTP_PASSWORD`, `OPS_ALERT_EMAIL_FROM`,
+  `OPS_ALERT_EMAIL_TO` and `OPS_ALERTS_ENABLED=true`.
+- **Refunds and payment checks:** set `REFUND_WORKER_ENABLED=true` and `RECONCILIATION_WORKER_ENABLED=true` once test payments work.
+
+## 5. Launch
+
+```bash
+bash deploy/go-live.sh
+```
+
+It removes the preview password, but refuses while the test login code `111111`, test payments, missing email or
+missing off-server backups remain.
+
+## Updating the shop
+
+```bash
+cd /opt/the-crunchy-heart && git pull && bash deploy/deploy.sh
+```
+
+It backs up the database, applies new migrations, and puts the previous version back if the new one does not start.
+Database changes are not undone.
+
+## If something is wrong
+
+| Check | Command |
+|---|---|
+| Is the API running? | `systemctl status thecrunchyheart-api` |
+| API log | `journalctl -u thecrunchyheart-api -n 100` |
+| Web server log | `tail -n 50 /var/log/nginx/error.log` |
+| Last backup | `journalctl -u thecrunchyheart-backup -n 20` |

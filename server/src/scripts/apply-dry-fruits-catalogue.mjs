@@ -7,8 +7,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Target Neon branches
-const STAGING_URL = 'postgresql://neondb_owner:npg_rabiA3pl8KXT@ep-bitter-paper-b5e2ow9f-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require';
-const PROD_URL = 'postgresql://neondb_owner:npg_rabiA3pl8KXT@ep-solitary-block-b5rcxpu7-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require';
+const STAGING_URL = process.env.STAGING_DATABASE_URL;
+const PROD_URL = process.env.PRODUCTION_DATABASE_URL;
 
 async function migrateBranch(name, connStr) {
   console.log(`\n========================================`);
