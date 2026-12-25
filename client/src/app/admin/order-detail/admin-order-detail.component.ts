@@ -54,6 +54,7 @@ export class AdminOrderDetailComponent implements OnInit {
         this.isLoading = false;
         if (res.success) {
           this.detail = res;
+          this.reviewRequest = this.buildReviewRequest(res);
         } else {
           this.errorMessage = 'Failed to load order details.';
         }
@@ -69,6 +70,34 @@ export class AdminOrderDetailComponent implements OnInit {
         }
       }
     });
+  }
+
+  /** Links that open a ready-written review request. Null until the order is dispatched. */
+  reviewRequest: { ready: boolean; from: Date; whatsapp: string | null; email: string | null } | null = null;
+
+  private buildReviewRequest(res: AdminOrderDetailResponse): typeof this.reviewRequest {
+    const { order } = res;
+    if (order.status !== 'dispatched') return null;
+    const sent = res.statusHistory.filter(h => h.status === 'dispatched').map(h => new Date(h.createdAt).getTime());
+    if (!sent.length) return null;
+    // Same wait as REVIEW_DELAY_DAYS in the server's review.service.js.
+    const from = new Date(Math.min(...sent) + 3 * 24 * 60 * 60 * 1000);
+
+    const items = [...new Set(res.items.map(i => i.productName))];
+    const what = items.length > 2 ? `${items.slice(0, 2).join(', ')} and more` : items.join(' and ');
+    const text = `Hi ${order.customerName.trim().split(/\s+/)[0]}, thank you for ordering ${what} from The Crunchy Heart. `
+      + `We would love to hear what you honestly think, good or bad. `
+      + `Sign in with this phone number to leave a review: ${location.origin}/account?tab=reviews`;
+    const digits = (order.phone || '').replace(/\D/g, '').replace(/^0+/, '');
+    const phone = digits.length === 10 ? `91${digits}` : digits;
+    return {
+      ready: Date.now() >= from.getTime(),
+      from,
+      whatsapp: phone.length >= 11 ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : null,
+      email: order.email
+        ? `mailto:${encodeURIComponent(order.email)}?subject=${encodeURIComponent('How was your Crunchy Heart order?')}&body=${encodeURIComponent(text)}`
+        : null,
+    };
   }
 
   promptDispatch(): void {

@@ -139,8 +139,12 @@
       </div>
     </div>
 
-    <app-admin-product-media [productId]="productId" [productName]="form.name"
+    <app-admin-product-media [productId]="productId" [productName]="form.name" [variants]="rows"
                              (primaryChange)="onPrimaryChange($event)"></app-admin-product-media>
+  </section>
+
+  <section class="card edit-card">
+    <app-admin-product-pairs [productId]="productId"></app-admin-product-pairs>
   </section>
 
   <!-- PER-KG PRICING -->

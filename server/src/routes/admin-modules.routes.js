@@ -4,7 +4,12 @@ import {
     postProductMedia,
     deleteProductMediaItem,
     putProductMediaOrder,
-} from '../controllers/admin-modules.controller.js';
+    getPairs,
+    putPairs,
+    getReviews,
+    postApproveReview,
+    postRejectReview,
+}from '../controllers/admin-modules.controller.js';
 import { MEDIA_LIMITS } from '../services/product-media.service.js';
 import { SOCIAL_MEDIA_LIMITS } from '../services/social-publishing.service.js';
 import {
@@ -61,12 +66,17 @@ router.get('/catalogue/products/:productId/media', getProductMedia);
 router.post('/catalogue/products/:productId/media', rawMedia, postProductMedia);
 router.put('/catalogue/products/:productId/media/order', putProductMediaOrder);
 router.delete('/catalogue/products/:productId/media/:mediaId', deleteProductMediaItem);
+router.get('/catalogue/products/:productId/pairs', getPairs);
+router.put('/catalogue/products/:productId/pairs', putPairs);
 router.put('/catalogue/variants/:variantId', putVariant);
 router.get('/catalogue/inventory', getInventory);
 router.get('/catalogue/coupons', getCoupons);
 router.post('/catalogue/coupons', postCoupon);
 router.put('/catalogue/coupons/:couponId', putCoupon);
 router.get('/customers', getCustomers);
+router.get('/reviews', getReviews);
+router.post('/reviews/:reviewId/approve', postApproveReview);
+router.post('/reviews/:reviewId/reject', postRejectReview);
 router.get('/integrations', getIntegrations);
 router.get('/settings/business', getBusinessSettingsCtl);
 router.put('/settings/business', putBusinessSettings);

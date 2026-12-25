@@ -5,8 +5,17 @@
       <p class="media-help">
         Up to {{ limits.maxItems }} files. Images (JPG, PNG, WebP) up to {{ formatSize(limits.maxImageBytes) }},
         videos (MP4, WebM) up to {{ formatSize(limits.maxVideoBytes) }}, {{ formatSize(limits.maxTotalBytes) }} in total.
-        The first image is the main picture on cards and in the cart.
+        <ng-container *ngIf="!variantId">The first image is the main picture on cards and in the cart.</ng-container>
+        <ng-container *ngIf="variantId">On the product page these replace the shared photos when this option is chosen.</ng-container>
+        Add the front of the pack, the back label (readable), the contents and an in-use photo.
       </p>
+      <label class="media-set" *ngIf="variants.length > 1">
+        Photos for
+        <select [disabled]="busy" [value]="variantId" (change)="selectSet($any($event.target).value)">
+          <option value="">All options (shared)</option>
+          <option *ngFor="let v of variants" [value]="v.id">{{ v.name }}</option>
+        </select>
+      </label>
     </div>
     <div class="media-usage" *ngIf="!loading">
       <span><strong>{{ media.length }}</strong> / {{ limits.maxItems }} files</span>

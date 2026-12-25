@@ -1,0 +1,7 @@
+{
+  "name": "ugc-studio",
+  "version": "0.1.0",
+  "description": "End-to-end UGC video creation: realistic AI-generated speaker clips, code-animated explainers, and hybrid edits, with brand setup, captions, end cards and an automated quality check.",
+  "author": { "name": "The Crunchy Heart" },
+  "keywords": ["ugc", "video", "reels", "shorts", "explainer", "captions"]
+}

@@ -33,6 +33,9 @@ import {
     reorderProductMedia,
 } from '../services/product-media.service.js';
 
+import { listReviewsAdmin, moderateReview } from '../services/review.service.js';
+import { getProductPairs, setProductPairs } from '../services/related-products.service.js';
+
 // Identity comes from the authenticated session (req.admin), never from the request body.
 const actorOf = req => req.admin;
 
@@ -96,7 +99,16 @@ export const postImportCatalogueCsv = handler(req =>
     })
 );
 
-export const getProductMedia = handler(req => listProductMedia({ actor: actorOf(req), productId: req.params.productId }));
-export const postProductMedia = handler(req => uploadProductMedia({ actor: actorOf(req), productId: req.params.productId, buffer: Buffer.isBuffer(req.body) ? req.body : null }));
-export const deleteProductMediaItem = handler(req => deleteProductMedia({ actor: actorOf(req), productId: req.params.productId, mediaId: req.params.mediaId }));
-export const putProductMediaOrder = handler(req => reorderProductMedia({ actor: actorOf(req), productId: req.params.productId, ids: req.body?.ids }));
+// ?variantId=<uuid> works on one variant's own photos; without it, on the photos shared by the whole product.
+const mediaScope = req => ({ actor: actorOf(req), productId: req.params.productId, variantId: req.query?.variantId || null });
+export const getProductMedia = handler(req => listProductMedia(mediaScope(req)));
+export const postProductMedia = handler(req => uploadProductMedia({ ...mediaScope(req), buffer: Buffer.isBuffer(req.body) ? req.body : null }));
+export const deleteProductMediaItem = handler(req => deleteProductMedia({ ...mediaScope(req), mediaId: req.params.mediaId }));
+export const putProductMediaOrder = handler(req => reorderProductMedia({ ...mediaScope(req), ids: req.body?.ids }));
+
+export const getPairs = handler(req => getProductPairs({ actor: actorOf(req), productId: req.params.productId }));
+export const putPairs = handler(req => setProductPairs({ actor: actorOf(req), productId: req.params.productId, ids: req.body?.ids }));
+
+export const getReviews = handler(req => listReviewsAdmin({ actor: actorOf(req), status: req.query?.status, limit: req.query?.limit }));
+export const postApproveReview = handler(req => moderateReview({ actor: actorOf(req), reviewId: req.params.reviewId, status: 'approved', updatedAt: req.body?.updatedAt }));
+export const postRejectReview = handler(req => moderateReview({ actor: actorOf(req), reviewId: req.params.reviewId, status: 'rejected', updatedAt: req.body?.updatedAt }));

@@ -713,3 +713,6 @@
 .btn-danger-outline { background:transparent; color:#b42318; border:1.5px solid #b42318; border-radius:10px; padding:10px 18px; font-weight:600; cursor:pointer; }
 .btn-danger-outline:hover:not(:disabled) { background:#fdecea; }
 .cancel-reason-input { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #d0d5dd; border-radius:8px; margin:6px 0 16px; font:inherit; }
+
+.review-ask { display: inline-block; margin: 10px 10px 0 0; padding: 10px 18px; border: 1px solid #14563c; border-radius: 10px; color: #14563c; font-weight: 600; text-decoration: none; }
+.review-ask:hover { background: #e5efe9; }

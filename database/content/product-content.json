@@ -1,0 +1,585 @@
+{
+  "ajwain": {
+    "short": "Pungent, thyme-like carom seeds.",
+    "description": "Tiny carom seeds with a sharp, thyme-like aroma that fills the kitchen the moment they meet hot ghee. Rub a pinch between your palms before adding it to paratha, puri or mathri dough, or crackle it in oil for dal, pakora batter and fried fish. A little goes a long way, so start with a quarter teaspoon and build from there.",
+    "ingredients": "Carom seeds (ajwain)",
+    "uses": [
+      "Paratha & puri dough",
+      "Pakora batter",
+      "Dal tadka"
+    ]
+  },
+  "anjeer-dried-fig": {
+    "short": "Soft, chewy dried figs.",
+    "description": "Whole dried figs with a honeyed sweetness, a soft chew and the gentle crunch of their own seeds. Eat them as they are, or soak two or three overnight and enjoy them plump in the morning. Chop them into kheer, barfi, porridge and cakes, or serve them with nuts and cheese when guests come over.",
+    "uses": [
+      "Soaked overnight",
+      "Kheer & barfi",
+      "Nut platters"
+    ]
+  },
+  "apricot-khubani": {
+    "short": "Tangy-sweet dried apricots.",
+    "description": "Dried apricots with a bright, tangy sweetness and a soft chew. Snack on them straight from the pack, toss them through a trail mix, or simmer them slowly into a classic Hyderabadi khubani ka meetha. They also work well chopped into pulao, muesli and fruit cake.",
+    "uses": [
+      "Khubani ka meetha",
+      "Trail mix",
+      "Muesli & cakes"
+    ]
+  },
+  "bay-leaf": {
+    "short": "Aromatic dried bay leaves.",
+    "description": "Dried Indian bay leaves (tej patta) with a warm, lightly cinnamon-like aroma. Drop one or two into hot ghee at the start of a pulao, biryani, rajma or korma and let them perfume the whole pot. Lift the leaves out before serving, as they are for flavour and not for eating.",
+    "ingredients": "Dried bay leaves (tej patta)",
+    "uses": [
+      "Pulao & biryani",
+      "Rajma & dal",
+      "Slow-cooked curries"
+    ]
+  },
+  "black-cardamom": {
+    "short": "Smoky, robust black cardamom.",
+    "description": "Large black cardamom pods with a deep, smoky aroma that suits slow cooking. Bruise one or two pods lightly and add them to dal makhani, biryani, nihari, rajma or a rich gravy. They are far bolder than green cardamom, so use them in savoury dishes and save the green pods for sweets and chai.",
+    "ingredients": "Black cardamom pods (badi elaichi)",
+    "uses": [
+      "Dal makhani",
+      "Biryani",
+      "Rich gravies"
+    ]
+  },
+  "black-pepper": {
+    "short": "Bold, pungent whole peppercorns.",
+    "description": "Whole black peppercorns with a clean, biting heat. Kept whole, they hold their aroma until you need it: crack them fresh over eggs, soups and salads, crush them coarsely for pepper chicken or rasam, or add a few whole to stocks and pulao.",
+    "ingredients": "Black peppercorns (kali mirch)",
+    "uses": [
+      "Fresh in the grinder",
+      "Rasam & soups",
+      "Pepper fry"
+    ]
+  },
+  "bulk-raw-makhana": {
+    "short": "5, 6 & 7 Suta Handpicked Grades • Direct from Mithilanchal",
+    "description": "Raw phool makhana from Darbhanga and Madhubani in Mithilanchal, Bihar, packed in bulk for caterers, retailers, sweet makers and institutions. Choose the size that suits your work: 5 Suta (13–15 mm) for roasting and flavouring, 6 Suta (16–18 mm) for premium retail packs, or 7 Suta (20 mm and above) for gifting and display. Available in 5 kg bags and 10 kg master cartons.",
+    "ingredients": "Makhana (fox nut)",
+    "uses": [
+      "5 Suta: 13–15 mm",
+      "6 Suta: 16–18 mm",
+      "7 Suta: 20 mm and above"
+    ]
+  },
+  "byadgi-chilli-whole": {
+    "short": "Deep crimson Karnataka whole chilli with mild heat.",
+    "description": "Whole Byadgi Dabbi chillies from Haveri, Karnataka, known for their wrinkled skin, deep red colour and gentle warmth. Soak and grind them into a paste for bisi bele bath, sambar, ghee roast and coastal curries, or fry them whole in a tadka. Choose them when you want colour and flavour without fierce heat.",
+    "ingredients": "Dried Byadgi red chillies",
+    "uses": [
+      "Bisi bele bath",
+      "Ghee roast",
+      "Sambar & chutney"
+    ]
+  },
+  "cashew-jumbo": {
+    "short": "Our largest whole cashews. Perfect for gifting.",
+    "description": "Our biggest grade of whole cashew: thick, creamy and gently sweet, with a satisfying bite. Serve them as they are, roast them lightly with salt and pepper, or fill a gift box with them, where their size does the talking. For gravies and pastes, our smaller grades are better value.",
+    "ingredients": "Cashew nuts",
+    "allergens": "Contains tree nuts (cashew).",
+    "uses": [
+      "Gift boxes",
+      "Roasted & salted",
+      "Snacking whole"
+    ]
+  },
+  "cashew-large": {
+    "short": "Large, plump whole cashews.",
+    "description": "Large whole cashews with a rich, buttery flavour. They hold their shape well when roasted, so they are a good pick for masala kaju, trail mixes, stir-fries and garnishing pulao. A generous size for snacking, one step down from our Jumbo grade.",
+    "ingredients": "Cashew nuts",
+    "allergens": "Contains tree nuts (cashew).",
+    "uses": [
+      "Masala kaju",
+      "Trail mix",
+      "Pulao garnish"
+    ]
+  },
+  "cashew-medium": {
+    "short": "Medium whole cashews for snacking and sweets.",
+    "description": "Medium whole cashews with a creamy texture and mild sweetness. This is the all-rounder of the range: right for a daily handful, for frying golden in ghee to finish upma and pongal, and for kaju katli, laddoos and other festive sweets.",
+    "ingredients": "Cashew nuts",
+    "allergens": "Contains tree nuts (cashew).",
+    "uses": [
+      "Kaju katli",
+      "Upma & pongal",
+      "Daily handful"
+    ]
+  },
+  "cashew-small": {
+    "short": "Small whole cashews. Great for cooking and gravies.",
+    "description": "Small whole cashews that are made for the kitchen. Soak them for twenty minutes and blend them into a smooth paste for shahi paneer, korma and butter masala, or scatter them through halwa and kheer. The same creamy taste as our larger grades at an easier price.",
+    "ingredients": "Cashew nuts",
+    "allergens": "Contains tree nuts (cashew).",
+    "uses": [
+      "Shahi gravies",
+      "Halwa & kheer",
+      "Cashew paste"
+    ]
+  },
+  "chia-seeds-raw": {
+    "short": "Clean, raw whole black chia seeds.",
+    "description": "Raw black chia seeds that swell into a soft gel when soaked. Stir two tablespoons into a glass of milk or a plant drink, leave it overnight and wake up to a ready chia pudding. They also blend into smoothies, sprinkle over fruit and curd, and thicken homemade jam. Always soak them well before eating.",
+    "ingredients": "Black chia seeds",
+    "uses": [
+      "Overnight pudding",
+      "Smoothies",
+      "Fruit & curd"
+    ]
+  },
+  "cinnamon-sticks": {
+    "short": "Sweet, woody cinnamon quills.",
+    "description": "Cinnamon sticks with a sweet, woody warmth. Snap a small piece into masala chai, biryani, pulao or a slow curry, or simmer a whole stick in milk, stewed fruit and mulled drinks. For fresh cinnamon powder, toast a stick lightly and grind only what you need.",
+    "ingredients": "Cinnamon sticks (dalchini)",
+    "uses": [
+      "Masala chai",
+      "Biryani",
+      "Stewed fruit"
+    ]
+  },
+  "cloves": {
+    "short": "Intensely aromatic whole cloves.",
+    "description": "Whole cloves with a warm, sweet and slightly numbing intensity. Two or three are enough to scent a pot of rice, and a few more bring depth to garam masala, chai, pickles and baked apples. Add them to hot fat first so that their aroma opens up.",
+    "ingredients": "Cloves (laung)",
+    "uses": [
+      "Rice & pulao",
+      "Chai",
+      "Pickles"
+    ]
+  },
+  "coriander-powder": {
+    "short": "Fragrant, citrusy ground coriander.",
+    "description": "Ground coriander with a gentle, citrusy fragrance and a soft sweetness. It is the quiet base of most Indian gravies: add it with turmeric and chilli once the onions are golden, then let it cook until the oil separates. Use it generously in sabzi, dal, chole and marinades.",
+    "ingredients": "Coriander seeds, ground",
+    "uses": [
+      "Everyday curries",
+      "Chole",
+      "Marinades"
+    ]
+  },
+  "cumin-seeds": {
+    "short": "Earthy, warm whole cumin seeds.",
+    "description": "Whole cumin seeds with an earthy, nutty warmth. Let them sizzle in hot ghee or oil for a few seconds until they darken, and you have the start of dal tadka, jeera rice or aloo jeera. Dry-roast and crush a spoonful for raita, chaas and chaat.",
+    "ingredients": "Cumin seeds (jeera)",
+    "uses": [
+      "Jeera rice",
+      "Dal tadka",
+      "Raita & chaas"
+    ]
+  },
+  "daily-nutrition-seven-seed-mix": {
+    "short": "Roasted mix of Pumpkin, Sunflower, Flax, Chia, Watermelon, Sesame & Muskmelon.",
+    "description": "Seven seeds in one lightly roasted, unsalted mix: pumpkin, sunflower, flax, chia, watermelon, sesame and muskmelon. Keep the jar on the table and add a spoonful to curd, poha, salads, soups and breakfast bowls, or eat it by the handful when you want something crunchy.",
+    "ingredients": "Pumpkin seeds, sunflower seeds, flax seeds, chia seeds, watermelon seeds, sesame seeds, muskmelon seeds",
+    "allergens": "Contains sesame.",
+    "uses": [
+      "Curd & poha",
+      "Salads & soups",
+      "By the handful"
+    ]
+  },
+  "dried-cranberry": {
+    "short": "Sweet-tart dried cranberries.",
+    "description": "Ruby red dried cranberries with a lively sweet-tart taste. Scatter them over oats and salads, fold them into cookies, cakes and granola, or mix them with roasted makhana and nuts for a quick snack that is sweet, sour and crunchy at once.",
+    "uses": [
+      "Oats & cereal",
+      "Cookies & cakes",
+      "Trail mix"
+    ]
+  },
+  "fennel-seeds": {
+    "short": "Sweet, cooling fennel seeds.",
+    "description": "Green fennel seeds with a sweet, cooling anise flavour. Chew a pinch after a meal as a mouth freshener, on their own or with mishri. In the kitchen they belong in Kashmiri curries, achaar, stuffed vegetables and panch phoron, and they make a light, fragrant tea.",
+    "ingredients": "Fennel seeds (saunf)",
+    "uses": [
+      "After meals",
+      "Achaar",
+      "Fennel tea"
+    ]
+  },
+  "fenugreek-seeds": {
+    "short": "Bitter-sweet golden methi seeds.",
+    "description": "Golden fenugreek seeds with a pleasant, bitter-sweet edge. Add a small pinch to hot oil for kadhi, sambar and pumpkin sabzi, and take care not to let them brown too far. Soak them for idli and dosa batter, or use them in pickles and homemade spice blends.",
+    "ingredients": "Fenugreek seeds (methi)",
+    "uses": [
+      "Kadhi & sambar",
+      "Dosa batter",
+      "Pickles"
+    ]
+  },
+  "festive-discovery-box": {
+    "short": "Signature Flavours. Handcrafted Luxury Hamper.",
+    "description": "A ready-to-give box of our flavoured makhana in a festive sleeve, with space for a personal gift note. Pick the All 8 Flavours Box to let someone taste the whole range, or the Celebration 4-Pack for a smaller thank-you. Every pack inside is 70 g, an easy size to share at a Diwali table, a wedding or the office.",
+    "uses": [
+      "Diwali",
+      "Weddings",
+      "Office thank-yous"
+    ]
+  },
+  "flavoured-makhana": {
+    "short": "Bold flavours. Better snacking.",
+    "description": "Light, crunchy makhana in eight flavours. Himalayan Salt and Cream & Onion keep it mild, Mint Pudina and Cheese & Herbs are fresh and savoury, Tomato Tangy and Bihari Chat bring the chatpata side, and Peri Peri and Chilli Garlic turn up the heat. Open a pack with evening chai, take one to work, or pour a few into bowls for movie night. Seal the pack after opening so that the crunch stays.",
+    "uses": [
+      "Evening chai",
+      "Movie night",
+      "Office snack"
+    ]
+  },
+  "flax-seeds-raw": {
+    "short": "Raw, cleaned brown flax seeds (alsi).",
+    "description": "Raw brown flax seeds from Rajasthan, sortex-cleaned and mildly nutty. Roast them on a low flame until they start to pop, then grind them fresh for roti dough, chutney powder, smoothies and laddoos. Ground flax loses its freshness quickly, so grind only what you will use in a few days.",
+    "ingredients": "Brown flax seeds (alsi)",
+    "uses": [
+      "Roti dough",
+      "Chutney powder",
+      "Smoothies"
+    ]
+  },
+  "foxtail-millet-unpolished": {
+    "short": "Whole, unpolished foxtail millet grains.",
+    "description": "Unpolished foxtail millet (kangni) from farms in Karnataka and Andhra Pradesh. The small golden grains cook up light and separate, with a mild, nutty taste. Use them in place of rice for pulao, lemon millet, curd millet and khichdi, or in upma and pongal. Rinse and soak for thirty minutes for a softer result.",
+    "ingredients": "Foxtail millet (kangni)",
+    "uses": [
+      "Pulao",
+      "Lemon millet",
+      "Khichdi"
+    ]
+  },
+  "garam-masala": {
+    "short": "A warm, aromatic finishing blend.",
+    "description": "A balanced blend of whole spices, ground together for a warm and layered finish. Stir in a pinch during the last two minutes of cooking, or sprinkle it over just before serving, so that the aroma stays in the dish. Made for paneer, chole, rajma, dal and rich gravies.",
+    "uses": [
+      "Paneer gravies",
+      "Chole & rajma",
+      "A finishing pinch"
+    ]
+  },
+  "green-cardamom": {
+    "short": "Fragrant green cardamom pods.",
+    "description": "Green cardamom pods with a sweet, floral fragrance. Crush a pod into chai, add the ground seeds to kheer, gajar halwa and gulab jamun syrup, or drop whole pods into biryani and pulao. Keep the pods whole until you need them, as the seeds lose their scent once exposed.",
+    "ingredients": "Green cardamom pods (elaichi)",
+    "uses": [
+      "Masala chai",
+      "Kheer & halwa",
+      "Biryani"
+    ]
+  },
+  "green-cardamom-bold-8mm": {
+    "short": "Plump emerald green cardamom pods, 8 mm and above.",
+    "description": "Hand-graded green cardamom from the Cardamom Hills of Idukki, Kerala, in the bold 8 mm and above size. The large pods hold plenty of dark seeds and give a rich, sweet perfume. Keep them for the dishes where cardamom leads: saffron kheer, shahi tukda, festive biryani and a proper elaichi chai.",
+    "ingredients": "Green cardamom pods (elaichi)",
+    "uses": [
+      "Elaichi chai",
+      "Shahi tukda",
+      "Festive biryani"
+    ]
+  },
+  "gurbandi-almond": {
+    "short": "Small, dense almonds with an intense nutty flavour.",
+    "description": "Gurbandi almonds are small, dense and naturally oily, with a stronger nutty taste than the larger everyday varieties. Soak a few overnight and peel them in the morning, grind them into thandai and badam milk, or use them in laddoos and halwa where you want the almond flavour to come through.",
+    "ingredients": "Almonds",
+    "allergens": "Contains tree nuts (almond).",
+    "uses": [
+      "Soaked overnight",
+      "Thandai",
+      "Badam laddoo"
+    ]
+  },
+  "heritage-mithila-royal-pantry-box": {
+    "short": "Luxury keepsake gift box with makhana, dry fruits and saffron.",
+    "description": "A keepsake gift box in deep forest green and gold, made for the people you want to impress. Inside are 7 Suta Mithila makhana, Mamra almonds, jumbo cashews, Kashmiri walnuts and saffron. A thoughtful choice for weddings, festivals, new homes and corporate gifting, and a box worth keeping afterwards.",
+    "allergens": "Contains tree nuts (almond, cashew, walnut).",
+    "uses": [
+      "Weddings",
+      "Festivals",
+      "Corporate gifts"
+    ]
+  },
+  "kashmiri-chilli-powder": {
+    "short": "Deep red colour with mild heat.",
+    "description": "Kashmiri red chilli powder is loved for its colour: a deep, glowing red with only gentle heat. Whisk it into curd for tandoori marinades, bloom it in ghee for a bright tadka, or use it in rogan josh, butter chicken and paneer gravies. Take the pan off the flame before adding it so that it does not burn.",
+    "ingredients": "Kashmiri red chillies, ground",
+    "uses": [
+      "Tandoori marinades",
+      "Rogan josh",
+      "Bright tadka"
+    ]
+  },
+  "khajur-kimia": {
+    "short": "Everyday soft dates.",
+    "description": "Dark, glossy Kimia dates with a soft, melting texture and a deep sweetness. Eat them straight from the pack, blend them into milkshakes, or mash them with nuts to make quick laddoos and energy bites. Keep them chilled if you like them a little firmer.",
+    "ingredients": "Kimia dates",
+    "uses": [
+      "Milkshakes",
+      "Date laddoo",
+      "Snacking"
+    ]
+  },
+  "kishmish-indian": {
+    "short": "Everyday golden Indian raisins.",
+    "description": "Golden Indian raisins with a soft bite and a honeyed sweetness. This is the everyday kishmish for the kitchen: fry a few in ghee for sheera and pulao, bake them into cakes and buns, or add them to breakfast cereal and trail mix.",
+    "uses": [
+      "Sheera & pulao",
+      "Cakes & buns",
+      "Cereal"
+    ]
+  },
+  "kishmish-kandhari": {
+    "short": "Plump, juicy Kandhari raisins.",
+    "description": "Kandhari raisins are large, plump and juicy, with a rich amber colour and a deep sweetness. Their size makes them good to eat on their own, and they lift desserts, zarda, Kabuli pulao and festive platters. A premium pick when raisins are more than a garnish.",
+    "uses": [
+      "Kabuli pulao",
+      "Zarda",
+      "Festive platters"
+    ]
+  },
+  "kishmish-long": {
+    "short": "Long, green seedless raisins.",
+    "description": "Long, slender green raisins with no seeds and a light, sweet-tart taste. They plump up beautifully in warm milk, which makes them a natural for kheer, sevaiyan and rabri. Use them in pulao and mithai as well, or mix them with almonds for a simple snack.",
+    "uses": [
+      "Kheer & sevaiyan",
+      "Pulao",
+      "Mithai"
+    ]
+  },
+  "lakadong-turmeric-powder": {
+    "short": "Single-origin golden haldi from Meghalaya.",
+    "description": "Single-origin Lakadong turmeric grown in the Jaintia Hills of Meghalaya, prized for its deep golden pigment and earthy warmth. It is more intense than everyday haldi, so begin with about half your usual amount. Lovely in golden milk, dal, fish curry and pickles, where its colour and aroma stand out.",
+    "ingredients": "Lakadong turmeric, ground",
+    "uses": [
+      "Golden milk",
+      "Dal & fish curry",
+      "Pickles"
+    ]
+  },
+  "malabar-black-peppercorns-bold": {
+    "short": "Large, bold black peppercorns from Kerala.",
+    "description": "Large black peppercorns from the high-altitude estates of Wayanad and Idukki in Kerala. Expect a sharp, slightly citrusy first bite and a warmth that lingers. Fill your grinder with them for eggs, soups, salads and grilled paneer, or crush them coarsely for a proper pepper fry.",
+    "ingredients": "Black peppercorns (kali mirch)",
+    "uses": [
+      "Fresh in the grinder",
+      "Pepper fry",
+      "Grilled paneer"
+    ]
+  },
+  "mamra-almond": {
+    "short": "Rare, oil-rich Mamra almonds. The finest of the family.",
+    "description": "Mamra almonds are rarer than regular almonds and easy to recognise by their curved, wrinkled kernels. They are naturally rich in oil, with a full, deep flavour. Enjoy them simply: soaked overnight and peeled, or a few at a time straight from the pack. Because they are special, they also make a generous gift.",
+    "ingredients": "Almonds",
+    "allergens": "Contains tree nuts (almond).",
+    "uses": [
+      "Soaked overnight",
+      "A few at a time",
+      "Gifting"
+    ]
+  },
+  "medjool-dates": {
+    "short": "Large, caramel-soft Medjool dates.",
+    "description": "Large Medjool dates with soft flesh and a taste close to caramel. Serve them as dessert on their own, or slit them open and fill them with an almond, peanut butter or cream cheese. They blend smoothly into shakes and can replace sugar in many home bakes.",
+    "ingredients": "Medjool dates",
+    "uses": [
+      "Stuffed with nuts",
+      "Shakes",
+      "Baking"
+    ]
+  },
+  "mumbai-pav-bhaji-masala": {
+    "short": "Street-style zesty spice blend with amchur, star anise & stone flower.",
+    "description": "A tangy, aromatic blend inspired by the pav bhaji stalls of Chowpatty, with dry mango, star anise, black cardamom, stone flower and Kashmiri chilli. Add it to mashed vegetables with butter and let it cook for a few minutes, then finish with lemon and coriander. Try it on tawa pulao, masala pav and roast potatoes too.",
+    "uses": [
+      "Pav bhaji",
+      "Tawa pulao",
+      "Masala pav"
+    ]
+  },
+  "mustard-seeds": {
+    "short": "Sharp, nutty whole mustard seeds.",
+    "description": "Small mustard seeds that crackle in hot oil and turn from sharp to nutty. Cover the pan, wait for the popping to slow, then add curry leaves for a South Indian tadka over sambar, chutney, poha and thoran. Grind them for kasundi and pickles when you want their full pungency.",
+    "ingredients": "Mustard seeds (rai)",
+    "allergens": "Contains mustard.",
+    "uses": [
+      "South Indian tadka",
+      "Poha",
+      "Kasundi & pickles"
+    ]
+  },
+  "pistachio-kernels": {
+    "short": "Shelled green pistachio kernels.",
+    "description": "Shelled pistachio kernels in their natural green and purple. With no shells to remove, they are ready for kulfi, barfi, baklava, biscotti and pesto. Sliver them for a bright garnish on kheer and phirni, or enjoy them unsalted as a snack.",
+    "ingredients": "Pistachio kernels",
+    "allergens": "Contains tree nuts (pistachio).",
+    "uses": [
+      "Kulfi & kheer",
+      "Barfi",
+      "Baking"
+    ]
+  },
+  "pistachio-roasted-salted": {
+    "short": "Lightly roasted, lightly salted pistachios.",
+    "description": "Pistachios in the shell, lightly roasted and salted. Cracking them open slows you down in the best way, which makes them a favourite for long conversations, cricket matches and evening get-togethers. Put out a bowl, and a second one for the shells.",
+    "ingredients": "Pistachios, salt",
+    "allergens": "Contains tree nuts (pistachio).",
+    "uses": [
+      "Cricket nights",
+      "Evening chai",
+      "Sharing bowls"
+    ]
+  },
+  "premium-almond": {
+    "short": "Crisp, naturally sweet almonds, sorted for size.",
+    "description": "Almonds with a crisp bite and a naturally sweet, buttery flavour, sorted so that the kernels are even in size. Good for a daily handful, for roasting with a little salt, and for slicing over desserts. Their neat, uniform look also suits gift boxes and dry fruit platters.",
+    "ingredients": "Almonds",
+    "allergens": "Contains tree nuts (almond).",
+    "uses": [
+      "Daily handful",
+      "Dessert topping",
+      "Gift platters"
+    ]
+  },
+  "prunes-dried-plum": {
+    "short": "Soft, pitted dried plums.",
+    "description": "Dark, soft dried plums with the pits already removed. Their deep, jammy sweetness works at breakfast with oats or curd, in cakes and chutneys, and in slow-cooked savoury dishes. Soak them in warm water for a few minutes if you like them extra tender.",
+    "uses": [
+      "Oats & curd",
+      "Cakes",
+      "Chutneys"
+    ]
+  },
+  "pumpkin-seeds": {
+    "short": "Crunchy green pumpkin seeds.",
+    "description": "Shelled green pumpkin seeds with a clean, nutty crunch. Toast them in a dry pan until they puff slightly, then add salt and chilli for a quick snack. Scatter them over salads, soups and smoothie bowls, or knead them into bread and laddoos.",
+    "ingredients": "Pumpkin seeds",
+    "uses": [
+      "Toasted with salt",
+      "Salads & soups",
+      "Laddoos"
+    ]
+  },
+  "raw-makhana": {
+    "short": "Pure, clean and naturally crunchy.",
+    "description": "Plain raw makhana, with nothing added, ready for you to roast your own way. Warm a spoon of ghee in a heavy pan, add the makhana and stir on a low flame for eight to ten minutes until a piece snaps cleanly. Season with salt, pepper, turmeric or chaat masala. It also turns soft and creamy in kheer and adds body to curries.",
+    "ingredients": "Makhana (fox nut)",
+    "uses": [
+      "Roasted in ghee",
+      "Makhana kheer",
+      "Curries"
+    ]
+  },
+  "regular-almond": {
+    "short": "Everyday crisp California almonds, fresh and sweet.",
+    "description": "California almonds for everyday use, with a balanced crunch and a mild sweetness. Soak them overnight for the morning, chop them over porridge, or grind them into almond flour, badam milk and gravies. A sensible pick for families who go through almonds quickly.",
+    "ingredients": "Almonds",
+    "allergens": "Contains tree nuts (almond).",
+    "uses": [
+      "Soaked overnight",
+      "Badam milk",
+      "Porridge"
+    ]
+  },
+  "royal-kitchen-king-masala": {
+    "short": "Master all-purpose curry blend of 20 whole spices.",
+    "description": "An all-purpose curry blend of 20 whole spices, including cardamom, mace, cinnamon, cumin and coriander, stone-ground slowly for a rounded flavour. One or two teaspoons give mixed vegetables, paneer, kofta and egg curry a rich, restaurant-style gravy. Add it once the tomatoes have cooked down.",
+    "uses": [
+      "Mixed vegetables",
+      "Paneer",
+      "Egg curry"
+    ]
+  },
+  "royal-medjool-dates": {
+    "short": "Large, soft, caramel-sweet king of dates.",
+    "description": "Jumbo Medjool dates with tender flesh and natural caramel notes. These are the ones to put on the table when guests arrive, whole or stuffed with pistachio and a little orange zest. The Gift Box is ready to give at Eid, Diwali and weddings.",
+    "ingredients": "Medjool dates",
+    "uses": [
+      "Stuffed with pistachio",
+      "Dessert platters",
+      "Gifting"
+    ]
+  },
+  "royal-white-quinoa": {
+    "short": "Pre-washed whole white quinoa grains.",
+    "description": "White quinoa grown in Rajasthan and pre-washed to remove its natural bitterness. It cooks in about fifteen minutes with two parts water to one part quinoa and turns out light and fluffy. Use it for upma, pulao, salads and khichdi, or anywhere you would normally use rice.",
+    "ingredients": "White quinoa",
+    "uses": [
+      "Upma",
+      "Salads",
+      "Khichdi"
+    ]
+  },
+  "star-anise": {
+    "short": "Star-shaped pods with a licorice note.",
+    "description": "Whole star anise with a sweet, licorice-like aroma. One star is enough for a pot of biryani, a Chettinad curry or a noodle broth, and it adds a lovely note to spiced tea and poached fruit. Remove it before serving, or grind it with other whole spices for garam masala.",
+    "ingredients": "Star anise (chakra phool)",
+    "uses": [
+      "Biryani",
+      "Chettinad curry",
+      "Spiced tea"
+    ]
+  },
+  "sunflower-seeds": {
+    "short": "Light, nutty sunflower seeds.",
+    "description": "Shelled sunflower seeds with a light, nutty taste. Toast them for a minute or two and sprinkle them over salads, poha and soups, or bake them into bread, granola and cookies. They also blend into a creamy spread that makes a change from peanut butter.",
+    "ingredients": "Sunflower seeds",
+    "uses": [
+      "Salads & poha",
+      "Bread & granola",
+      "Seed spread"
+    ]
+  },
+  "sweet-basil-seeds-sabja": {
+    "short": "Cooling Tukmaria / Sabja seeds for falooda & drinks.",
+    "description": "Sabja, or sweet basil seeds, bloom within minutes into soft pearls with a tiny crunch at the centre. Soak a teaspoon in half a glass of water for fifteen minutes, then stir it into falooda, nimbu pani, rose milk or fresh juice. A summer favourite. Always soak the seeds before you eat them.",
+    "ingredients": "Sweet basil seeds (sabja)",
+    "uses": [
+      "Falooda",
+      "Nimbu pani",
+      "Rose milk"
+    ]
+  },
+  "turmeric-powder": {
+    "short": "Bright golden turmeric with a warm, earthy aroma.",
+    "description": "Finely ground turmeric with a bright golden colour and a warm, earthy aroma. It goes into almost everything: dal, sabzi, curries, marinades and haldi doodh. Add it to the oil with your other ground spices and cook it briefly, so that the raw taste goes and the colour spreads evenly.",
+    "ingredients": "Turmeric, ground",
+    "uses": [
+      "Dal & sabzi",
+      "Haldi doodh",
+      "Marinades"
+    ]
+  },
+  "walnut-chilean": {
+    "short": "Light, mild walnut kernels.",
+    "description": "Chilean walnut kernels, light in colour with a mild, slightly sweet taste and very little bitterness. They are easy to like, so they suit children, banana bread, brownies and salads. Toast them gently for a few minutes to bring out more flavour, and keep the pack in the fridge once opened.",
+    "ingredients": "Walnut kernels",
+    "allergens": "Contains tree nuts (walnut).",
+    "uses": [
+      "Banana bread",
+      "Brownies",
+      "Salads"
+    ]
+  },
+  "walnut-kashmiri": {
+    "short": "Rich, earthy Kashmiri walnuts.",
+    "description": "Kashmiri walnut kernels with a rich, earthy flavour and a naturally darker colour than imported walnuts. Pound them into doon chetin, the Kashmiri walnut chutney, fold them into halwa and cakes, or enjoy a few with a drizzle of honey. Store them in the fridge after opening to keep them fresh.",
+    "ingredients": "Walnut kernels",
+    "allergens": "Contains tree nuts (walnut).",
+    "uses": [
+      "Walnut chutney",
+      "Halwa",
+      "With honey"
+    ]
+  },
+  "whole-in-shell-walnut": {
+    "short": "Sun-dried Kashmiri walnuts, packed in the shell.",
+    "description": "Sun-dried Kashmiri walnuts sold whole in their shells, which protect the kernel until the moment you crack it. The shells are thin enough to open with a simple nutcracker. Put a bowl on the table in winter, share them after dinner, or add a bag to a festive hamper.",
+    "ingredients": "Walnuts in shell",
+    "allergens": "Contains tree nuts (walnut).",
+    "uses": [
+      "Winter evenings",
+      "After dinner",
+      "Festive hampers"
+    ]
+  }
+}

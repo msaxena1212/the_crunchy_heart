@@ -20,6 +20,8 @@ export interface ProductVariant {
   taxRate: number;
   badge: string | null;
   tone: string;
+  /** This variant's own photos and videos, when it has any. Only sent on the product page. */
+  media?: ProductMedia[];
   inventory: ProductInventory;
 }
 
