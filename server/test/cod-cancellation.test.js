@@ -255,4 +255,16 @@ describe('COD cancellation and business settings', () => {
         assert.equal((await getPublicStoreInfo()).fssaiLicenseNumber, null);
         await query("DELETE FROM store_settings WHERE setting_key = 'business'");
     });
+
+    test('9. The full delivery address, landmark included, is saved for dispatch', async () => {
+        const v = await createFixtureVariant({ stock: 10, reserved: 0 });
+        const o = await createOrder({
+            customer: sampleCustomer(),
+            shippingAddress: { ...sampleAddress(), landmark: ' City Park ' },
+            items: [{ variantId: v.id, quantity: 1 }],
+            paymentMethod: 'COD',
+        });
+        const { rows } = await query('SELECT shipping_address FROM orders WHERE order_number = $1', [o.order.order_number]);
+        assert.deepEqual(rows[0].shipping_address, { ...sampleAddress(), landmark: 'City Park' });
+    });
 });

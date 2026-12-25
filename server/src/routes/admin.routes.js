@@ -10,6 +10,8 @@ import {
     getOrdersAdmin,
     getOrderAdmin,
     dispatchOrderAdmin,
+    deliverOrderAdmin,
+    cashReceivedOrderAdmin,
     cancelOrderAdmin,
     cancelRefundOrderAdmin,
     getPendingRefundsAdmin,
@@ -30,6 +32,8 @@ router.get('/auth/me', getMeAdmin);
 router.get('/orders', getOrdersAdmin);
 router.get('/orders/:orderNumber', getOrderAdmin);
 router.post('/orders/:orderNumber/dispatch', dispatchOrderAdmin);
+router.post('/orders/:orderNumber/deliver', deliverOrderAdmin);
+router.post('/orders/:orderNumber/cash-received', cashReceivedOrderAdmin);
 router.post('/orders/:orderNumber/cancel', cancelOrderAdmin);
 router.post('/orders/:orderNumber/cancel-refund', cancelRefundOrderAdmin);
 

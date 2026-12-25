@@ -137,6 +137,7 @@ export class AdminOrdersComponent implements OnInit {
   getStatusBadgeClass(status: string): string {
     switch (status) {
       case 'dispatched': return 'badge-dispatched';
+      case 'delivered': return 'badge-paid';
       case 'confirmed': return 'badge-confirmed';
       case 'paid': return 'badge-paid';
       case 'pending': return 'badge-pending';

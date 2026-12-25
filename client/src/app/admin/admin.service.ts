@@ -670,6 +670,17 @@ export class AdminService {
     );
   }
 
+  markOrderDelivered(orderNumber: string): Observable<any> {
+    return this.http.post<any>(`${this.api}/orders/${encodeURIComponent(orderNumber)}/deliver`,
+      {}, { withCredentials: true, headers: this.getCsrfHeaders() });
+  }
+
+  /** Records that the full cash for a Cash on Delivery order has reached the shop. */
+  recordCashReceived(orderNumber: string): Observable<any> {
+    return this.http.post<any>(`${this.api}/orders/${encodeURIComponent(orderNumber)}/cash-received`,
+      {}, { withCredentials: true, headers: this.getCsrfHeaders() });
+  }
+
   getPendingRefunds(params: { page?: number; limit?: number } = {}): Observable<AdminPendingRefundsResponse> {
     let httpParams = new HttpParams();
     if (params.page) httpParams = httpParams.set('page', params.page.toString());

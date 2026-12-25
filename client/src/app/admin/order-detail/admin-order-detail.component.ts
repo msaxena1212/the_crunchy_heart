@@ -77,11 +77,12 @@ export class AdminOrderDetailComponent implements OnInit {
 
   private buildReviewRequest(res: AdminOrderDetailResponse): typeof this.reviewRequest {
     const { order } = res;
-    if (order.status !== 'dispatched') return null;
+    if (order.status !== 'dispatched' && order.status !== 'delivered') return null;
     const sent = res.statusHistory.filter(h => h.status === 'dispatched').map(h => new Date(h.createdAt).getTime());
-    if (!sent.length) return null;
+    if (!sent.length && order.status !== 'delivered') return null;
     // Same wait as REVIEW_DELAY_DAYS in the server's review.service.js.
-    const from = new Date(Math.min(...sent) + 3 * 24 * 60 * 60 * 1000);
+    // A delivered order can be reviewed straight away.
+    const from = order.status === 'delivered' ? new Date() : new Date(Math.min(...sent) + 3 * 24 * 60 * 60 * 1000);
 
     const items = [...new Set(res.items.map(i => i.productName))];
     const what = items.length > 2 ? `${items.slice(0, 2).join(', ')} and more` : items.join(' and ');
@@ -121,9 +122,9 @@ export class AdminOrderDetailComponent implements OnInit {
       next: (res) => {
         this.isDispatching = false;
         if (res.success) {
-          this.actionMessage = `Order ${this.orderNumber} successfully dispatched. Inventory has been permanently deducted.`;
-          // Reload detail to reflect updated status and lock state
+          // Reload detail to reflect updated status and lock state. It clears old messages, so set the new one after.
           this.loadOrderDetail(this.orderNumber);
+          this.actionMessage = `Order ${this.orderNumber} successfully dispatched. Inventory has been permanently deducted.`;
         } else {
           this.actionError = res.error?.message || 'Failed to dispatch order.';
         }
@@ -131,13 +132,59 @@ export class AdminOrderDetailComponent implements OnInit {
       error: (err) => {
         this.isDispatching = false;
         if (err.status === 409) {
-          this.actionError = 'Order has already been dispatched or is currently in an ineligible state.';
           this.loadOrderDetail(this.orderNumber);
+          this.actionError = 'Order has already been dispatched or is currently in an ineligible state.';
         } else if (err.status === 400 && err.error?.error?.code === 'INSUFFICIENT_STOCK') {
           this.actionError = `Stock shortage: ${err.error.error.message || 'One or more items do not have sufficient inventory.'}`;
         } else {
           this.actionError = err.error?.error?.message || 'Failed to dispatch order. Stock deduction was safely rolled back.';
         }
+      }
+    });
+  }
+
+  /** The step waiting for a yes: 'deliver' or 'cash'. */
+  pendingStep: 'deliver' | 'cash' | null = null;
+  isSavingStep = false;
+
+  get canDeliver(): boolean {
+    return this.detail?.order.status === 'dispatched';
+  }
+
+  /** Separate from delivery, because a courier often hands the cash over days later. */
+  get canRecordCash(): boolean {
+    const o = this.detail?.order;
+    return !!o && o.paymentMethod === 'COD' && o.paymentStatus !== 'paid' && ['dispatched', 'delivered'].includes(o.status);
+  }
+
+  promptStep(step: 'deliver' | 'cash'): void {
+    this.actionError = '';
+    this.actionMessage = '';
+    this.pendingStep = step;
+  }
+
+  confirmStep(): void {
+    const step = this.pendingStep;
+    if (!step || this.isSavingStep) return;
+    this.isSavingStep = true;
+    const request = step === 'deliver'
+      ? this.adminService.markOrderDelivered(this.orderNumber)
+      : this.adminService.recordCashReceived(this.orderNumber);
+    const finish = () => {
+      this.isSavingStep = false;
+      this.pendingStep = null;
+      this.loadOrderDetail(this.orderNumber); // clears old messages, so set the new one after
+    };
+    request.subscribe({
+      next: () => {
+        finish();
+        this.actionMessage = step === 'deliver'
+          ? `Order ${this.orderNumber} is marked as delivered.`
+          : `Cash for order ${this.orderNumber} is recorded. It now counts as paid.`;
+      },
+      error: (err) => {
+        finish();
+        this.actionError = err.error?.message || err.error?.error?.message || 'Could not update the order. Please try again.';
       }
     });
   }
@@ -213,7 +260,7 @@ export class AdminOrderDetailComponent implements OnInit {
 
   getPaymentBadgeClass(status: string): string {
     switch (status?.toLowerCase()) {
-      case 'captured': return 'badge-captured';
+      case 'paid': case 'captured': return 'badge-captured';
       case 'paid_stock_unavailable': return 'badge-stock-shortage';
       case 'paid_duplicate_order_settled': return 'badge-duplicate';
       case 'pending': return 'badge-pending';
