@@ -37,8 +37,8 @@ jobs:
           [ "$(sudo -u postgres psql -tAc 'SELECT COUNT(*) FROM products' crunchy_heart)" = 58 ]
       - name: Back up, copy off the server and restore
         run: |
-          ! sudo tch-backup
-          sudo HOME=/root rclone config create backup alias remote /srv/offsite >/dev/null
+          if sudo tch-backup; then echo "Should fail without storage"; exit 1; fi
+          sudo rclone --config /etc/thecrunchyheart/rclone.conf config create backup alias remote /srv/offsite >/dev/null
           sudo systemctl start thecrunchyheart-backup
           sudo find /srv/offsite -name 'db-*.dump.gpg' | grep .
           F=$(sudo find /var/backups/thecrunchyheart -name 'db-*.gpg' | sort | tail -1)
@@ -47,7 +47,7 @@ jobs:
           for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:5001/api/health && exit 0; sleep 1; done; exit 1
       - name: Launch is refused while the test login code is in place
         run: |
-          ! sudo bash deploy/go-live.sh
+          if sudo bash deploy/go-live.sh; then echo "Should have been refused"; exit 1; fi
           sudo test -f /etc/nginx/snippets/tch-preview.conf
       - name: Logs
         if: failure()

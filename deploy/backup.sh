@@ -8,6 +8,8 @@ DIR="${TCH_BACKUP_DIR:-/var/backups/thecrunchyheart}"
 PASSPHRASE="${TCH_BACKUP_PASSPHRASE:-/etc/thecrunchyheart/backup-passphrase}"
 MEDIA=/var/www/thecrunchyheart-media
 REMOTE=backup:thecrunchyheart
+# One fixed place, so it does not matter which user connected the storage.
+export RCLONE_CONFIG=/etc/thecrunchyheart/rclone.conf
 umask 077
 
 FILE="$DIR/db-$(date +%Y%m%d-%H%M%S).dump.gpg"

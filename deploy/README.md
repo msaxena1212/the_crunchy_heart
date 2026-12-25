@@ -36,7 +36,7 @@ ENV_FILE=/etc/thecrunchyheart/api.env node src/scripts/create-owner.js you@examp
 Every night at 02:30 the database is backed up, encrypted, and copied off the server with the uploaded photos.
 Backups stay 14 days on the server and 60 days in the other place. **The copy off the server only works after this step.**
 
-Run `rclone config` and add storage you own, with the name `backup`. Backblaze B2, Google Drive and many others work.
+Run `rclone --config /etc/thecrunchyheart/rclone.conf config` and add storage you own, with the name `backup`. Backblaze B2, Google Drive and many others work.
 If the storage needs a bucket, first add it under another name, then add an `alias` called `backup` that points to the
 bucket, for example `b2:my-bucket`. Then check it:
 
