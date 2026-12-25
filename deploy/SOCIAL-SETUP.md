@@ -1,6 +1,6 @@
 # Social posting: one-time server setup
 
-Follow these in order. Steps 2–5 run on the AWS EC2 server (SSH in as `ubuntu`).
+Follow these in order. Steps 2–5 run on the server (SSH in as `root`).
 
 ## 1. Get the code onto the server (on your PC)
 
@@ -10,9 +10,9 @@ merge to the branch the server deploys from (`main`). Claude can do this for you
 ## 2. Pull and deploy
 
 ```bash
-cd /home/ubuntu/the-crunchy-heart
+cd /opt/the-crunchy-heart
 git pull
-./deploy/aws-deploy.sh
+bash deploy/deploy.sh
 ```
 
 ## 3. Update nginx (allows reel uploads up to 100 MB)

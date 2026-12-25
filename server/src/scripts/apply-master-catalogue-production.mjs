@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Target Neon Production branch
-const PROD_URL = process.env.PRODUCTION_DATABASE_URL || 'postgresql://neondb_owner:npg_rabiA3pl8KXT@ep-solitary-block-b5rcxpu7-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require';
+const PROD_URL = process.env.PRODUCTION_DATABASE_URL;
 
 async function applyMasterCatalogueProduction() {
   console.log(`\n======================================================`);

@@ -1,0 +1,54 @@
+# Runs the real server setup, deploy, backup and restore on a clean Ubuntu machine.
+name: Server setup
+on:
+  pull_request:
+    paths: ['deploy/**', 'database/**', 'client/package*.json', 'server/package*.json', '.github/workflows/server-setup.yml']
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the scripts
+        run: shellcheck deploy/*.sh
+      - name: Stand-in HTTPS certificate
+        run: |
+          D=/etc/letsencrypt/live/thecrunchyheart.com
+          sudo mkdir -p $D
+          sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=thecrunchyheart.com -keyout $D/privkey.pem -out $D/fullchain.pem
+      - name: Set up the server, twice
+        run: |
+          sudo bash deploy/setup.sh
+          sudo bash deploy/setup.sh
+      - name: Deploy
+        run: sudo bash deploy/deploy.sh
+      - name: Check the shop
+        run: |
+          get() { curl -ks --resolve '*:443:127.0.0.1' "$@"; }
+          [ "$(get -o /dev/null -w '%{http_code}' https://thecrunchyheart.com/)" = 401 ]
+          P=$(sudo cat /etc/thecrunchyheart/preview-password)
+          for page in / /shop /faq /cart /admin/login /sitemap.xml; do
+            echo "$page"; [ "$(get -u "preview:$P" -o /dev/null -w '%{http_code}' https://thecrunchyheart.com$page)" = 200 ]
+          done
+          [ "$(get -u "preview:$P" -o /dev/null -w '%{http_code}' https://thecrunchyheart.com/no-such-page)" = 404 ]
+          get https://api.thecrunchyheart.com/api/health | grep '"ok":true'
+          [ "$(sudo -u postgres psql -tAc 'SELECT COUNT(*) FROM products' crunchy_heart)" = 58 ]
+      - name: Back up, copy off the server and restore
+        run: |
+          ! sudo tch-backup
+          sudo HOME=/root rclone config create backup alias remote /srv/offsite >/dev/null
+          sudo systemctl start thecrunchyheart-backup
+          sudo find /srv/offsite -name 'db-*.dump.gpg' | grep .
+          F=$(sudo find /var/backups/thecrunchyheart -name 'db-*.gpg' | sort | tail -1)
+          sudo tch-restore "$F"
+          echo REPLACE | sudo tch-restore "$F" --replace
+          for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:5001/api/health && exit 0; sleep 1; done; exit 1
+      - name: Launch is refused while the test login code is in place
+        run: |
+          ! sudo bash deploy/go-live.sh
+          sudo test -f /etc/nginx/snippets/tch-preview.conf
+      - name: Logs
+        if: failure()
+        run: sudo journalctl -u thecrunchyheart-api -u thecrunchyheart-backup -u nginx -n 80 --no-pager

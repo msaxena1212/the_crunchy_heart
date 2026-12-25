@@ -11,6 +11,7 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fillNewDatabase } from '../database/shop-database.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME = path.join(ROOT, '.local-shop');
@@ -20,7 +21,6 @@ const SERVER = 'postgresql://postgres:postgres@127.0.0.1:5432/';
 const NAME = 'crunchy_heart_local';
 const ORIGIN = 'http://localhost:4201';
 const pg = createRequire(path.join(ROOT, 'server/package.json'))('pg');
-const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 if (!fs.existsSync(path.join(SITE, 'index.html'))) {
     console.error('Build the website first:\n  cd client && npx ng build --configuration development --output-path ../.local-shop/site');
@@ -45,38 +45,7 @@ Object.assign(process.env, {
 const load = f => import(pathToFileURL(path.join(ROOT, 'server/src', f)).href);
 
 async function fill(db) {
-    await db.query(read('database/schema.sql'));
-    const later = 'add_product_content_and_gallery.sql';
-    // These only edit the old live catalogue, which the snapshot below already includes.
-    const skip = [later, 'add_cheese_herbs_and_stock.sql', 'add_dry_fruits_and_spices.sql', 'add_festive_and_bulk_products.sql',
-        'add_missing_product_images.sql', 'update_bulk_suta_grades.sql'];
-    for (const f of fs.readdirSync(path.join(ROOT, 'database/migrations')).filter(x => x.endsWith('.sql') && !skip.includes(x)).sort()) {
-        try { await db.query(read(`database/migrations/${f}`)); } catch (e) { throw new Error(`${f}: ${e.message}`); }
-    }
-    await db.query('BEGIN');
-    await db.query('DELETE FROM products');
-    const idOf = async (sql, args) => (await db.query(sql, args)).rows[0]?.id;
-    for (const [order, p] of JSON.parse(read('database/content/catalogue-snapshot.json')).entries()) {
-        const c = p.category, s = p.subcategory;
-        const category = await idOf('SELECT id FROM categories WHERE slug = $1', [c.slug])
-            ?? await idOf('INSERT INTO categories (name, slug, is_active) VALUES ($1, $2, TRUE) RETURNING id', [c.name, c.slug]);
-        const subcategory = s?.slug ? await idOf('SELECT id FROM subcategories WHERE slug = $1 AND category_id = $2', [s.slug, category])
-            ?? await idOf('INSERT INTO subcategories (category_id, name, slug) VALUES ($1, $2, $3) RETURNING id', [category, s.name, s.slug]) : null;
-        await db.query(`INSERT INTO products (id, category_id, subcategory_id, name, slug, description, short_description, brand, is_active, is_featured, sort_order)
-                        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,TRUE,$9,$10)`,
-            [p.id, category, subcategory, p.name, p.slug, p.description, p.shortDescription, p.brand, p.featured, order]);
-        for (const [i, m] of p.media.entries()) {
-            await db.query(`INSERT INTO product_images (product_id, image_url, alt_text, sort_order, is_primary) VALUES ($1,$2,$3,$4,$5)`, [p.id, m.url, m.alt, i, i === 0]);
-        }
-        for (const [i, v] of p.variants.entries()) {
-            await db.query(`INSERT INTO product_variants (id, product_id, sku, variant_name, weight_grams, flavor, mrp, selling_price, tax_rate, badge, tone, sort_order)
-                            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
-                [v.id, p.id, v.sku, v.name, v.weightGrams, v.flavor, v.mrp, v.sellingPrice, v.taxRate, v.badge, v.tone, i]);
-            await db.query('INSERT INTO inventory (variant_id, quantity_on_hand) VALUES ($1, $2)', [v.id, v.inventory.quantityOnHand]);
-        }
-    }
-    await db.query('COMMIT');
-    await db.query(read(`database/migrations/${later}`));
+    await fillNewDatabase(db);
     const { hashPassword } = await load('utils/admin-token.js');
     await db.query(`INSERT INTO admin_users (email, password_hash, full_name, role, is_active) VALUES ($1, $2, 'Local Owner', 'ADMIN', TRUE)`,
         [settings.adminEmail, hashPassword(settings.adminPassword)]);
