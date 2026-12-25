@@ -183,6 +183,10 @@ function validateAddress(
                 ).trim()
                 : '',
 
+        ...(address.landmark
+            ? { landmark: String(address.landmark).trim().slice(0, 100) }
+            : {}),
+
         city:
             String(
                 address.city

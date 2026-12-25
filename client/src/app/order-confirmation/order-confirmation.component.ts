@@ -180,6 +180,11 @@ export class OrderConfirmationComponent implements OnInit {
     return !!o && o.paymentMethod === 'ONLINE' && o.paymentStatus === 'paid';
   }
 
+  /** On its way (or already delivered), so "will be dispatched" no longer applies. */
+  isDispatched(): boolean {
+    return ['dispatched', 'delivered'].includes(this.orderDetails?.order.status ?? '');
+  }
+
   isCancelled(): boolean {
     return this.orderDetails?.order.status === 'cancelled';
   }
@@ -304,7 +309,7 @@ export class OrderConfirmationComponent implements OnInit {
     const paymentStatus = this.orderDetails.order.paymentStatus;
 
     // 2. Normal confirmed / paid orders
-    if (status === 'confirmed' || status === 'paid' || paymentStatus === 'paid') {
+    if (this.isDispatched() || status === 'confirmed' || status === 'paid' || paymentStatus === 'paid') {
       return 'badge-success';
     }
 
@@ -337,6 +342,10 @@ export class OrderConfirmationComponent implements OnInit {
     // Precedence 3: Ambiguous Gateway Verification
     if (this.isAmbiguousTimeout()) {
       return 'Payment Verification in Progress';
+    }
+
+    if (this.isDispatched()) {
+      return order.status === 'delivered' ? 'Order Delivered' : 'Order Dispatched';
     }
 
     // Precedence 4: Cash on Delivery Confirmed
@@ -392,6 +401,13 @@ export class OrderConfirmationComponent implements OnInit {
     // Precedence 3: Ambiguous timeout message
     if (this.isAmbiguousTimeout()) {
       return 'We are verifying your transaction outcome with the payment gateway. Please do not submit a duplicate order. Click "Refresh Status" in a moment.';
+    }
+
+    if (this.isDispatched()) {
+      if (order.status === 'delivered') return 'Your order has been delivered. We hope you enjoy it!';
+      return order.paymentMethod === 'COD' && order.paymentStatus !== 'paid'
+        ? 'Your order is on its way. Please have cash or UPI ready at the time of delivery.'
+        : 'Your order is on its way.';
     }
 
     // Precedence 4: COD message
