@@ -2,12 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { ReviewFormComponent } from '../shared/review-form.component';
+import { ReviewService, ReviewableProduct } from '../shared/review.service';
 import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/customer-auth.service';
 
 @Component({
   selector: 'tch-account',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ReviewFormComponent],
   template: `
     <section class="account-page">
       <div class="account-shell">
@@ -57,6 +59,14 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
               [class.active]="activeTab === 'orders'"
               (click)="activeTab = 'orders'">
               📦 My Orders ({{ orders.length }})
+            </button>
+            <button
+              *ngIf="reviewable.length"
+              type="button"
+              class="tab-btn"
+              [class.active]="activeTab === 'reviews'"
+              (click)="activeTab = 'reviews'">
+              ★ My Reviews
             </button>
             <button
               type="button"
@@ -138,6 +148,22 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
                 </div>
               </article>
             </div>
+          </div>
+
+          <!-- REVIEWS -->
+          <div *ngIf="activeTab === 'reviews'" class="tab-content orders-list">
+            <article *ngFor="let item of reviewable" class="order-card">
+              <div class="order-card-footer review-row">
+                <div>
+                  <a [routerLink]="['/product', item.slug]" class="order-num">{{ item.name }}</a>
+                  <span class="order-date">{{ reviewStatus(item) }}</span>
+                </div>
+                <button type="button" class="logout-btn" (click)="openReview = openReview === item.productId ? null : item.productId">
+                  {{ openReview === item.productId ? 'Close' : (item.review ? 'Edit review' : 'Write a review') }}
+                </button>
+              </div>
+              <tch-review-form *ngIf="openReview === item.productId" [product]="item" (saved)="onReviewSaved()" />
+            </article>
           </div>
 
           <!-- TAB 2: PROFILE SETTINGS -->
@@ -560,6 +586,10 @@ import { CustomerAuthService, CustomerOrder, CustomerUser } from '../shared/cust
       gap: 10px;
     }
 
+    .review-row { border-top: 0; padding: 0; }
+
+    tch-review-form { display: block; margin-top: 18px; }
+
     .order-total-block span {
       font-size: 13px;
       color: #7b7468;
@@ -793,7 +823,40 @@ export class AccountComponent implements OnInit {
   private readonly customerAuthService = inject(CustomerAuthService);
   private readonly router = inject(Router);
 
-  activeTab: 'orders' | 'profile' = 'orders';
+  private readonly reviewService = inject(ReviewService);
+
+  activeTab: 'orders' | 'reviews' | 'profile' = 'orders';
+
+  /** Set by the link in a review request (/account?tab=reviews). */
+  private wantsReviews = typeof location !== 'undefined' && new URLSearchParams(location.search).get('tab') === 'reviews';
+
+  reviewable: ReviewableProduct[] = [];
+  openReview: string | null = null;
+
+  reviewStatus(item: ReviewableProduct): string {
+    if (!item.review) return 'Not reviewed yet';
+    const labels = { pending: 'Sent, waiting for approval', approved: 'Published', rejected: 'Not published' };
+    return `${item.review.rating} ★ · ${labels[item.review.status]}`;
+  }
+
+  onReviewSaved(): void {
+    this.openReview = null;
+    this.loadReviewable();
+  }
+
+  private loadReviewable(): void {
+    this.reviewService.getReviewable().subscribe({
+      next: products => {
+        this.reviewable = products;
+        if (this.wantsReviews && products.length) {
+          this.wantsReviews = false;
+          this.activeTab = 'reviews';
+        }
+      },
+      error: () => { this.reviewable = []; },
+    });
+  }
+
 
   customer: CustomerUser | null = null;
   orders: CustomerOrder[] = [];
@@ -818,6 +881,7 @@ export class AccountComponent implements OnInit {
         this.editName = cust.name || '';
         this.editEmail = cust.email || '';
         this.loadOrders();
+        this.loadReviewable();
       }
     });
 
@@ -887,6 +951,7 @@ export class AccountComponent implements OnInit {
   logout(): void {
     this.customerAuthService.logout();
     this.orders = [];
+    this.reviewable = [];
     void this.router.navigate(['/']);
   }
 }

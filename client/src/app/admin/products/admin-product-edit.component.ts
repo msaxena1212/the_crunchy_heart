@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AdminProductMediaComponent } from './admin-product-media.component';
+import { AdminProductPairsComponent } from './admin-product-pairs.component';
 import { resolveMediaUrl } from '../../product.service';
 import {
   AdminProductDetail,
@@ -37,7 +38,7 @@ interface VariantRow {
 @Component({
   selector: 'app-admin-product-edit',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, AdminProductMediaComponent],
+  imports: [CommonModule, FormsModule, RouterLink, AdminProductMediaComponent, AdminProductPairsComponent],
   templateUrl: './admin-product-edit.component.html',
   styleUrls: ['../admin-shared.css', './admin-product-edit.component.css']
 })

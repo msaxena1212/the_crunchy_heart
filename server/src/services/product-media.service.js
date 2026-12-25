@@ -15,6 +15,8 @@ import { env } from '../config/env.js';
 | Content-Type header alone, so a renamed file cannot slip through.
 | Files are stored under MEDIA_DIR/products and served at /media/products/<file>.
 | The first image in the order is the product's main image (cards, cart, search).
+| Each variant can also have its own set (same limits per set). The product page shows a
+| variant's own set when it has one, otherwise the shared product set.
 |--------------------------------------------------------------------------
 */
 
@@ -79,13 +81,13 @@ function toMedia(row) {
     };
 }
 
-async function loadMedia(db, productId) {
+async function loadMedia(db, productId, variantId = null) {
     const { rows } = await db.query(
         `SELECT id, image_url, media_type, mime_type, size_bytes, is_primary, sort_order, alt_text
            FROM product_images
-          WHERE product_id = $1 AND variant_id IS NULL
+          WHERE product_id = $1 AND variant_id IS NOT DISTINCT FROM $2::uuid
           ORDER BY sort_order ASC, created_at ASC`,
-        [productId]
+        [productId, variantId]
     );
     const items = rows.map(toMedia);
     const totalBytes = items.reduce((sum, m) => sum + (m.sizeBytes || 0), 0);
@@ -93,10 +95,10 @@ async function loadMedia(db, productId) {
 }
 
 /** Renumber 0..n-1 in the given order and mark the first image as the main one. */
-async function normalise(client, productId, orderedIds) {
+async function normalise(client, productId, variantId, orderedIds) {
     const { rows } = await client.query(
-        `SELECT id, media_type FROM product_images WHERE product_id = $1 AND variant_id IS NULL`,
-        [productId]
+        `SELECT id, media_type FROM product_images WHERE product_id = $1 AND variant_id IS NOT DISTINCT FROM $2::uuid`,
+        [productId, variantId]
     );
     const typeById = new Map(rows.map(r => [r.id, r.media_type || 'image']));
     const ids = orderedIds.filter(id => typeById.has(id));
@@ -115,6 +117,15 @@ async function lockProduct(client, productId) {
     return rows[0];
 }
 
+/** Null for the shared product set, else a variant that must belong to this product. */
+async function resolveVariant(db, productId, variantId) {
+    if (!variantId) return null;
+    const id = assertUuid(variantId, 'Variant');
+    const { rows } = await db.query(`SELECT 1 FROM product_variants WHERE id = $1 AND product_id = $2`, [id, productId]);
+    if (!rows.length) throw notFound('Variant not found.');
+    return id;
+}
+
 const audit = (client, actor, action, productId, details) =>
     client.query(
         `INSERT INTO admin_audit_logs (admin_user_id, action, entity_type, entity_id, details)
@@ -122,15 +133,15 @@ const audit = (client, actor, action, productId, details) =>
         [actor.id, action, productId, JSON.stringify(details || {})]
     );
 
-export async function listProductMedia({ actor, productId }) {
+export async function listProductMedia({ actor, productId, variantId = null }) {
     await assertActiveAdmin(actor);
     const id = assertUuid(productId, 'Product');
     const { rows } = await query(`SELECT 1 FROM products WHERE id = $1`, [id]);
     if (!rows.length) throw notFound('Product not found.');
-    return loadMedia({ query }, id);
+    return loadMedia({ query }, id, await resolveVariant({ query }, id, variantId));
 }
 
-export async function uploadProductMedia({ actor, productId, buffer }) {
+export async function uploadProductMedia({ actor, productId, variantId = null, buffer }) {
     await assertActiveAdmin(actor);
     const id = assertUuid(productId, 'Product');
 
@@ -158,7 +169,8 @@ export async function uploadProductMedia({ actor, productId, buffer }) {
     try {
         return await withTransaction(async client => {
             const product = await lockProduct(client, id);
-            const current = await loadMedia(client, id);
+            const vid = await resolveVariant(client, id, variantId);
+            const current = await loadMedia(client, id, vid);
             if (current.media.length >= MEDIA_LIMITS.maxItems) {
                 throw fail(409, 'MEDIA_LIMIT', `A product can have at most ${MEDIA_LIMITS.maxItems} images and videos. Remove one first.`);
             }
@@ -169,15 +181,15 @@ export async function uploadProductMedia({ actor, productId, buffer }) {
             }
             const inserted = await client.query(
                 `INSERT INTO product_images
-                    (product_id, image_url, alt_text, image_type, sort_order, is_primary, media_type, mime_type, size_bytes, storage_key)
-                 VALUES ($1, $2, $3, 'product', $4, FALSE, $5, $6, $7, $8)
+                    (product_id, image_url, alt_text, image_type, sort_order, is_primary, media_type, mime_type, size_bytes, storage_key, variant_id)
+                 VALUES ($1, $2, $3, 'product', $4, FALSE, $5, $6, $7, $8, $9)
                  RETURNING id`,
                 [id, PUBLIC_PREFIX + fileName, `${product.name} by The Crunchy Heart`, current.media.length,
-                    kind.type, kind.mime, buffer.length, fileName]
+                    kind.type, kind.mime, buffer.length, fileName, vid]
             );
-            await normalise(client, id, [...current.media.map(m => m.id), inserted.rows[0].id]);
-            await audit(client, actor, 'product.media_added', id, { mediaId: inserted.rows[0].id, type: kind.type, sizeBytes: buffer.length });
-            return loadMedia(client, id);
+            await normalise(client, id, vid, [...current.media.map(m => m.id), inserted.rows[0].id]);
+            await audit(client, actor, 'product.media_added', id, { mediaId: inserted.rows[0].id, variantId: vid, type: kind.type, sizeBytes: buffer.length });
+            return loadMedia(client, id, vid);
         });
     } catch (error) {
         await unlink(filePath).catch(() => {});
@@ -185,23 +197,24 @@ export async function uploadProductMedia({ actor, productId, buffer }) {
     }
 }
 
-export async function deleteProductMedia({ actor, productId, mediaId }) {
+export async function deleteProductMedia({ actor, productId, variantId = null, mediaId }) {
     await assertActiveAdmin(actor);
     const id = assertUuid(productId, 'Product');
     const mid = assertUuid(mediaId, 'Media');
     let storageKey = null;
     const result = await withTransaction(async client => {
         await lockProduct(client, id);
+        const vid = await resolveVariant(client, id, variantId);
         const { rows } = await client.query(
-            `DELETE FROM product_images WHERE id = $1 AND product_id = $2 AND variant_id IS NULL RETURNING storage_key, image_url`,
-            [mid, id]
+            `DELETE FROM product_images WHERE id = $1 AND product_id = $2 AND variant_id IS NOT DISTINCT FROM $3::uuid RETURNING storage_key, image_url`,
+            [mid, id, vid]
         );
         if (!rows.length) throw notFound('Media not found.');
         storageKey = rows[0].storage_key;
-        const remaining = await loadMedia(client, id);
-        await normalise(client, id, remaining.media.map(m => m.id));
-        await audit(client, actor, 'product.media_removed', id, { mediaId: mid, url: rows[0].image_url });
-        return loadMedia(client, id);
+        const remaining = await loadMedia(client, id, vid);
+        await normalise(client, id, vid, remaining.media.map(m => m.id));
+        await audit(client, actor, 'product.media_removed', id, { mediaId: mid, variantId: vid, url: rows[0].image_url });
+        return loadMedia(client, id, vid);
     });
     // Only files this feature uploaded are removed from disk; assets/... and https links are left alone.
     if (storageKey && /^[0-9a-f-]+\.(jpg|png|webp|mp4|webm)$/i.test(storageKey)) {
@@ -210,32 +223,41 @@ export async function deleteProductMedia({ actor, productId, mediaId }) {
     return result;
 }
 
-export async function reorderProductMedia({ actor, productId, ids }) {
+export async function reorderProductMedia({ actor, productId, variantId = null, ids }) {
     await assertActiveAdmin(actor);
     const id = assertUuid(productId, 'Product');
     if (!Array.isArray(ids) || ids.length > 50) throw badRequest('Send the media ids in the new order.');
     const wanted = ids.map(x => assertUuid(x, 'Media'));
     return withTransaction(async client => {
         await lockProduct(client, id);
-        const current = await loadMedia(client, id);
+        const vid = await resolveVariant(client, id, variantId);
+        const current = await loadMedia(client, id, vid);
         const existing = current.media.map(m => m.id);
         if (wanted.length !== existing.length || new Set(wanted).size !== wanted.length || !wanted.every(x => existing.includes(x))) {
             throw fail(409, 'CONFLICT', 'The media list changed. Reload the page and try again.');
         }
-        await normalise(client, id, wanted);
-        await audit(client, actor, 'product.media_reordered', id, { order: wanted });
-        return loadMedia(client, id);
+        await normalise(client, id, vid, wanted);
+        await audit(client, actor, 'product.media_reordered', id, { order: wanted, variantId: vid });
+        return loadMedia(client, id, vid);
     });
 }
 
-/** Public: media for the storefront product page, in display order. */
+/** Public: { shared: [...], byVariant: Map(variantId -> [...]) } for the product page, in display order. */
 export async function publicProductMedia(productId) {
     const { rows } = await query(
-        `SELECT image_url, media_type, alt_text FROM product_images
-          WHERE product_id = $1 AND variant_id IS NULL
-          ORDER BY sort_order ASC, created_at ASC
-          LIMIT ${MEDIA_LIMITS.maxItems}`,
+        `SELECT variant_id, image_url, media_type, alt_text FROM product_images
+          WHERE product_id = $1
+          ORDER BY sort_order ASC, created_at ASC`,
         [productId]
     );
-    return rows.map(r => ({ url: r.image_url, type: r.media_type || 'image', alt: r.alt_text || null }));
+    const shared = [];
+    const byVariant = new Map();
+    for (const r of rows) {
+        if (r.variant_id && !byVariant.has(r.variant_id)) byVariant.set(r.variant_id, []);
+        const list = r.variant_id ? byVariant.get(r.variant_id) : shared;
+        if (list.length < MEDIA_LIMITS.maxItems) {
+            list.push({ url: r.image_url, type: r.media_type || 'image', alt: r.alt_text || null });
+        }
+    }
+    return { shared, byVariant };
 }

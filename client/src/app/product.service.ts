@@ -171,8 +171,11 @@ export class ProductService {
           detail: ProductDetail
         ): Product => {
 
+          const withUrls = (media: ProductDetail['media']) =>
+            (media ?? []).map(m => ({ ...m, url: resolveMediaUrl(m.url) ?? m.url }));
+
           const variants =
-            detail.variants ?? [];
+            (detail.variants ?? []).map(v => ({ ...v, media: withUrls(v.media) }));
 
 
           const firstVariant =
@@ -206,7 +209,7 @@ export class ProductService {
               resolveMediaUrl(detail.imageUrl),
 
             media:
-              (detail.media ?? []).map(m => ({ ...m, url: resolveMediaUrl(m.url) ?? m.url })),
+              withUrls(detail.media),
 
             subcategory:
               detail.subcategory ?? null,

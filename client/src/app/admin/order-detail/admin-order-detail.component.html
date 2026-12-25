@@ -280,6 +280,23 @@
               </div>
             </div>
 
+            <!-- Ask for a review: opens a ready-written message; the admin sends it -->
+            <div class="card" *ngIf="reviewRequest as ask">
+              <div class="card-header">
+                <h2 class="card-title">Ask for a review</h2>
+              </div>
+              <div class="card-body">
+                <p class="notes-text" *ngIf="!ask.ready">The customer can review from {{ ask.from | date:'d MMM' }}, once the parcel has had time to arrive.</p>
+                <ng-container *ngIf="ask.ready">
+                  <p class="notes-text">Opens a ready-written message for you to check and send.</p>
+                  <p>
+                    <a class="review-ask" *ngIf="ask.whatsapp" [href]="ask.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="review-ask" *ngIf="ask.email" [href]="ask.email">Email</a>
+                  </p>
+                </ng-container>
+              </div>
+            </div>
+
             <!-- Shipping Address Card -->
             <div class="card">
               <div class="card-header">

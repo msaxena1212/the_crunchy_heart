@@ -366,14 +366,38 @@ CREATE TABLE IF NOT EXISTS reviews (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS author_name VARCHAR(80);
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS moderated_by UUID;
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS moderated_at TIMESTAMPTZ;
+
 CREATE INDEX IF NOT EXISTS idx_reviews_product
     ON reviews(product_id, status, created_at DESC);
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_reviews_product_customer
+    ON reviews(product_id, customer_id)
+    WHERE customer_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_reviews_status_created
+    ON reviews(status, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS review_images (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     review_id UUID NOT NULL REFERENCES reviews(id) ON DELETE CASCADE,
     image_url TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_review_images_review
+    ON review_images(review_id);
+
+-- "Pairs well with": products the admin picks by hand to show on a product's page.
+CREATE TABLE IF NOT EXISTS product_pairs (
+    product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    paired_product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (product_id, paired_product_id),
+    CHECK (product_id <> paired_product_id)
 );
 
 -- ============================================================

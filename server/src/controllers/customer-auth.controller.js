@@ -8,6 +8,7 @@ import {
 } from '../services/customer-auth.service.js';
 import { cancelCodOrder } from '../services/order-cancellation.service.js';
 import { normalizePhone } from '../services/customer-auth.service.js';
+import { addReviewPhoto, deleteReviewPhoto, getReviewableProducts, submitReview } from '../services/review.service.js';
 import { parseCookies } from '../middleware/admin-auth.js';
 
 const CUSTOMER_COOKIE_NAME = 'tch_customer_session';
@@ -172,6 +173,28 @@ export async function logoutController(req, res, next) {
         next(error);
     }
 }
+
+/** Runs `fn(customer)` for a signed-in customer; answers 401 otherwise. */
+const withCustomer = fn => async (req, res, next) => {
+    try {
+        const token = extractCustomerToken(req);
+        const customer = token ? await getSessionCustomer(token) : null;
+        if (!customer) {
+            if (token) clearCustomerSessionCookie(res);
+            return res.status(401).json({ success: false, message: 'Please sign in to continue.' });
+        }
+        return res.json({ success: true, ...(await fn(customer, req)) });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getReviewableController = withCustomer(async customer => ({ products: await getReviewableProducts(customer) }));
+export const submitReviewController = withCustomer((customer, req) => submitReview({ customer, input: req.body || {} }));
+export const addReviewPhotoController = withCustomer((customer, req) => addReviewPhoto({
+    customer, productId: req.params.productId, buffer: Buffer.isBuffer(req.body) ? req.body : null,
+}));
+export const deleteReviewPhotoController = withCustomer((customer, req) => deleteReviewPhoto({ customer, photoId: req.params.photoId }));
 
 export async function cancelOrderController(req, res, next) {
     try {

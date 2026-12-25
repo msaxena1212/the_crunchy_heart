@@ -16,11 +16,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProductService } from '../product.service';
 import { NUTRITION_ROWS, Product, ProductLabelDetails, ProductMedia, ProductVariant } from '../product.model';
 import { CartService } from '../cart.service';
+import { ProductReviewsComponent } from './product-reviews.component';
+import { RelatedProduct, ReviewService, ReviewSummary } from '../shared/review.service';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, ProductReviewsComponent],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css',
 })
@@ -30,6 +32,7 @@ export class ProductDetailComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly productService = inject(ProductService);
   private readonly cartService = inject(CartService);
+  private readonly reviewService = inject(ReviewService);
   private readonly titleService = inject(Title);
   private readonly storeInfoService = inject(StoreInfoService);
   readonly fssai = this.storeInfoService.fssaiLicenseNumber;
@@ -62,6 +65,9 @@ export class ProductDetailComponent implements OnInit {
   error = '';
   quantity = 1;
   addedToCart = false;
+  reviewSummary: ReviewSummary | null = null;
+  /** "Pairs well with" and "You May Also Like"; empty groups are not shown. */
+  suggestions: { id: string; title: string; items: RelatedProduct[] }[] = [];
 
   private jsonLdScript: HTMLScriptElement | null = null;
   private canonicalLink: HTMLLinkElement | null = null;
@@ -84,6 +90,8 @@ export class ProductDetailComponent implements OnInit {
         this.selectedVariant = null;
         this.addedToCart = false;
         this.quantity = 1;
+        this.reviewSummary = null;
+        this.suggestions = [];
 
         if (!slug) {
           this.loading = false;
@@ -113,6 +121,7 @@ export class ProductDetailComponent implements OnInit {
           this.loading = false;
 
           this.updateProductMetadata();
+          this.loadRelated(slug);
         },
         error: (error: HttpErrorResponse) => {
           console.error('Product detail error:', error);
@@ -132,6 +141,32 @@ export class ProductDetailComponent implements OnInit {
       });
   }
 
+  private loadRelated(slug: string): void {
+    this.reviewService.getRelated(slug).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: res => {
+        if (this.product?.slug !== slug) return;
+        this.suggestions = [
+          { id: 'pairs', title: 'Pairs Well With', items: res.pairs },
+          { id: 'related', title: 'You May Also Like', items: res.products },
+        ].filter(group => group.items.length);
+      },
+      error: () => { /* the section stays hidden */ },
+    });
+  }
+
+  relatedImage(item: RelatedProduct): string {
+    return item.imageUrl || this.imageForSku(item.sku);
+  }
+
+  onReviewSummary(summary: ReviewSummary): void {
+    this.reviewSummary = summary;
+    this.updateProductMetadata();
+  }
+
+  scrollToReviews(): void {
+    this.document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   /** Variant named by ?variant=<sku> (case-insensitive), else the product's default. */
   private variantFromUrl(product: Product): ProductVariant | null {
     const fallback = product.variant ?? product.variants?.[0] ?? null;
@@ -146,6 +181,7 @@ export class ProductDetailComponent implements OnInit {
 
   selectVariant(variant: ProductVariant): void {
     this.selectedVariant = variant;
+    this.showMedia(0);
     this.quantity = 1;
     this.addedToCart = false;
     void this.router.navigate([], {
@@ -217,8 +253,41 @@ export class ProductDetailComponent implements OnInit {
   /** Index into gallery of the item shown large. */
   activeMediaIndex = 0;
 
-  /** Uploaded photos and videos; falls back to the single product image when there are none. */
+  /** Tap or click to magnify the photo at that point. */
+  zoomed = false;
+  zoomOrigin = '50% 50%';
+  private touchStartX: number | null = null;
+
+  toggleZoom(event: MouseEvent): void {
+    if (this.swiped) { this.swiped = false; return; }
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    // A keyboard "click" has no position: zoom to the centre.
+    this.zoomOrigin = event.detail === 0 ? '50% 50%'
+      : `${((event.clientX - box.left) / box.width) * 100}% ${((event.clientY - box.top) / box.height) * 100}%`;
+    this.zoomed = !this.zoomed;
+  }
+
+  private swiped = false;
+
+  onTouchStart(event: TouchEvent): void {
+    this.swiped = false;
+    this.touchStartX = event.touches.length === 1 && !this.zoomed ? event.touches[0].clientX : null;
+  }
+
+  onTouchEnd(event: TouchEvent): void {
+    const count = this.gallery.length;
+    if (this.touchStartX === null || count < 2) return;
+    const moved = event.changedTouches[0].clientX - this.touchStartX;
+    this.touchStartX = null;
+    if (Math.abs(moved) < 45) return;
+    this.swiped = true;
+    this.showMedia((this.activeMediaIndex + (moved < 0 ? 1 : -1) + count) % count);
+  }
+
+  /** The chosen variant's own photos, else the shared product photos, else the single product image. */
   get gallery(): ProductMedia[] {
+    const own = this.selectedVariant?.media ?? [];
+    if (own.length) return own;
     const media = this.product?.media ?? [];
     if (media.length) return media;
     return [{ url: this.selectedImage, type: 'image' }];
@@ -231,16 +300,17 @@ export class ProductDetailComponent implements OnInit {
 
   showMedia(index: number): void {
     this.activeMediaIndex = index;
+    this.zoomed = false;
   }
 
   onGalleryKeydown(event: KeyboardEvent): void {
     const count = this.gallery.length;
     if (count < 2) return;
     if (event.key === 'ArrowRight') {
-      this.activeMediaIndex = (this.activeMediaIndex + 1) % count;
+      this.showMedia((this.activeMediaIndex + 1) % count);
       event.preventDefault();
     } else if (event.key === 'ArrowLeft') {
-      this.activeMediaIndex = (this.activeMediaIndex - 1 + count) % count;
+      this.showMedia((this.activeMediaIndex - 1 + count) % count);
       event.preventDefault();
     }
   }
@@ -251,8 +321,10 @@ export class ProductDetailComponent implements OnInit {
       return this.product.imageUrl;
     }
 
-    const sku = this.selectedVariant?.sku ?? '';
+    return this.imageForSku(this.selectedVariant?.sku ?? '');
+  }
 
+  private imageForSku(sku: string): string {
     const imageMap: Record<string, string> = {
       'TCH-RAW-100': 'assets/raw-makhana-100g.webp',
       'TCH-RAW-200': 'assets/raw-makhana-200g.webp',
@@ -440,7 +512,9 @@ export class ProductDetailComponent implements OnInit {
     }
 
     const variant = this.selectedVariant;
-    const label = variant ? this.getVariantLabel(variant) : '';
+    // One page per product: only a linked variant (or the only one) belongs in the title.
+    const linked = this.route.snapshot.queryParamMap.has('variant') || product.variants?.length === 1;
+    const label = variant && linked ? this.variantTitleLabel(variant) : '';
     const productTitle = label
       ? `${product.name} ${label} | The Crunchy Heart`
       : `${product.name} | The Crunchy Heart`;
@@ -538,6 +612,17 @@ export class ProductDetailComponent implements OnInit {
       },
       category: product.category?.name,
     };
+
+    // Only ever from approved, verified-buyer reviews.
+    if (this.reviewSummary?.count) {
+      data['aggregateRating'] = {
+        '@type': 'AggregateRating',
+        ratingValue: this.reviewSummary.average,
+        reviewCount: this.reviewSummary.count,
+        bestRating: 5,
+        worstRating: 1,
+      };
+    }
 
     if (variant) {
       data['sku'] = variant.sku;
@@ -656,7 +741,7 @@ export class ProductDetailComponent implements OnInit {
   }
 
   private getAbsoluteImageUrl(): string {
-    const imagePath = this.selectedImage;
+    const imagePath = this.gallery.find(m => m.type === 'image')?.url ?? this.selectedImage;
     const base = this.document?.baseURI || 'https://thecrunchyheart.com';
 
     try {
@@ -666,12 +751,11 @@ export class ProductDetailComponent implements OnInit {
     }
   }
 
-  private getVariantLabel(variant: ProductVariant): string {
-    if (variant.weightGrams) {
-      return `${variant.weightGrams}g`;
-    }
-
-    return variant.flavor ?? variant.name;
+  /** Same wording as variantTitleLabel() in the server's storefront-page.service.js. */
+  private variantTitleLabel(variant: ProductVariant): string {
+    const grams = variant.weightGrams;
+    const weight = !grams ? '' : grams >= 1000 ? `${grams / 1000} kg` : `${grams} g`;
+    return [variant.flavor, weight].filter(Boolean).join(' ') || variant.name;
   }
 
   private cleanText(value: string): string {

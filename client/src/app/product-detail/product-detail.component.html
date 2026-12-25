@@ -53,8 +53,12 @@
                         {{ selectedVariant.badge }}
                     </div>
 
-                    <img *ngIf="activeMedia.type === 'image'" [src]="activeMedia.url"
-                         [alt]="activeMedia.alt || (product.name + ' - ' + variantLabel)" class="product-main-image" />
+                    <button type="button" class="product-zoom" *ngIf="activeMedia.type === 'image'" [class.zoomed]="zoomed"
+                            [attr.aria-pressed]="zoomed" aria-label="Zoom photo"
+                            (click)="toggleZoom($event)" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+                        <img [src]="activeMedia.url" [style.transform-origin]="zoomOrigin"
+                             [alt]="activeMedia.alt || (product.name + ' - ' + variantLabel)" class="product-main-image" />
+                    </button>
                     <video *ngIf="activeMedia.type === 'video'" [src]="activeMedia.url" class="product-main-image product-main-video"
                            controls playsinline preload="metadata" [attr.aria-label]="product.name + ' video'"></video>
 
@@ -119,6 +123,11 @@
                 <h1>
                     {{ product.name }}
                 </h1>
+
+                <button type="button" class="rating-link" *ngIf="reviewSummary?.count" (click)="scrollToReviews()">
+                    <span aria-hidden="true">★</span> {{ reviewSummary!.average | number:'1.1-1' }}
+                    ({{ reviewSummary!.count }} {{ reviewSummary!.count === 1 ? 'review' : 'reviews' }})
+                </button>
 
                 <!-- Short Description -->
                 <p class="product-short-description" *ngIf="product.shortDescription">
@@ -389,6 +398,25 @@
 
             </div>
 
+        </section>
+
+        <section>
+            <tch-product-reviews [slug]="product.slug" (summaryLoaded)="onReviewSummary($event)" />
+        </section>
+
+        <!-- Hand-picked pairs, then related products -->
+        <section class="related" *ngFor="let group of suggestions" [attr.aria-labelledby]="group.id + '-heading'">
+            <h2 [id]="group.id + '-heading'">{{ group.title }}</h2>
+            <ul>
+                <li *ngFor="let item of group.items">
+                    <a [routerLink]="['/product', item.slug]">
+                        <img [src]="relatedImage(item)" alt="" loading="lazy" />
+                        <span class="related-category">{{ item.category.name }}</span>
+                        <strong>{{ item.name }}</strong>
+                        <span>From ₹{{ item.fromPrice | number:'1.0-0' }}</span>
+                    </a>
+                </li>
+            </ul>
         </section>
 
     </main>

@@ -1,5 +1,5 @@
 
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, inject } from '@angular/core';
 import {
   NavigationEnd,
@@ -46,6 +46,7 @@ import { CustomerLoginModalComponent } from './shared/customer-login-modal/custo
 export class AppComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
 
   showStorefrontShell = !this.router.url.startsWith('/admin');
 
@@ -58,8 +59,16 @@ export class AppComponent {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((event) => {
+        this.updatePageUrl(event.urlAfterRedirects);
         this.showStorefrontShell =
           !event.urlAfterRedirects.startsWith('/admin');
       });
+  }
+
+  /** The server sends these for the first page opened; keep them right as the visitor moves around. */
+  private updatePageUrl(url: string): void {
+    const page = this.document.location.origin + url.split(/[?#]/)[0];
+    this.document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', page);
+    this.document.head.querySelector('meta[property="og:url"]')?.setAttribute('content', page);
   }
 }

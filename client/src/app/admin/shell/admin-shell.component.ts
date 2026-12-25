@@ -32,7 +32,10 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { label: 'Offers & coupons', path: '/admin/coupons' },
     ],
   },
-  { title: 'Customers', items: [{ label: 'Customers', path: '/admin/customers' }] },
+  { title: 'Customers', items: [
+      { label: 'Customers', path: '/admin/customers' },
+      { label: 'Product reviews', path: '/admin/reviews' },
+    ] },
   { title: 'Store', items: [{ label: 'Settings', path: '/admin/settings' }] },
   {
     title: 'Marketing',

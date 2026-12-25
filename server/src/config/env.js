@@ -47,6 +47,10 @@ export const env = {
     // Uploaded product images/videos. Production: /var/www/thecrunchyheart-media (served by nginx at /media/).
     mediaDir: path.resolve(process.env.MEDIA_DIR || path.resolve(__dirname, '../../uploads')),
 
+    // Built storefront shell and public origin, used to serve pages with per-page metadata.
+    storefrontIndex: process.env.STOREFRONT_INDEX || '/var/www/thecrunchyheart/browser/index.html',
+    siteUrl: (process.env.SITE_URL || 'https://thecrunchyheart.com').replace(/\/+$/, ''),
+
     nodeEnv: process.env.NODE_ENV || 'development',
 
     port: Number(process.env.PORT || 5000),

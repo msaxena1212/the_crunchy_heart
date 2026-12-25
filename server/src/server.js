@@ -13,6 +13,9 @@ import { securityHeadersMiddleware, createIpRateLimiter } from './middleware/sec
 import { query } from './db/pool.js';
 import { getPublicStoreInfo } from './services/store-settings.service.js';
 import { env } from './config/env.js';
+import { getPublicReviews } from './services/review.service.js';
+import { getRelatedProducts } from './services/related-products.service.js';
+import { createStorefrontPageHandler } from './services/storefront-page.service.js';
 import { publicProductMedia } from './services/product-media.service.js';
 import { startConfiguredWorkers, stopAllWorkers } from './services/worker-bootstrap.js';
 import { createGracefulShutdown, parseDrainTimeoutMs } from './services/graceful-shutdown.js';
@@ -579,7 +582,7 @@ app.get('/api/products/:slug', async (req, res, next) => {
     const media = await publicProductMedia(first.id);
 
     return res.json({
-      media,
+      media: media.shared,
       id: first.id,
       name: first.name,
       slug: first.slug,
@@ -611,6 +614,7 @@ app.get('/api/products/:slug', async (req, res, next) => {
         taxRate: Number(row.tax_rate ?? 18),
         badge: row.badge,
         tone: row.tone,
+        media: media.byVariant.get(row.variant_id) ?? [],
 
         inventory: {
           quantityOnHand: Number(row.quantity_on_hand || 0),
@@ -623,6 +627,40 @@ app.get('/api/products/:slug', async (req, res, next) => {
     next(error);
   }
 });
+
+app.get('/api/products/:slug/reviews', async (req, res, next) => {
+  try {
+    const { limit, offset } = req.query;
+    const data = await getPublicReviews({ slug: req.params.slug, limit, offset });
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    return res.json({ success: true, ...data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/products/:slug/related', async (req, res, next) => {
+  try {
+    const data = await getRelatedProducts(req.params.slug);
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    return res.json({ success: true, ...data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/*
+|--------------------------------------------------------------------------
+| Storefront pages with their own title, description and structured data
+|--------------------------------------------------------------------------
+| nginx sends these paths here. If this fails for any reason, nginx serves
+| the plain app shell instead, so the page still works.
+*/
+
+app.get(
+  ['/', '/product/:slug', '/category/:slug', '/shop', '/bulk', '/faq', '/our-story', '/gifting', '/quality'],
+  createStorefrontPageHandler({ indexPath: env.storefrontIndex, siteUrl: env.siteUrl })
+);
 
 /*
 |--------------------------------------------------------------------------

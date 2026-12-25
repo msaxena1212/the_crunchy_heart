@@ -284,6 +284,35 @@ export interface AdminProductDetailResponse {
   supplierHistory?: AdminSupplierBenchmark[];
 }
 
+export interface AdminProductPair {
+  id: string;
+  name: string;
+  isActive: boolean;
+}
+
+export type AdminReviewStatus = 'pending' | 'approved' | 'rejected';
+
+export interface AdminReview {
+  id: string;
+  rating: number;
+  title: string | null;
+  text: string;
+  author: string;
+  status: AdminReviewStatus;
+  photos: string[];
+  productName: string;
+  productSlug: string;
+  orderNumber: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminReviewsResponse {
+  success: boolean;
+  reviews: AdminReview[];
+  counts: Record<AdminReviewStatus, number>;
+}
+
 export interface AdminProductMedia {
   id: string;
   url: string;
@@ -691,36 +720,72 @@ export class AdminService {
     );
   }
 
+  /* ---------- "Pairs well with" products ---------- */
+
+  getProductPairs(productId: string): Observable<{ pairs: AdminProductPair[]; choices: { id: string; name: string }[] }> {
+    return this.http.get<{ pairs: AdminProductPair[]; choices: { id: string; name: string }[] }>(
+      `${this.api}/catalogue/products/${encodeURIComponent(productId)}/pairs`, { withCredentials: true });
+  }
+
+  setProductPairs(productId: string, ids: string[]): Observable<{ pairs: AdminProductPair[] }> {
+    return this.http.put<{ pairs: AdminProductPair[] }>(
+      `${this.api}/catalogue/products/${encodeURIComponent(productId)}/pairs`, { ids },
+      { withCredentials: true, headers: this.getCsrfHeaders() });
+  }
+
+  /* ---------- Product reviews ---------- */
+
+  getReviews(status: AdminReviewStatus): Observable<AdminReviewsResponse> {
+    return this.http.get<AdminReviewsResponse>(`${this.api}/reviews`, { withCredentials: true, params: { status } });
+  }
+
+  /** `updatedAt` is the version the admin read; the server refuses if the customer has edited it since. */
+  moderateReview(reviewId: string, action: 'approve' | 'reject', updatedAt: string): Observable<{ success: boolean }> {
+    return this.http.post<{ success: boolean }>(
+      `${this.api}/reviews/${encodeURIComponent(reviewId)}/${action}`,
+      { updatedAt },
+      { withCredentials: true, headers: this.getCsrfHeaders() }
+    );
+  }
+
   /* ---------- Product media ---------- */
+  /* Pass a variantId to work on that variant's own photos instead of the product's shared set. */
 
   private mediaUrl(productId: string): string {
     return `${this.api}/catalogue/products/${encodeURIComponent(productId)}/media`;
   }
 
-  getProductMedia(productId: string): Observable<AdminProductMediaResponse> {
-    return this.http.get<AdminProductMediaResponse>(this.mediaUrl(productId), { withCredentials: true });
+  private mediaParams(variantId?: string | null): Record<string, string> {
+    return variantId ? { variantId } : {};
+  }
+
+  getProductMedia(productId: string, variantId?: string | null): Observable<AdminProductMediaResponse> {
+    return this.http.get<AdminProductMediaResponse>(this.mediaUrl(productId), { withCredentials: true, params: this.mediaParams(variantId) });
   }
 
   /** Sends the file as the raw request body, with upload progress events. */
-  uploadProductMedia(productId: string, file: File): Observable<HttpEvent<AdminProductMediaResponse>> {
+  uploadProductMedia(productId: string, file: File, variantId?: string | null): Observable<HttpEvent<AdminProductMediaResponse>> {
     const headers = this.getCsrfHeaders().set('Content-Type', file.type || 'application/octet-stream');
     return this.http.post<AdminProductMediaResponse>(this.mediaUrl(productId), file, {
       withCredentials: true,
       headers,
+      params: this.mediaParams(variantId),
       reportProgress: true,
       observe: 'events'
     });
   }
 
-  deleteProductMedia(productId: string, mediaId: string): Observable<AdminProductMediaResponse> {
+  deleteProductMedia(productId: string, mediaId: string, variantId?: string | null): Observable<AdminProductMediaResponse> {
     return this.http.delete<AdminProductMediaResponse>(`${this.mediaUrl(productId)}/${encodeURIComponent(mediaId)}`, {
+      params: this.mediaParams(variantId),
       withCredentials: true,
       headers: this.getCsrfHeaders()
     });
   }
 
-  reorderProductMedia(productId: string, ids: string[]): Observable<AdminProductMediaResponse> {
+  reorderProductMedia(productId: string, ids: string[], variantId?: string | null): Observable<AdminProductMediaResponse> {
     return this.http.put<AdminProductMediaResponse>(`${this.mediaUrl(productId)}/order`, { ids }, {
+      params: this.mediaParams(variantId),
       withCredentials: true,
       headers: this.getCsrfHeaders()
     });

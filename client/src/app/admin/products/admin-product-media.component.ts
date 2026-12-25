@@ -37,6 +37,8 @@ export class AdminProductMediaComponent implements OnInit {
 
   @Input({ required: true }) productId = '';
   @Input() productName = '';
+  /** The product's variants, so each can have its own photos. */
+  @Input() variants: { id: string; name: string }[] = [];
   /** Emits the main image URL whenever it changes, so the page can refresh its preview. */
   @Output() primaryChange = new EventEmitter<string | null>();
 
@@ -53,13 +55,34 @@ export class AdminProductMediaComponent implements OnInit {
 
   readonly accept = [...IMAGE_TYPES, ...VIDEO_TYPES].join(',');
 
+  /** Empty for the shared product photos, else the variant being edited. */
+  variantId = '';
+
   ngOnInit(): void {
-    this.adminService.getProductMedia(this.productId).subscribe({
+    this.loadSet();
+  }
+
+  selectSet(variantId: string): void {
+    if (this.busy || variantId === this.variantId) return;
+    this.variantId = variantId;
+    this.loadSet();
+  }
+
+  private loadSet(): void {
+    const variantId = this.variantId;
+    this.loading = true;
+    this.media = [];
+    this.totalBytes = 0;
+    this.errors = [];
+    this.message = '';
+    this.adminService.getProductMedia(this.productId, variantId).subscribe({
       next: res => {
+        if (variantId !== this.variantId) return;
         this.loading = false;
         this.apply(res);
       },
       error: err => {
+        if (variantId !== this.variantId) return;
         this.loading = false;
         this.errors = [this.messageOf(err, 'Could not load the product images.')];
       }
@@ -161,7 +184,7 @@ export class AdminProductMediaComponent implements OnInit {
     }
     this.busy = true;
     this.uploading = { name: file.name, progress: 0 };
-    this.adminService.uploadProductMedia(this.productId, file).subscribe({
+    this.adminService.uploadProductMedia(this.productId, file, this.variantId).subscribe({
       next: event => {
         if (event.type === HttpEventType.UploadProgress && this.uploading) {
           this.uploading.progress = event.total ? Math.round((event.loaded / event.total) * 100) : 0;
@@ -183,7 +206,7 @@ export class AdminProductMediaComponent implements OnInit {
     if (this.busy) return;
     const label = item.type === 'video' ? 'this video' : 'this image';
     if (!confirm(`Remove ${label} from ${this.productName || 'the product'}? This cannot be undone.`)) return;
-    this.run(this.adminService.deleteProductMedia(this.productId, item.id), 'Removed.');
+    this.run(this.adminService.deleteProductMedia(this.productId, item.id, this.variantId), 'Removed.');
   }
 
   move(index: number, step: -1 | 1): void {
@@ -191,7 +214,7 @@ export class AdminProductMediaComponent implements OnInit {
     if (this.busy || target < 0 || target >= this.media.length) return;
     const ids = this.media.map(m => m.id);
     [ids[index], ids[target]] = [ids[target], ids[index]];
-    this.run(this.adminService.reorderProductMedia(this.productId, ids), 'Order saved.');
+    this.run(this.adminService.reorderProductMedia(this.productId, ids, this.variantId), 'Order saved.');
   }
 
   makeMain(index: number): void {
@@ -199,7 +222,7 @@ export class AdminProductMediaComponent implements OnInit {
     const ids = this.media.map(m => m.id);
     const [picked] = ids.splice(index, 1);
     ids.unshift(picked);
-    this.run(this.adminService.reorderProductMedia(this.productId, ids), 'Main image updated.');
+    this.run(this.adminService.reorderProductMedia(this.productId, ids, this.variantId), 'Main image updated.');
   }
 
   private run(request: ReturnType<AdminService['getProductMedia']>, success: string): void {
@@ -223,6 +246,7 @@ export class AdminProductMediaComponent implements OnInit {
     this.media = res.media ?? [];
     this.totalBytes = res.totalBytes ?? 0;
     this.limits = res.limits ?? DEFAULT_LIMITS;
+    if (this.variantId) return; // cards and the cart use the shared set's main image
     const primary = this.media.find(m => m.isPrimary) ?? null;
     this.primaryChange.emit(primary ? primary.url : null);
   }

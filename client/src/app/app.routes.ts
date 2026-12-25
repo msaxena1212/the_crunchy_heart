@@ -196,6 +196,10 @@ export const routes: Routes = [
                 loadComponent: () => import('./admin/customers/admin-customers.component').then(m => m.AdminCustomersComponent)
             },
             {
+                path: 'reviews',
+                loadComponent: () => import('./admin/reviews/admin-reviews.component').then(m => m.AdminReviewsComponent)
+            },
+            {
                 path: 'analytics',
                 loadComponent: () => import('./admin/analytics/admin-analytics.component').then(m => m.AdminAnalyticsComponent)
             },
