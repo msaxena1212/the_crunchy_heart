@@ -23,3 +23,6 @@ assets/generated/
 assets/templates/bases/*.png
 assets/templates/flavours/*/jar-*.png
 assets/templates/flavours/*/pouch-*.png
+
+# Local shop: its build, uploads and generated logins
+/.local-shop/

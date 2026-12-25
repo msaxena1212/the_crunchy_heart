@@ -1,0 +1,4814 @@
+[
+ {
+  "media": [
+   {
+    "url": "assets/products/ajwain.webp",
+    "type": "image",
+    "alt": "Carom Seeds (Ajwain) by The Crunchy Heart"
+   }
+  ],
+  "id": "edf34815-ed37-459b-8aca-1f6263085c2c",
+  "name": "Carom Seeds (Ajwain)",
+  "slug": "ajwain",
+  "description": "Tiny, pungent carom seeds with a thyme-like aroma. A traditional digestive and a favourite in parathas and snacks.",
+  "shortDescription": "Pungent, thyme-like carom seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/ajwain.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Seeds & Herbs",
+   "slug": "seeds-and-herbs"
+  },
+  "variants": [
+   {
+    "id": "ce3f09f3-d4ea-4d22-9357-36492bec989d",
+    "sku": "TCH-SP-AJWAIN-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 45,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "dbba858e-0172-44ed-8229-3c59d12991d1",
+    "sku": "TCH-SP-AJWAIN-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 113,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "ca5f8ee0-76f7-433d-a78a-f9b5b05c2da8",
+    "sku": "TCH-SP-AJWAIN-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 225,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "eba72fd9-5a41-409f-b3a8-b6aa311f6e4d",
+    "sku": "TCH-SP-AJWAIN-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 450,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/anjeer-dried-fig.webp",
+    "type": "image",
+    "alt": "Anjeer (Dried Fig) by The Crunchy Heart"
+   }
+  ],
+  "id": "03a7ae43-56ea-4c0a-b95b-464b7a02ecdf",
+  "name": "Anjeer (Dried Fig)",
+  "slug": "anjeer-dried-fig",
+  "description": "Soft, chewy dried figs with a honeyed sweetness and a gentle seed crunch. Enjoy them as they are, soaked, or in desserts.",
+  "shortDescription": "Soft, chewy dried figs.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/anjeer-dried-fig.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dates & Figs",
+   "slug": "dates-and-figs"
+  },
+  "variants": [
+   {
+    "id": "0e3becf8-dd89-4d55-abf3-e0ddd1799dc4",
+    "sku": "TCH-DF-ANJEERDRIEDFIG-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 450,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b23afa8f-b16e-41b9-820c-4bb8872f4062",
+    "sku": "TCH-DF-ANJEERDRIEDFIG-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 900,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "e78613f8-906e-4b25-9403-b7cae5211027",
+    "sku": "TCH-DF-ANJEERDRIEDFIG-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1800,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/apricot-khubani.webp",
+    "type": "image",
+    "alt": "Apricot (Khubani) by The Crunchy Heart"
+   }
+  ],
+  "id": "4a766d0c-760b-404b-b1c1-a196c3900db8",
+  "name": "Apricot (Khubani)",
+  "slug": "apricot-khubani",
+  "description": "Tangy-sweet dried apricots with a soft chew. Great in trail mixes, desserts and the classic khubani ka meetha.",
+  "shortDescription": "Tangy-sweet dried apricots.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/apricot-khubani.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dried Fruits & Seeds",
+   "slug": "dried-fruits-and-seeds"
+  },
+  "variants": [
+   {
+    "id": "524986dc-3fbd-48ec-8daf-bd5a16552d4b",
+    "sku": "TCH-DF-APRICOTKHUBANI-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 225,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8772df43-c292-4274-9014-6985dc6b86f4",
+    "sku": "TCH-DF-APRICOTKHUBANI-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 450,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "3c80345d-5389-4a4a-a6b4-41315fb4a517",
+    "sku": "TCH-DF-APRICOTKHUBANI-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 900,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/bay-leaf.webp",
+    "type": "image",
+    "alt": "Bay Leaf (Tej Patta) by The Crunchy Heart"
+   }
+  ],
+  "id": "db26a33b-4766-4082-865f-6ef0f20d87e6",
+  "name": "Bay Leaf (Tej Patta)",
+  "slug": "bay-leaf",
+  "description": "Aromatic dried bay leaves that add a subtle, savoury depth to rice, dals and slow-cooked dishes.",
+  "shortDescription": "Aromatic dried bay leaves.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/bay-leaf.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Seeds & Herbs",
+   "slug": "seeds-and-herbs"
+  },
+  "variants": [
+   {
+    "id": "421ff412-d23b-4ee1-8413-34b7abf844e3",
+    "sku": "TCH-SP-BAYLEAF-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 28,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "bfad6767-7497-4e3a-b6b7-7140b607f766",
+    "sku": "TCH-SP-BAYLEAF-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 70,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "dcbc22cb-282a-4220-a4c8-062715e005a9",
+    "sku": "TCH-SP-BAYLEAF-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 140,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f9890f5d-a3d1-4603-bdf9-2ff09be7652f",
+    "sku": "TCH-SP-BAYLEAF-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 280,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/black-cardamom.webp",
+    "type": "image",
+    "alt": "Black Cardamom (Badi Elaichi) by The Crunchy Heart"
+   }
+  ],
+  "id": "46c6a0c7-fb9c-47d8-adc2-89484184f637",
+  "name": "Black Cardamom (Badi Elaichi)",
+  "slug": "black-cardamom",
+  "description": "Large, smoky black cardamom pods with a robust, earthy aroma. Ideal for slow-cooked meats, dals and rich gravies.",
+  "shortDescription": "Smoky, robust black cardamom.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/black-cardamom.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "variants": [
+   {
+    "id": "fae3408f-8790-4361-9a6c-8932e3400627",
+    "sku": "TCH-SP-BLACKCARDAMOM-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 220,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "aa2df6c4-5bce-41e1-bc0c-ef7cc85f8264",
+    "sku": "TCH-SP-BLACKCARDAMOM-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 550,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "30687a70-9679-469d-8e1e-8275bafa3e80",
+    "sku": "TCH-SP-BLACKCARDAMOM-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1100,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f12f1d4f-b2f7-4958-8b82-de093aae4d7e",
+    "sku": "TCH-SP-BLACKCARDAMOM-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 2200,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/black-pepper.webp",
+    "type": "image",
+    "alt": "Black Pepper (Kali Mirch) by The Crunchy Heart"
+   }
+  ],
+  "id": "1a64c1ac-637c-4c54-bdc4-20468a5e7ecd",
+  "name": "Black Pepper (Kali Mirch)",
+  "slug": "black-pepper",
+  "description": "Bold, pungent whole black peppercorns. Crack them fresh for the best aroma in curries, soups and marinades.",
+  "shortDescription": "Bold, pungent whole peppercorns.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/black-pepper.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "variants": [
+   {
+    "id": "73891314-cbba-466f-8b8c-ee538dc122bb",
+    "sku": "TCH-SP-BLACKPEPPER-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 95,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "6373d9b9-cc6e-41c1-98ea-a07a6a20f62e",
+    "sku": "TCH-SP-BLACKPEPPER-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 238,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "bec1e907-165a-4833-bce3-144884921639",
+    "sku": "TCH-SP-BLACKPEPPER-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 475,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "54fd0a38-e181-4f21-8ab0-a5343718d608",
+    "sku": "TCH-SP-BLACKPEPPER-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 950,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/bulk-makhana.webp",
+    "type": "image",
+    "alt": "Direct-from-Origin Bulk Raw Makhana by The Crunchy Heart"
+   }
+  ],
+  "id": "45a7b9b2-4327-4e71-b2ab-04fd2a0b22fb",
+  "name": "Direct-from-Origin Bulk Raw Makhana (5, 6 & 7 Suta)",
+  "slug": "bulk-raw-makhana",
+  "description": "Direct-from-origin phool makhana harvested in Darbhanga & Madhubani, Mithilanchal (Bihar). Available in 5 Suta (Classic 13-15mm), 6 Suta (Export Jumbo 16-18mm), and 7 Suta (Royal King 20mm+) grades in 5kg and 10kg food-grade bulk packaging for caterers, retailers, sweet makers, and institutional buyers.",
+  "shortDescription": "5, 6 & 7 Suta Handpicked Grades • Direct from Mithilanchal",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/bulk-makhana.webp",
+  "category": {
+   "id": "d9207247-454f-425d-b195-f8a21f480f46",
+   "name": "Bulk & Wholesale",
+   "slug": "bulk-wholesale"
+  },
+  "subcategory": null,
+  "variants": [
+   {
+    "id": "a846d774-c45d-40a4-8beb-4b7302d0d55f",
+    "sku": "TCH-BLK-5S-5KG",
+    "name": "5 Suta Classic (5kg Bag)",
+    "weightGrams": 5000,
+    "flavor": "5 Suta Classic (13-15mm)",
+    "mrp": 4699,
+    "sellingPrice": 3999,
+    "taxRate": 5,
+    "badge": "5 Suta Classic",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "fde33dcb-a2c9-451e-92bb-5bfcaec41928",
+    "sku": "TCH-BLK-5S-10KG",
+    "name": "5 Suta Classic (10kg Master Carton)",
+    "weightGrams": 10000,
+    "flavor": "5 Suta Classic (13-15mm)",
+    "mrp": 8999,
+    "sellingPrice": 7699,
+    "taxRate": 5,
+    "badge": "Wholesale Saver",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "26d69471-5039-40c9-a5c3-2f6cde6d6502",
+    "sku": "TCH-BLK-6S-5KG",
+    "name": "6 Suta Jumbo Export (5kg Bag)",
+    "weightGrams": 5000,
+    "flavor": "6 Suta Jumbo Export (16-18mm)",
+    "mrp": 5699,
+    "sellingPrice": 4899,
+    "taxRate": 5,
+    "badge": "6 Suta Export Jumbo",
+    "tone": "gold",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "441e3228-6f79-43e2-ac72-2cf35670ce8c",
+    "sku": "TCH-BLK-6S-10KG",
+    "name": "6 Suta Jumbo Export (10kg Master Carton)",
+    "weightGrams": 10000,
+    "flavor": "6 Suta Jumbo Export (16-18mm)",
+    "mrp": 10999,
+    "sellingPrice": 9499,
+    "taxRate": 5,
+    "badge": "Most Popular B2B",
+    "tone": "gold",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "6cde72cf-e0cb-4a5f-95ec-d935bc95da2d",
+    "sku": "TCH-BLK-7S-5KG",
+    "name": "7 Suta King Giant (5kg Luxury Bag)",
+    "weightGrams": 5000,
+    "flavor": "7 Suta King Blossom (20mm+)",
+    "mrp": 6999,
+    "sellingPrice": 5999,
+    "taxRate": 5,
+    "badge": "7 Suta King Giant",
+    "tone": "royal",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "e1c1a086-1073-4bbb-ac6a-6d7395a23c51",
+    "sku": "TCH-BLK-7S-10KG",
+    "name": "7 Suta King Giant (10kg Master Carton)",
+    "weightGrams": 10000,
+    "flavor": "7 Suta King Blossom (20mm+)",
+    "mrp": 13499,
+    "sellingPrice": 11799,
+    "taxRate": 5,
+    "badge": "Royal Reserve Grade",
+    "tone": "royal",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/byadgi-chilli-whole.webp",
+    "type": "image",
+    "alt": "Byadgi Red Chilli (Dabbi) by The Crunchy Heart"
+   }
+  ],
+  "id": "e015e46b-361f-4602-a087-208a9b030e7b",
+  "name": "Byadgi Red Chilli (Dabbi)",
+  "slug": "byadgi-chilli-whole",
+  "description": "Authentic Byadgi Dabbi chillies from Haveri, Karnataka. Celebrated for rich natural deep red oil release with gentle, pleasant warmth.",
+  "shortDescription": "Deep crimson Karnataka whole chilli with mild heat.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/byadgi-chilli-whole.webp",
+  "category": {
+   "id": "344d1d4b-f325-4c05-b801-9361746d2b7c",
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "subcategory": {
+   "name": "Whole Chillies",
+   "slug": "whole-chillies"
+  },
+  "variants": [
+   {
+    "id": "3a5256d1-f6f4-401f-9cb6-1c6767f38010",
+    "sku": "TCH-CHL-BYD-WHL-100G",
+    "name": "100g Pouch",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 75,
+    "sellingPrice": 58,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "58b596e6-aeef-4a34-b6dd-ff21ceae1252",
+    "sku": "TCH-CHL-BYD-WHL-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 188,
+    "sellingPrice": 145,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cashew-jumbo.webp",
+    "type": "image",
+    "alt": "Cashew Jumbo by The Crunchy Heart"
+   }
+  ],
+  "id": "95a83532-78ea-4efa-899d-7d72b59d2fe5",
+  "name": "Cashew Jumbo",
+  "slug": "cashew-jumbo",
+  "description": "Jumbo cashews, the largest and most impressive grade. Creamy, sweet and beautifully whole, ideal for gifting and special occasions.",
+  "shortDescription": "Our largest whole cashews. Perfect for gifting.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/cashew-jumbo.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Cashews",
+   "slug": "cashews"
+  },
+  "variants": [
+   {
+    "id": "53d2771a-6e4a-42d6-b86c-90ce61c0582f",
+    "sku": "TCH-DF-CASHEWJUMBO-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 475,
+    "taxRate": 5,
+    "badge": "Jumbo",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "dd1af49e-c911-45f8-a9b7-0bff67943417",
+    "sku": "TCH-DF-CASHEWJUMBO-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 950,
+    "taxRate": 5,
+    "badge": "Jumbo",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "17e66097-ba65-475d-a24c-ed6b74d723fc",
+    "sku": "TCH-DF-CASHEWJUMBO-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1900,
+    "taxRate": 5,
+    "badge": "Jumbo",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cashew-large.webp",
+    "type": "image",
+    "alt": "Cashew Large by The Crunchy Heart"
+   }
+  ],
+  "id": "805043a2-5227-4786-84e8-826fcce78dc1",
+  "name": "Cashew Large",
+  "slug": "cashew-large",
+  "description": "Large, plump cashews with a rich, buttery flavour. Excellent roasted, in trail mixes or in gifting boxes.",
+  "shortDescription": "Large, plump whole cashews.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/cashew-large.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Cashews",
+   "slug": "cashews"
+  },
+  "variants": [
+   {
+    "id": "bd9c044a-901f-49c8-86a3-2249edd56953",
+    "sku": "TCH-DF-CASHEWLARGE-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 450,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f0cfa9fe-56b9-49ee-8a57-e5bda65bf8b3",
+    "sku": "TCH-DF-CASHEWLARGE-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 900,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "c208460d-925c-43e1-9aa5-464652264138",
+    "sku": "TCH-DF-CASHEWLARGE-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1800,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cashew-medium.webp",
+    "type": "image",
+    "alt": "Cashew Medium by The Crunchy Heart"
+   }
+  ],
+  "id": "dfa0a230-2222-47f4-ab62-5e9b1818e48b",
+  "name": "Cashew Medium",
+  "slug": "cashew-medium",
+  "description": "Medium-sized whole cashews with a creamy texture. A versatile choice for snacking, sweets and festive cooking.",
+  "shortDescription": "Medium whole cashews for snacking and sweets.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/cashew-medium.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Cashews",
+   "slug": "cashews"
+  },
+  "variants": [
+   {
+    "id": "2ac866e6-4d02-4c22-b8c1-cbb44d418b54",
+    "sku": "TCH-DF-CASHEWMEDIUM-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 400,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8adcc759-6c74-47d9-9914-36be284d1b2b",
+    "sku": "TCH-DF-CASHEWMEDIUM-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 800,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b96eb434-5e42-49df-9952-b7fb488b0475",
+    "sku": "TCH-DF-CASHEWMEDIUM-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1600,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cashew-small.webp",
+    "type": "image",
+    "alt": "Cashew Small by The Crunchy Heart"
+   }
+  ],
+  "id": "3da1b578-57c4-48c8-a344-427b27787ad9",
+  "name": "Cashew Small",
+  "slug": "cashew-small",
+  "description": "Small, creamy cashews that are ideal for gravies, sweets and everyday cooking. Mildly sweet with a smooth, buttery crunch.",
+  "shortDescription": "Small whole cashews. Great for cooking and gravies.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/cashew-small.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Cashews",
+   "slug": "cashews"
+  },
+  "variants": [
+   {
+    "id": "48787862-dd2e-49d4-96d9-7379cca0ca9a",
+    "sku": "TCH-DF-CASHEWSMALL-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 350,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "9c7e3e75-07ec-4234-aad7-eb99a3b9a3e9",
+    "sku": "TCH-DF-CASHEWSMALL-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 700,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "439dbd2b-93d9-45a7-8e34-434681744a72",
+    "sku": "TCH-DF-CASHEWSMALL-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1400,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/chia-seeds-raw.webp",
+    "type": "image",
+    "alt": "Raw Black Chia Seeds by The Crunchy Heart"
+   }
+  ],
+  "id": "2a91a43e-7a3b-4520-a398-b806199022e0",
+  "name": "Raw Black Chia Seeds",
+  "slug": "chia-seeds-raw",
+  "description": "Micro-farmed clean black chia seeds. Packed with hydrophilic soluble fiber, calcium, and plant proteins.",
+  "shortDescription": "Premium organic whole black chia seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/chia-seeds-raw.webp",
+  "category": {
+   "id": "3e99cb44-dc3c-498b-b5a8-e848c250d7e7",
+   "name": "Seeds & Superfoods",
+   "slug": "seeds-and-superfoods"
+  },
+  "subcategory": {
+   "name": "Single Seeds",
+   "slug": "single-seeds"
+  },
+  "variants": [
+   {
+    "id": "646a2748-4fae-4c3a-a762-98f40c9b0edf",
+    "sku": "TCH-SED-CHIA-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 163,
+    "sellingPrice": 130,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "fd4c7572-e204-4aa0-9742-c6eb83a7f21c",
+    "sku": "TCH-SED-CHIA-500G",
+    "name": "500g Resealable Jar",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 325,
+    "sellingPrice": 260,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cinnamon-sticks.webp",
+    "type": "image",
+    "alt": "Cinnamon Sticks (Dalchini) by The Crunchy Heart"
+   }
+  ],
+  "id": "c74b80eb-4ac0-4b2c-bdda-40b2150b7df5",
+  "name": "Cinnamon Sticks (Dalchini)",
+  "slug": "cinnamon-sticks",
+  "description": "Fragrant cinnamon sticks with a sweet, woody warmth. Infuse in chai, biryani, curries and mulled drinks.",
+  "shortDescription": "Sweet, woody cinnamon quills.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/cinnamon-sticks.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "variants": [
+   {
+    "id": "90aab267-1757-46ca-a869-820898f137e4",
+    "sku": "TCH-SP-CINNAMONSTICKS-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 75,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f5c8d8de-ea71-4fb7-9d3f-2739e65207a8",
+    "sku": "TCH-SP-CINNAMONSTICKS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 188,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "949be930-6b30-45bf-a830-86bd404c7275",
+    "sku": "TCH-SP-CINNAMONSTICKS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 375,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8f21a07f-3922-4962-a28d-185ab3a8f721",
+    "sku": "TCH-SP-CINNAMONSTICKS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 750,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cloves.webp",
+    "type": "image",
+    "alt": "Cloves (Laung) by The Crunchy Heart"
+   }
+  ],
+  "id": "39c4d00b-ebd1-4b0a-ab7e-9e42643f0e8d",
+  "name": "Cloves (Laung)",
+  "slug": "cloves",
+  "description": "Intensely aromatic whole cloves with a warm, sweet-pungent flavour. Used in rice, masalas, chai and desserts.",
+  "shortDescription": "Intensely aromatic whole cloves.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/cloves.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "variants": [
+   {
+    "id": "a0a48618-e3f2-4f26-8d07-4c93e7d57930",
+    "sku": "TCH-SP-CLOVES-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 170,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "d6c0e225-5a61-4048-bfb8-347e858a8737",
+    "sku": "TCH-SP-CLOVES-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 425,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "73c5837f-a7f1-46dc-a157-3d419c35aab6",
+    "sku": "TCH-SP-CLOVES-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 850,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "7e3531cd-89d3-460a-8050-1774d0e9251d",
+    "sku": "TCH-SP-CLOVES-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1700,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/coriander-powder.webp",
+    "type": "image",
+    "alt": "Coriander Powder (Dhania) by The Crunchy Heart"
+   }
+  ],
+  "id": "fa28810b-1727-4b8f-9714-6b68771b01db",
+  "name": "Coriander Powder (Dhania)",
+  "slug": "coriander-powder",
+  "description": "Freshly ground coriander with a citrusy, slightly sweet fragrance. The backbone of countless curries and spice blends.",
+  "shortDescription": "Fragrant, citrusy ground coriander.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/coriander-powder.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Ground Spices & Blends",
+   "slug": "ground-and-blends"
+  },
+  "variants": [
+   {
+    "id": "3ad2e0de-8241-44eb-ac06-1fdde1314b31",
+    "sku": "TCH-SP-CORIANDERPOWDE-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 28,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8482238d-c62f-40b9-99d3-2a7f9daec3cb",
+    "sku": "TCH-SP-CORIANDERPOWDE-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 70,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "4cead41d-9cd2-4a52-a630-30ebf370a290",
+    "sku": "TCH-SP-CORIANDERPOWDE-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 140,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f0fef176-9ebe-484b-84f9-c17cc5fadc52",
+    "sku": "TCH-SP-CORIANDERPOWDE-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 280,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/cumin-seeds.webp",
+    "type": "image",
+    "alt": "Cumin Seeds (Jeera) by The Crunchy Heart"
+   }
+  ],
+  "id": "5ec98380-724d-41b7-9b52-9d4bcfea1a11",
+  "name": "Cumin Seeds (Jeera)",
+  "slug": "cumin-seeds",
+  "description": "Earthy, warm whole cumin seeds for tempering. Bloom them in hot ghee or oil to start almost any Indian dish.",
+  "shortDescription": "Earthy, warm whole cumin seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/cumin-seeds.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Seeds & Herbs",
+   "slug": "seeds-and-herbs"
+  },
+  "variants": [
+   {
+    "id": "87a614f0-7036-4485-a908-06c80f0e08a1",
+    "sku": "TCH-SP-CUMINSEEDS-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 52,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "c3609bda-b4aa-4645-9af3-dc8a4cbe9917",
+    "sku": "TCH-SP-CUMINSEEDS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 130,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "80daff3d-94e4-403f-ac83-5921739aa98e",
+    "sku": "TCH-SP-CUMINSEEDS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 260,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "dbc5ecb3-466b-47b0-800e-8fdc0e347882",
+    "sku": "TCH-SP-CUMINSEEDS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 520,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/daily-nutrition-seven-seed-mix.webp",
+    "type": "image",
+    "alt": "Daily 7-Seed Superfood Mix by The Crunchy Heart"
+   }
+  ],
+  "id": "bc2bae38-f146-4c39-b08b-dc00d131c6c0",
+  "name": "Daily 7-Seed Superfood Mix",
+  "slug": "daily-nutrition-seven-seed-mix",
+  "description": "Lightly roasted, unsalted artisanal mix of 7 power seeds. Perfect daily crunch for yogurts, breakfast bowls, and salads.",
+  "shortDescription": "Roasted mix of Pumpkin, Sunflower, Flax, Chia, Watermelon, Sesame & Muskmelon.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/daily-nutrition-seven-seed-mix.webp",
+  "category": {
+   "id": "3e99cb44-dc3c-498b-b5a8-e848c250d7e7",
+   "name": "Seeds & Superfoods",
+   "slug": "seeds-and-superfoods"
+  },
+  "subcategory": {
+   "name": "Seed Mixes",
+   "slug": "seed-mixes"
+  },
+  "variants": [
+   {
+    "id": "3dca2811-0b55-4fd1-a0b7-1f2b30bd60ce",
+    "sku": "TCH-SED-7MIX-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 213,
+    "sellingPrice": 175,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "4ce0632b-91a7-47c1-98c0-e5007e2ea627",
+    "sku": "TCH-SED-7MIX-500G",
+    "name": "500g Table Jar",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 425,
+    "sellingPrice": 350,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/dried-cranberry.webp",
+    "type": "image",
+    "alt": "Dried Cranberry by The Crunchy Heart"
+   }
+  ],
+  "id": "e46ec21e-31f5-45ad-bbaf-e00d7ff58cf0",
+  "name": "Dried Cranberry",
+  "slug": "dried-cranberry",
+  "description": "Ruby red cranberries with a sweet-tart taste. Brighten up cereals, salads, cakes and trail mixes.",
+  "shortDescription": "Sweet-tart dried cranberries.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/dried-cranberry.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dried Fruits & Seeds",
+   "slug": "dried-fruits-and-seeds"
+  },
+  "variants": [
+   {
+    "id": "c99dde29-45a9-4af3-b8c0-d8d6b40d9457",
+    "sku": "TCH-DF-DRIEDCRANBERRY-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 275,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b2debc48-c0af-4607-9876-afd598778dae",
+    "sku": "TCH-DF-DRIEDCRANBERRY-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 550,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "ca1af458-3940-48e4-a0a0-3c294dba0443",
+    "sku": "TCH-DF-DRIEDCRANBERRY-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1100,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/fennel-seeds.webp",
+    "type": "image",
+    "alt": "Fennel Seeds (Saunf) by The Crunchy Heart"
+   }
+  ],
+  "id": "08e99f74-360a-4054-b886-e2c075c1090e",
+  "name": "Fennel Seeds (Saunf)",
+  "slug": "fennel-seeds",
+  "description": "Sweet, cooling fennel seeds with a gentle anise flavour. Enjoy as an after-meal freshener or add to curries and pickles.",
+  "shortDescription": "Sweet, cooling fennel seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/fennel-seeds.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Seeds & Herbs",
+   "slug": "seeds-and-herbs"
+  },
+  "variants": [
+   {
+    "id": "13a9d9df-66e6-41ee-9c4f-b25d71ba8449",
+    "sku": "TCH-SP-FENNELSEEDS-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 48,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "31ad5847-af1e-4d6f-b0fb-3fe1540b94aa",
+    "sku": "TCH-SP-FENNELSEEDS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 120,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "0f231067-539a-4572-8981-214c1088c2d6",
+    "sku": "TCH-SP-FENNELSEEDS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 240,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "230a1936-42eb-46b0-bc29-1d5ba8637da7",
+    "sku": "TCH-SP-FENNELSEEDS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 480,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/fenugreek-seeds.webp",
+    "type": "image",
+    "alt": "Fenugreek Seeds (Methi) by The Crunchy Heart"
+   }
+  ],
+  "id": "7a58c17c-a192-443a-9ddd-36be3f4273e5",
+  "name": "Fenugreek Seeds (Methi)",
+  "slug": "fenugreek-seeds",
+  "description": "Golden fenugreek seeds with a pleasant bitter-sweet taste. Used in tempering, pickles and spice blends.",
+  "shortDescription": "Bitter-sweet golden methi seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/fenugreek-seeds.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Seeds & Herbs",
+   "slug": "seeds-and-herbs"
+  },
+  "variants": [
+   {
+    "id": "d7d13eec-cf54-4af4-81a2-0976d07fc0b3",
+    "sku": "TCH-SP-FENUGREEKSEEDS-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 20,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "7d056823-ca6b-4813-b6a7-3f74ed8ce882",
+    "sku": "TCH-SP-FENUGREEKSEEDS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 50,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8219751d-4e39-474f-96c5-a378db2b1ca2",
+    "sku": "TCH-SP-FENUGREEKSEEDS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 100,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "56c76470-1ec9-4be6-b45c-97f27fd70502",
+    "sku": "TCH-SP-FENUGREEKSEEDS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 200,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/festive-discovery-box.webp",
+    "type": "image",
+    "alt": "The Crunch Box — Festive Gift Set by The Crunchy Heart"
+   }
+  ],
+  "id": "d72817a2-1d05-4df4-80bf-5f81565d7725",
+  "name": "The Crunch Box — Festive Gift Set",
+  "slug": "festive-discovery-box",
+  "description": "Celebrate special occasions with our handcrafted luxury gift box featuring signature flavours of The Crunchy Heart. Packaged in a festive sleeve with personalized gift notes.",
+  "shortDescription": "Signature Flavours. Handcrafted Luxury Hamper.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/festive-discovery-box.webp",
+  "category": {
+   "id": "49f83559-f253-48ff-9790-203de7a69cef",
+   "name": "Festive & Gift Boxes",
+   "slug": "festive-gifting"
+  },
+  "subcategory": null,
+  "variants": [
+   {
+    "id": "9ac9744a-e4fb-4ee7-893f-fc142e326931",
+    "sku": "TCH-GIFT-ALL8",
+    "name": "All 8 Flavours Box (8 x 70g)",
+    "weightGrams": 560,
+    "flavor": "All 8 Flavours Set",
+    "mrp": 1799,
+    "sellingPrice": 1499,
+    "taxRate": 18,
+    "badge": "Festive Bestseller",
+    "tone": "gold",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "1083ecfb-6251-4733-ac07-1a5ae893756c",
+    "sku": "TCH-GIFT-4PACK",
+    "name": "Celebration 4-Pack (4 x 70g)",
+    "weightGrams": 280,
+    "flavor": "4 Popular Flavours",
+    "mrp": 899,
+    "sellingPrice": 749,
+    "taxRate": 18,
+    "badge": "Celebration Pack",
+    "tone": "orange",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/himalayan-salt.webp",
+    "type": "image",
+    "alt": "Flavoured Makhana by The Crunchy Heart"
+   }
+  ],
+  "id": "b0000000-0000-0000-0000-000000000002",
+  "name": "Flavoured Makhana",
+  "slug": "flavoured-makhana",
+  "description": "Crunchy makhana with delicious flavours for every mood.",
+  "shortDescription": "Bold flavours. Better snacking.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/himalayan-salt.webp",
+  "category": {
+   "id": "c0000000-0000-0000-0000-000000000002",
+   "name": "Flavoured Makhana",
+   "slug": "flavoured-makhana"
+  },
+  "subcategory": null,
+  "variants": [
+   {
+    "id": "69daf90e-33c0-4110-b25f-4f45e9008151",
+    "sku": "TCH-FLV-HIMALAYAN",
+    "name": "Himalayan Salt",
+    "weightGrams": 70,
+    "flavor": "Himalayan Salt",
+    "mrp": 220,
+    "sellingPrice": 199,
+    "taxRate": 18,
+    "badge": "Classic",
+    "tone": "himalayan",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "9191edee-4005-43a2-ba18-52226c58504c",
+    "sku": "TCH-FLV-PERI",
+    "name": "Peri Peri",
+    "weightGrams": 70,
+    "flavor": "Peri Peri",
+    "mrp": 220,
+    "sellingPrice": 199,
+    "taxRate": 18,
+    "badge": "Spicy",
+    "tone": "peri",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "571af48e-c1a6-4236-94bc-6298d2dc2516",
+    "sku": "TCH-FLV-PUDINA",
+    "name": "Mint Pudina",
+    "weightGrams": 70,
+    "flavor": "Mint Pudina",
+    "mrp": 220,
+    "sellingPrice": 199,
+    "taxRate": 18,
+    "badge": "Refreshing",
+    "tone": "pudina",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "01862763-fa64-4f3e-a447-5cf8808c0ef8",
+    "sku": "TCH-FLV-ONION",
+    "name": "Cream & Onion",
+    "weightGrams": 70,
+    "flavor": "Cream & Onion",
+    "mrp": 220,
+    "sellingPrice": 195,
+    "taxRate": 18,
+    "badge": "Savory",
+    "tone": "onion",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "b9d98ec4-479c-42a1-95d2-e43a8557e977",
+    "sku": "TCH-FLV-TOMATO",
+    "name": "Tomato Tangy",
+    "weightGrams": 70,
+    "flavor": "Tomato Tangy",
+    "mrp": 220,
+    "sellingPrice": 199,
+    "taxRate": 18,
+    "badge": "Tangy",
+    "tone": "tomato",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "50a05e7e-478e-468e-bf82-1518d0981cbf",
+    "sku": "TCH-FLV-CHILLI",
+    "name": "Chilli Garlic",
+    "weightGrams": 70,
+    "flavor": "Chilli Garlic",
+    "mrp": 220,
+    "sellingPrice": 199,
+    "taxRate": 18,
+    "badge": "Zesty",
+    "tone": "chilli",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "9f74f189-e726-44fe-bf99-432f0b321cae",
+    "sku": "TCH-FLV-BIHARI",
+    "name": "Bihari Chat",
+    "weightGrams": 70,
+    "flavor": "Bihari Chat",
+    "mrp": 250,
+    "sellingPrice": 229,
+    "taxRate": 18,
+    "badge": "Desi Spices",
+    "tone": "bihari",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "e0ec7730-dfb0-4445-9944-ce1fa7b64f52",
+    "sku": "TCH-FLV-CHEESE",
+    "name": "Cheese & Herbs",
+    "weightGrams": 70,
+    "flavor": "Cheese & Herbs",
+    "mrp": 220,
+    "sellingPrice": 199,
+    "taxRate": 18,
+    "badge": "Chef Special",
+    "tone": "cheese",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/flax-seeds-raw.webp",
+    "type": "image",
+    "alt": "Raw Brown Flax Seeds (Alsi) by The Crunchy Heart"
+   }
+  ],
+  "id": "338959bd-38cf-4f57-9b6a-6bee70f96630",
+  "name": "Raw Brown Flax Seeds (Alsi)",
+  "slug": "flax-seeds-raw",
+  "description": "Sortex-cleaned raw brown flax seeds sourced from Rajasthan. Great for roasting, adding to warm rotis, or blending into morning smoothies.",
+  "shortDescription": "Golden brown flax seeds rich in dietary fiber & Omega-3.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/flax-seeds-raw.webp",
+  "category": {
+   "id": "3e99cb44-dc3c-498b-b5a8-e848c250d7e7",
+   "name": "Seeds & Superfoods",
+   "slug": "seeds-and-superfoods"
+  },
+  "subcategory": {
+   "name": "Single Seeds",
+   "slug": "single-seeds"
+  },
+  "variants": [
+   {
+    "id": "f15fcd28-759f-4138-b54e-3640387e9eb4",
+    "sku": "TCH-SED-FLAX-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 88,
+    "sellingPrice": 70,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "69ef1f5e-1997-42fc-a3a4-22db36051a99",
+    "sku": "TCH-SED-FLAX-500G",
+    "name": "500g Jar Pack",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 175,
+    "sellingPrice": 140,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/foxtail-millet-unpolished.webp",
+    "type": "image",
+    "alt": "Unpolished Foxtail Millet (Kangni) by The Crunchy Heart"
+   }
+  ],
+  "id": "c30e54af-4bdd-408c-a747-79a5d9567a6a",
+  "name": "Unpolished Foxtail Millet (Kangni)",
+  "slug": "foxtail-millet-unpolished",
+  "description": "Naturally grown unpolished Foxtail millet sourced from smallholder farmers in Karnataka and Andhra. Rich in low glycemic index complex carbs.",
+  "shortDescription": "Low-GI, iron-rich whole ancient grain millet.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/foxtail-millet-unpolished.webp",
+  "category": {
+   "id": "b007826e-a669-4b17-a9ae-dc26f122452d",
+   "name": "Grains & Millets",
+   "slug": "grains-and-millets"
+  },
+  "subcategory": {
+   "name": "Heritage Millets",
+   "slug": "heritage-millets"
+  },
+  "variants": [
+   {
+    "id": "d08d3c81-0d9c-4482-b362-1666ac34d66b",
+    "sku": "TCH-GRN-FOX-500G",
+    "name": "500g Pouch",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 125,
+    "sellingPrice": 98,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "2a5a1df5-43e0-4cbb-a3c5-91c65b5fac6c",
+    "sku": "TCH-GRN-FOX-1KG",
+    "name": "1kg Value Bag",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 250,
+    "sellingPrice": 195,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/garam-masala.webp",
+    "type": "image",
+    "alt": "Garam Masala by The Crunchy Heart"
+   }
+  ],
+  "id": "056dc9f8-a4de-480b-9368-a391a5c57b11",
+  "name": "Garam Masala",
+  "slug": "garam-masala",
+  "description": "A balanced, aromatic blend of whole spices ground fresh. Add a pinch at the end of cooking for a warm, layered finish.",
+  "shortDescription": "A warm, aromatic finishing blend.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/garam-masala.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Ground Spices & Blends",
+   "slug": "ground-and-blends"
+  },
+  "variants": [
+   {
+    "id": "88112442-9717-46b2-8bdd-61bf84fa9ed2",
+    "sku": "TCH-SP-GARAMMASALA-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 95,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f5438e4f-862f-44f9-9a6a-b7019d59eaaa",
+    "sku": "TCH-SP-GARAMMASALA-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 238,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "096f11cf-8685-42ac-8d0b-73486f2bd921",
+    "sku": "TCH-SP-GARAMMASALA-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 475,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8123614a-2811-445a-9ffc-b6b8d36973e9",
+    "sku": "TCH-SP-GARAMMASALA-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 950,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/green-cardamom.webp",
+    "type": "image",
+    "alt": "Green Cardamom (Elaichi) by The Crunchy Heart"
+   }
+  ],
+  "id": "c471c2dd-ec44-4fd9-8148-95d364d57532",
+  "name": "Green Cardamom (Elaichi)",
+  "slug": "green-cardamom",
+  "description": "Aromatic green cardamom pods with a sweet, floral fragrance. A must for chai, kheer, biryani and festive sweets.",
+  "shortDescription": "Fragrant green cardamom pods.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/green-cardamom.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "variants": [
+   {
+    "id": "11a7bc40-0baa-460b-9f82-d6e9ab44e4bd",
+    "sku": "TCH-SP-GREENCARDAMOM-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 320,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "83af5e19-2354-48df-b317-da0f5e54b142",
+    "sku": "TCH-SP-GREENCARDAMOM-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 800,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "a2b4e463-6940-4996-8d6b-80eaf638e883",
+    "sku": "TCH-SP-GREENCARDAMOM-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1600,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b7fecc0b-a4d0-4628-977d-81ad22d7a130",
+    "sku": "TCH-SP-GREENCARDAMOM-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 3200,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/green-cardamom-bold-8mm.webp",
+    "type": "image",
+    "alt": "Idukki Bold Green Cardamom (8mm+) by The Crunchy Heart"
+   }
+  ],
+  "id": "5bd906c2-3e7c-433e-97b7-9df822eb8ba0",
+  "name": "Idukki Bold Green Cardamom (8mm+)",
+  "slug": "green-cardamom-bold-8mm",
+  "description": "Hand-graded Jumbo 8mm+ green cardamom pods from the Cardamom Hills of Kerala. Dense volatile oil content and intoxicating perfume.",
+  "shortDescription": "Plump emerald green cardamom pods bursting with sweet aroma.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/green-cardamom-bold-8mm.webp",
+  "category": {
+   "id": "344d1d4b-f325-4c05-b801-9361746d2b7c",
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "subcategory": {
+   "name": "Cardamom & Peppercorns",
+   "slug": "peppercorns-cardamom"
+  },
+  "variants": [
+   {
+    "id": "de31523f-ed93-4d1e-8fd9-25b6315d63e5",
+    "sku": "TCH-CRD-GRN-8MM-50G",
+    "name": "50g Glass Jar",
+    "weightGrams": 50,
+    "flavor": null,
+    "mrp": 240,
+    "sellingPrice": 195,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "41811b0e-a500-4fe5-993a-354979b566a8",
+    "sku": "TCH-CRD-GRN-8MM-100G",
+    "name": "100g Pouch",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 480,
+    "sellingPrice": 390,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "a9ddc32f-9931-4d40-b322-e8a4cbecde3d",
+    "sku": "TCH-CRD-GRN-8MM-250G",
+    "name": "250g Aroma Lock Pack",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 1200,
+    "sellingPrice": 975,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/gurbandi-almond.webp",
+    "type": "image",
+    "alt": "Gurbandi Almond by The Crunchy Heart"
+   }
+  ],
+  "id": "ab517e98-87ec-4064-981f-bb730e83fb51",
+  "name": "Gurbandi Almond",
+  "slug": "gurbandi-almond",
+  "description": "Gurbandi almonds are small, dense and rich in natural oils, prized for their intense nutty taste. A favourite for sweets, thandai and daily nutrition.",
+  "shortDescription": "Small, dense almonds with an intense nutty flavour.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/gurbandi-almond.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Almonds",
+   "slug": "almonds"
+  },
+  "variants": [
+   {
+    "id": "659ee834-0f0a-4aa3-8c53-73c7e17ec74b",
+    "sku": "TCH-DF-GURBANDIALMOND-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 375,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "5b7fca3b-ea49-4d47-bf8b-ee5549494cdb",
+    "sku": "TCH-DF-GURBANDIALMOND-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 750,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "8b0aa6ea-be6c-40c7-a839-f920fabf5988",
+    "sku": "TCH-DF-GURBANDIALMOND-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1500,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/heritage-mithila-royal-pantry-box.webp",
+    "type": "image",
+    "alt": "Heritage Mithila Royal Pantry Box by The Crunchy Heart"
+   }
+  ],
+  "id": "29eedcbe-da09-4191-94dd-973a579e62b9",
+  "name": "Heritage Mithila Royal Pantry Box",
+  "slug": "heritage-mithila-royal-pantry-box",
+  "description": "Presented in deep forest green and gold embossed bespoke box. Includes 7S Mithila Makhana, Mamra Almonds, Jumbo Cashews, Kashmiri Walnuts, and Saffron.",
+  "shortDescription": "Luxury hardbound keepsake gift box with 4 dry fruits & 2 makhana jars.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/heritage-mithila-royal-pantry-box.webp",
+  "category": {
+   "id": "0a803c68-3f4e-4ef0-81e0-3a132cd8808e",
+   "name": "Gifting & Hampers",
+   "slug": "gifting-and-hampers"
+  },
+  "subcategory": {
+   "name": "Festive Gift Boxes",
+   "slug": "festive-gift-boxes"
+  },
+  "variants": [
+   {
+    "id": "bcd19c9c-d055-4efb-bcc4-bbfd4952e765",
+    "sku": "TCH-GFT-HERITAGE-800G",
+    "name": "Royal Keepsake Hamper",
+    "weightGrams": 800,
+    "flavor": null,
+    "mrp": 2240,
+    "sellingPrice": 1839,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/kashmiri-chilli-powder.webp",
+    "type": "image",
+    "alt": "Kashmiri Red Chilli Powder by The Crunchy Heart"
+   }
+  ],
+  "id": "6b031ecb-39b1-41ee-a831-3fced948ecfc",
+  "name": "Kashmiri Red Chilli Powder",
+  "slug": "kashmiri-chilli-powder",
+  "description": "Kashmiri red chilli powder gives dishes a rich red colour with gentle heat. Perfect for tandoori marinades, gravies and tadka.",
+  "shortDescription": "Deep red colour with mild heat.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/kashmiri-chilli-powder.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Ground Spices & Blends",
+   "slug": "ground-and-blends"
+  },
+  "variants": [
+   {
+    "id": "0cf0ddd3-9c9b-466d-952d-64f8c6b2dbf3",
+    "sku": "TCH-SP-KASHMIRICHILLI-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 75,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "cc27811a-113b-43a0-bdfe-5221a494b44b",
+    "sku": "TCH-SP-KASHMIRICHILLI-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 188,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "e498f78c-26d6-4f60-a599-be1989a06559",
+    "sku": "TCH-SP-KASHMIRICHILLI-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 375,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f0db1c68-2667-4fae-b0d5-9022da83e155",
+    "sku": "TCH-SP-KASHMIRICHILLI-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 750,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/khajur-kimia.webp",
+    "type": "image",
+    "alt": "Khajur (Kimia Dates) by The Crunchy Heart"
+   }
+  ],
+  "id": "19781562-ef35-430a-9409-9ebb773a4e4f",
+  "name": "Khajur (Kimia Dates)",
+  "slug": "khajur-kimia",
+  "description": "Soft, sweet everyday dates. A wholesome choice for snacking, shakes and sweets.",
+  "shortDescription": "Everyday soft dates.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/khajur-kimia.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dates & Figs",
+   "slug": "dates-and-figs"
+  },
+  "variants": [
+   {
+    "id": "f5c1ec39-b5a4-402b-ba32-25421004c6e4",
+    "sku": "TCH-DF-KHAJURKIMIA-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 125,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "fcda08b0-dfc6-43ef-b76f-bb5d622c3198",
+    "sku": "TCH-DF-KHAJURKIMIA-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 250,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "17e56678-65a7-4446-b738-ed47c3a99ac3",
+    "sku": "TCH-DF-KHAJURKIMIA-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 500,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/kishmish-indian.webp",
+    "type": "image",
+    "alt": "Kishmish Indian by The Crunchy Heart"
+   }
+  ],
+  "id": "dc6cb211-16c1-4bc5-a771-b9754786bde5",
+  "name": "Kishmish Indian",
+  "slug": "kishmish-indian",
+  "description": "Golden Indian raisins with a soft bite and a honeyed sweetness. An easy everyday choice for cooking, baking and snacking.",
+  "shortDescription": "Everyday golden Indian raisins.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/kishmish-indian.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Raisins (Kishmish)",
+   "slug": "raisins"
+  },
+  "variants": [
+   {
+    "id": "d9391688-b0a4-4146-8617-fd565e0fbc44",
+    "sku": "TCH-DF-KISHMISHINDIAN-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 213,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f820741c-967f-47f4-94be-a5d45d6a181a",
+    "sku": "TCH-DF-KISHMISHINDIAN-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 425,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "87452e03-80a1-48ff-9e96-c9e7605baa99",
+    "sku": "TCH-DF-KISHMISHINDIAN-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 850,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/kishmish-kandhari.webp",
+    "type": "image",
+    "alt": "Kishmish Kandhari by The Crunchy Heart"
+   }
+  ],
+  "id": "59720afc-c67d-4c05-8c5c-80daa61bde2f",
+  "name": "Kishmish Kandhari",
+  "slug": "kishmish-kandhari",
+  "description": "Kandhari raisins are plump, juicy and deeply sweet with a rich amber colour. A premium choice for desserts, festive dishes and gifting.",
+  "shortDescription": "Plump, juicy Kandhari raisins.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/kishmish-kandhari.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Raisins (Kishmish)",
+   "slug": "raisins"
+  },
+  "variants": [
+   {
+    "id": "90f8dcc1-acae-4ceb-8c69-b192500aab6d",
+    "sku": "TCH-DF-KISHMISHKANDHA-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 450,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "2af27f87-711e-492a-94c3-4680fc36ac34",
+    "sku": "TCH-DF-KISHMISHKANDHA-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 900,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "caebb3ae-3f02-4515-9903-801a08171ced",
+    "sku": "TCH-DF-KISHMISHKANDHA-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1800,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/kishmish-long.webp",
+    "type": "image",
+    "alt": "Kishmish Long by The Crunchy Heart"
+   }
+  ],
+  "id": "f0447ddd-d910-4917-9da3-36e3df5d76df",
+  "name": "Kishmish Long",
+  "slug": "kishmish-long",
+  "description": "Long green seedless raisins with a light, sweet-tart taste. Perfect for kheer, pulao, sweets and snacking.",
+  "shortDescription": "Long, green seedless raisins.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/kishmish-long.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Raisins (Kishmish)",
+   "slug": "raisins"
+  },
+  "variants": [
+   {
+    "id": "b56390f6-4605-4c29-8ccb-18fa5e88c637",
+    "sku": "TCH-DF-KISHMISHLONG-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 238,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "d2a7892a-d126-48a1-a817-8c97e2ff63c4",
+    "sku": "TCH-DF-KISHMISHLONG-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 475,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "c53b167e-1dd9-4f41-8552-f912c7037674",
+    "sku": "TCH-DF-KISHMISHLONG-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 950,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/lakadong-turmeric-powder.webp",
+    "type": "image",
+    "alt": "Meghalaya Lakadong Turmeric Powder (7%+ Curcumin) by The Crunchy Heart"
+   }
+  ],
+  "id": "9e51d300-4794-48a9-b893-11555cd616f1",
+  "name": "Meghalaya Lakadong Turmeric Powder (7%+ Curcumin)",
+  "slug": "lakadong-turmeric-powder",
+  "description": "Cultivated in Jaintia Hills, Meghalaya. Lab-verified 7% to 9% natural curcumin content, earthy warmth, and luminous deep golden pigment.",
+  "shortDescription": "World renowned high-curcumin single-origin golden haldi.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/lakadong-turmeric-powder.webp",
+  "category": {
+   "id": "b7eb90b6-fb16-4fc4-8b3c-e168ebe61532",
+   "name": "Ground Spices",
+   "slug": "ground-spices"
+  },
+  "subcategory": {
+   "name": "Turmeric Powders",
+   "slug": "turmeric-powders"
+  },
+  "variants": [
+   {
+    "id": "b3e9d957-9248-4596-a925-45c16a6b215e",
+    "sku": "TCH-TUR-LAK-PWD-100G",
+    "name": "100g Tin",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 70,
+    "sellingPrice": 55,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 24,
+     "quantityReserved": 0,
+     "availableQuantity": 24
+    }
+   },
+   {
+    "id": "b0e6dd11-74cc-4d54-b011-0299569c4c6c",
+    "sku": "TCH-TUR-LAK-PWD-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 175,
+    "sellingPrice": 138,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "efbe4dea-8663-4726-b289-c4e8f88471c8",
+    "sku": "TCH-TUR-LAK-PWD-500G",
+    "name": "500g Kitchen Pack",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 350,
+    "sellingPrice": 275,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/malabar-black-peppercorns-bold.webp",
+    "type": "image",
+    "alt": "Malabar Bold Black Peppercorns by The Crunchy Heart"
+   }
+  ],
+  "id": "f45a65d9-c93f-4e52-9a08-969ea0635dab",
+  "name": "Malabar Bold Black Peppercorns",
+  "slug": "malabar-black-peppercorns-bold",
+  "description": "Harvested from high-altitude estates of Wayanad and Idukki. High piperine, sharp citrus notes, and warm lingering pungency.",
+  "shortDescription": "Grade 1 Tellicherry / Malabar large black peppercorns.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/malabar-black-peppercorns-bold.webp",
+  "category": {
+   "id": "344d1d4b-f325-4c05-b801-9361746d2b7c",
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "subcategory": {
+   "name": "Cardamom & Peppercorns",
+   "slug": "peppercorns-cardamom"
+  },
+  "variants": [
+   {
+    "id": "3dcd210f-291f-46ca-82ec-e44bda8dd65e",
+    "sku": "TCH-PEP-MAL-WHL-100G",
+    "name": "100g Spice Jar",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 120,
+    "sellingPrice": 95,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "eeb6b2e2-7933-43a9-b9db-124145ee45ae",
+    "sku": "TCH-PEP-MAL-WHL-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 300,
+    "sellingPrice": 238,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/mamra-almond.webp",
+    "type": "image",
+    "alt": "Mamra Almond by The Crunchy Heart"
+   }
+  ],
+  "id": "fdd2648d-80bd-4645-8cf4-4e92d0907a4d",
+  "name": "Mamra Almond",
+  "slug": "mamra-almond",
+  "description": "Mamra almonds are rare, oil-rich and deeply flavoured, often called the finest almonds of all. Best enjoyed on their own or soaked overnight.",
+  "shortDescription": "Rare, oil-rich Mamra almonds. The finest of the family.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/mamra-almond.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Almonds",
+   "slug": "almonds"
+  },
+  "variants": [
+   {
+    "id": "6c403779-21d2-461c-94fc-de128a868278",
+    "sku": "TCH-DF-MAMRAALMOND-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1200,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "e515eaad-f7c9-4338-9eb4-95b6de931169",
+    "sku": "TCH-DF-MAMRAALMOND-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 2400,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "128e8aba-5110-4d0f-a7ab-dcc38216daaa",
+    "sku": "TCH-DF-MAMRAALMOND-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 4800,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/medjool-dates.webp",
+    "type": "image",
+    "alt": "Medjool Dates by The Crunchy Heart"
+   }
+  ],
+  "id": "7c885c4e-4013-433d-a812-be8adcb4ad95",
+  "name": "Medjool Dates",
+  "slug": "medjool-dates",
+  "description": "Large, soft Medjool dates with a caramel-like sweetness. A natural energy booster and a perfect dessert on their own.",
+  "shortDescription": "Large, caramel-soft Medjool dates.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/medjool-dates.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dates & Figs",
+   "slug": "dates-and-figs"
+  },
+  "variants": [
+   {
+    "id": "9ba52381-47b9-4f93-a596-11d45085cfbd",
+    "sku": "TCH-DF-MEDJOOLDATES-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 375,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b6409153-ce6b-446d-9313-f83af934bde7",
+    "sku": "TCH-DF-MEDJOOLDATES-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 750,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "47f9e1bf-f0de-41ff-be28-6be034ed669c",
+    "sku": "TCH-DF-MEDJOOLDATES-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1500,
+    "taxRate": 5,
+    "badge": "Premium Pick",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/mumbai-pav-bhaji-masala.webp",
+    "type": "image",
+    "alt": "Artisanal Mumbai Pav Bhaji Masala by The Crunchy Heart"
+   }
+  ],
+  "id": "f0bc5b3b-6f33-4b03-9c19-a5f95da81283",
+  "name": "Artisanal Mumbai Pav Bhaji Masala",
+  "slug": "mumbai-pav-bhaji-masala",
+  "description": "Recreates the legendary Chowpatty aroma. Stone-pounded dry mango, star anise, black cardamom, and Kashmiri chillies.",
+  "shortDescription": "Street-style zesty spice blend with amchur, star anise & stone flower.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/mumbai-pav-bhaji-masala.webp",
+  "category": {
+   "id": "04db2996-3448-4a4e-994b-41e5bf49326f",
+   "name": "Blended Masalas",
+   "slug": "blended-masalas"
+  },
+  "subcategory": {
+   "name": "Everyday Kitchen Blends",
+   "slug": "everyday-blends"
+  },
+  "variants": [
+   {
+    "id": "810c8259-58e9-4d7c-92a0-82b6a47e0ed4",
+    "sku": "TCH-MSL-PAV-100G",
+    "name": "100g Box",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 85,
+    "sellingPrice": 68,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "257f455c-8481-43f4-9d6e-1a660d117e02",
+    "sku": "TCH-MSL-PAV-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 213,
+    "sellingPrice": 170,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/mustard-seeds.webp",
+    "type": "image",
+    "alt": "Mustard Seeds (Rai) by The Crunchy Heart"
+   }
+  ],
+  "id": "d8da0df1-5be5-42eb-85e2-66ebe83c1b22",
+  "name": "Mustard Seeds (Rai)",
+  "slug": "mustard-seeds",
+  "description": "Small, sharp mustard seeds that pop in hot oil and release a nutty, pungent flavour. Essential for tadka and pickles.",
+  "shortDescription": "Sharp, nutty whole mustard seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/mustard-seeds.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Seeds & Herbs",
+   "slug": "seeds-and-herbs"
+  },
+  "variants": [
+   {
+    "id": "50286b97-f434-408d-a9d4-030e904e9b1d",
+    "sku": "TCH-SP-MUSTARDSEEDS-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 18,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "a32bb5e1-3611-48cd-a946-1dcd117beb5f",
+    "sku": "TCH-SP-MUSTARDSEEDS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 45,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "1ccdcc7d-4e3c-4252-b14e-8a7fd05b5896",
+    "sku": "TCH-SP-MUSTARDSEEDS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 90,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "a0194bbc-a7ea-48a4-8690-32c8bd9ca275",
+    "sku": "TCH-SP-MUSTARDSEEDS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 180,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/pistachio-kernels.webp",
+    "type": "image",
+    "alt": "Pistachio Kernels by The Crunchy Heart"
+   }
+  ],
+  "id": "7e86ac2d-e2c7-48d1-8205-91c688045090",
+  "name": "Pistachio Kernels",
+  "slug": "pistachio-kernels",
+  "description": "Shelled, vibrant green pistachio kernels for desserts, kulfi, baking and garnishing.",
+  "shortDescription": "Shelled green pistachio kernels.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/pistachio-kernels.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Pistachios",
+   "slug": "pistachios"
+  },
+  "variants": [
+   {
+    "id": "b4a441a2-a0e8-4112-a088-e73f35e8b428",
+    "sku": "TCH-DF-PISTACHIOKERNE-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 700,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "c7677306-32d8-4b30-b720-4472c57acf32",
+    "sku": "TCH-DF-PISTACHIOKERNE-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1400,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "fa4befe5-967e-4c28-9cfb-19e306773b21",
+    "sku": "TCH-DF-PISTACHIOKERNE-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 2800,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/pistachio-roasted-salted.webp",
+    "type": "image",
+    "alt": "Pistachio Roasted & Salted by The Crunchy Heart"
+   }
+  ],
+  "id": "211e08d4-db04-4769-92c1-4c931139a41c",
+  "name": "Pistachio Roasted & Salted",
+  "slug": "pistachio-roasted-salted",
+  "description": "Pistachios in the shell, lightly roasted and salted. A crunchy, savoury snack that is easy to share.",
+  "shortDescription": "Lightly roasted, lightly salted pistachios.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/pistachio-roasted-salted.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Pistachios",
+   "slug": "pistachios"
+  },
+  "variants": [
+   {
+    "id": "32c63501-675e-4d47-bcef-8c6b31f190be",
+    "sku": "TCH-DF-PISTACHIOROAST-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 550,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "c8ecdd09-cee5-46b8-9fe3-0988734d3c9f",
+    "sku": "TCH-DF-PISTACHIOROAST-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1100,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b7aaad2c-dd52-4811-89a4-60000d16ba53",
+    "sku": "TCH-DF-PISTACHIOROAST-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 2200,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/premium-almond.webp",
+    "type": "image",
+    "alt": "Premium Almond by The Crunchy Heart"
+   }
+  ],
+  "id": "8e04324d-513e-40a5-9678-94d1e08e57bc",
+  "name": "Premium Almond",
+  "slug": "premium-almond",
+  "description": "Premium almonds with a crisp bite and a naturally sweet, buttery flavour. Sorted for size and packed fresh for snacking, baking and everyday cooking.",
+  "shortDescription": "Crisp, naturally sweet almonds, sorted for size.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/products/premium-almond.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Almonds",
+   "slug": "almonds"
+  },
+  "variants": [
+   {
+    "id": "4aa8abaf-23f2-4b21-bfd5-b0f69a87f7c5",
+    "sku": "TCH-DF-PREMIUMALMOND-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 300,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "0b6c9435-c8f2-4b8f-a774-a4be86de988d",
+    "sku": "TCH-DF-PREMIUMALMOND-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 600,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "a6a0949a-9269-4020-aacc-4fa6385b6a3d",
+    "sku": "TCH-DF-PREMIUMALMOND-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1200,
+    "taxRate": 5,
+    "badge": "Bestseller",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/prunes-dried-plum.webp",
+    "type": "image",
+    "alt": "Prunes (Dried Plum) by The Crunchy Heart"
+   }
+  ],
+  "id": "e9bd24a6-c414-4c92-87d7-899102e065dc",
+  "name": "Prunes (Dried Plum)",
+  "slug": "prunes-dried-plum",
+  "description": "Soft, dark, naturally sweet dried plums. Rich in fibre and perfect for breakfast bowls and baking.",
+  "shortDescription": "Soft, pitted dried plums.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/prunes-dried-plum.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dried Fruits & Seeds",
+   "slug": "dried-fruits-and-seeds"
+  },
+  "variants": [
+   {
+    "id": "10d2aafa-9701-4b74-8506-6a14406149a8",
+    "sku": "TCH-DF-PRUNESDRIEDPLU-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 275,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "53f90129-7678-45fe-9b46-1f948beae6c2",
+    "sku": "TCH-DF-PRUNESDRIEDPLU-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 550,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "13a3299c-ec76-4c75-8816-cced5f2c5b70",
+    "sku": "TCH-DF-PRUNESDRIEDPLU-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1100,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/pumpkin-seeds.webp",
+    "type": "image",
+    "alt": "Pumpkin Seeds by The Crunchy Heart"
+   }
+  ],
+  "id": "524cf0fa-cc37-47d7-9271-63b4ad92d0c0",
+  "name": "Pumpkin Seeds",
+  "slug": "pumpkin-seeds",
+  "description": "Crunchy, nutrient-dense pumpkin seeds. Sprinkle on salads and smoothie bowls, or snack on them roasted.",
+  "shortDescription": "Crunchy green pumpkin seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/pumpkin-seeds.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dried Fruits & Seeds",
+   "slug": "dried-fruits-and-seeds"
+  },
+  "variants": [
+   {
+    "id": "0417af45-330d-4a01-a7ba-072f305cefbe",
+    "sku": "TCH-DF-PUMPKINSEEDS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 200,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "26cf5a3b-fa4f-4bca-8b2d-3520731f07d1",
+    "sku": "TCH-DF-PUMPKINSEEDS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 400,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "9d2be808-58f7-49ba-958f-b3d1abe28a93",
+    "sku": "TCH-DF-PUMPKINSEEDS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 800,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/raw-makhana-500g.webp",
+    "type": "image",
+    "alt": "Raw Makhana by The Crunchy Heart"
+   }
+  ],
+  "id": "b0000000-0000-0000-0000-000000000001",
+  "name": "Raw Makhana",
+  "slug": "raw-makhana",
+  "description": "Premium raw makhana, carefully selected and packed for everyday snacking.",
+  "shortDescription": "Pure, clean and naturally crunchy.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": true,
+  "imageUrl": "assets/raw-makhana-500g.webp",
+  "category": {
+   "id": "c0000000-0000-0000-0000-000000000001",
+   "name": "Raw Makhana",
+   "slug": "raw-makhana"
+  },
+  "subcategory": null,
+  "variants": [
+   {
+    "id": "44ef5231-b0ff-4d1d-af7e-ada87031809a",
+    "sku": "TCH-RAW-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 249,
+    "sellingPrice": 229,
+    "taxRate": 18,
+    "badge": "Trial Pack",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 99,
+     "quantityReserved": 0,
+     "availableQuantity": 99
+    }
+   },
+   {
+    "id": "f165372b-330f-453e-b86e-e7210e386530",
+    "sku": "TCH-RAW-200",
+    "name": "200g",
+    "weightGrams": 200,
+    "flavor": null,
+    "mrp": 449,
+    "sellingPrice": 399,
+    "taxRate": 18,
+    "badge": "Everyday Pack",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "90a42ab2-2eca-45cd-8a9f-e939ae853cb8",
+    "sku": "TCH-RAW-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 999,
+    "sellingPrice": 899,
+    "taxRate": 18,
+    "badge": "Most Popular",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   },
+   {
+    "id": "a13c094c-d7ee-469c-b51f-35857df4bdab",
+    "sku": "TCH-RAW-1KG",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 1899,
+    "sellingPrice": 1649,
+    "taxRate": 18,
+    "badge": "Value Pack",
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 100,
+     "quantityReserved": 0,
+     "availableQuantity": 100
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/regular-almond.webp",
+    "type": "image",
+    "alt": "Regular California Almond by The Crunchy Heart"
+   }
+  ],
+  "id": "c788dd77-32e7-4656-9c1b-82e7b965d774",
+  "name": "Regular California Almond",
+  "slug": "regular-almond",
+  "description": "Selected everyday California almonds with balanced crunch and natural sweetness. Ideal for daily breakfast and culinary use.",
+  "shortDescription": "Everyday crisp California almonds, fresh and sweet.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/regular-almond.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Almonds",
+   "slug": "almonds"
+  },
+  "variants": [
+   {
+    "id": "cf092395-59c5-4b72-b8ef-6ba8f32d31a2",
+    "sku": "TCH-ALM-REG-250G",
+    "name": "250g Pouch",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 250,
+    "sellingPrice": 213,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "0d1440d5-43ad-42f2-98ab-4d2652ae17b5",
+    "sku": "TCH-ALM-REG-500G",
+    "name": "500g Everyday Pack",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 500,
+    "sellingPrice": 425,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "efde7f69-5184-4c22-a750-43d97a48f0ac",
+    "sku": "TCH-ALM-REG-1KG",
+    "name": "1kg Value Pack",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 1000,
+    "sellingPrice": 850,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/royal-kitchen-king-masala.webp",
+    "type": "image",
+    "alt": "Royal Kitchen King Masala by The Crunchy Heart"
+   }
+  ],
+  "id": "634c4888-b042-4376-bbe7-749dc7ffb86c",
+  "name": "Royal Kitchen King Masala",
+  "slug": "royal-kitchen-king-masala",
+  "description": "The crowning jewel of the Indian home kitchen. Slow stone-ground cardamom, mace, cinnamon, cumin, and coriander balanced for rich, restaurant-style gravies.",
+  "shortDescription": "Master all-purpose curry blend of 20 whole spices.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/royal-kitchen-king-masala.webp",
+  "category": {
+   "id": "04db2996-3448-4a4e-994b-41e5bf49326f",
+   "name": "Blended Masalas",
+   "slug": "blended-masalas"
+  },
+  "subcategory": {
+   "name": "Everyday Kitchen Blends",
+   "slug": "everyday-blends"
+  },
+  "variants": [
+   {
+    "id": "c83eabcb-477b-46a9-b6a2-c00d2ec8c982",
+    "sku": "TCH-MSL-KITCHEN-100G",
+    "name": "100g Box",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 90,
+    "sellingPrice": 72,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "13b82fc6-b6ba-477c-8264-fdad95b58646",
+    "sku": "TCH-MSL-KITCHEN-250G",
+    "name": "250g Resealable Pack",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 225,
+    "sellingPrice": 180,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/royal-medjool-dates.webp",
+    "type": "image",
+    "alt": "Royal Medjool Dates by The Crunchy Heart"
+   }
+  ],
+  "id": "a2a22bb9-6a10-48ee-a7ac-fb0fbb4b9d34",
+  "name": "Royal Medjool Dates",
+  "slug": "royal-medjool-dates",
+  "description": "Jumbo Medjool dates imported fresh with tender, melt-in-mouth flesh and natural caramel notes. 100% natural, no added glucose or sugar.",
+  "shortDescription": "Large, soft, caramel-sweet king of dates.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/royal-medjool-dates.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dates & Figs",
+   "slug": "dates-and-figs"
+  },
+  "variants": [
+   {
+    "id": "9ececffd-3f54-4ff5-a436-09511296b050",
+    "sku": "TCH-DAT-MEDJ-250G",
+    "name": "250g Gift Box",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 400,
+    "sellingPrice": 338,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "ab620dc9-6023-4f67-9350-1625e4932fdc",
+    "sku": "TCH-DAT-MEDJ-500G",
+    "name": "500g Fresh Pack",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 800,
+    "sellingPrice": 675,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "cd4a6d84-f16f-4bda-9847-741b633fd801",
+    "sku": "TCH-DAT-MEDJ-1KG",
+    "name": "1kg Royal Box",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 1600,
+    "sellingPrice": 1350,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/royal-white-quinoa.webp",
+    "type": "image",
+    "alt": "Royal Indian White Quinoa (Saponin-Free) by The Crunchy Heart"
+   }
+  ],
+  "id": "89d9b952-f5ab-4940-9067-07733e02a4c4",
+  "name": "Royal Indian White Quinoa (Saponin-Free)",
+  "slug": "royal-white-quinoa",
+  "description": "Pre-washed, bitter saponin-free white quinoa grown in Rajasthan. Fluffy texture, gluten-free, with all 9 essential amino acids.",
+  "shortDescription": "Complete plant protein whole quinoa grains.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/royal-white-quinoa.webp",
+  "category": {
+   "id": "b007826e-a669-4b17-a9ae-dc26f122452d",
+   "name": "Grains & Millets",
+   "slug": "grains-and-millets"
+  },
+  "subcategory": null,
+  "variants": [
+   {
+    "id": "9f9c3ed6-f1d3-4188-8194-dbd57b0563ee",
+    "sku": "TCH-GRN-QUIN-500G",
+    "name": "500g Jar Pack",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 225,
+    "sellingPrice": 180,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "4227ae8c-9482-44f1-b6ba-716ee081c860",
+    "sku": "TCH-GRN-QUIN-1KG",
+    "name": "1kg Pack",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 450,
+    "sellingPrice": 360,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/star-anise.webp",
+    "type": "image",
+    "alt": "Star Anise (Chakra Phool) by The Crunchy Heart"
+   }
+  ],
+  "id": "c3ec4f2a-4041-423e-9723-07189375bd28",
+  "name": "Star Anise (Chakra Phool)",
+  "slug": "star-anise",
+  "description": "Beautiful star-shaped pods with a sweet licorice aroma. A key flavour in biryani, garam masala and spiced teas.",
+  "shortDescription": "Star-shaped pods with a licorice note.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/star-anise.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Whole Spices",
+   "slug": "whole-spices"
+  },
+  "variants": [
+   {
+    "id": "7f3c488b-ecd0-4512-a649-0e1838968060",
+    "sku": "TCH-SP-STARANISE-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 150,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "0bbcb814-1f43-456d-b91e-ca6aeb629be1",
+    "sku": "TCH-SP-STARANISE-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 375,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "28476b77-da01-41bd-9a2f-50e921af89a6",
+    "sku": "TCH-SP-STARANISE-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 750,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "f5a7d9a1-8f93-4a7a-a60d-8f62bc0f0b8c",
+    "sku": "TCH-SP-STARANISE-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1500,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/sunflower-seeds.webp",
+    "type": "image",
+    "alt": "Sunflower Seeds by The Crunchy Heart"
+   }
+  ],
+  "id": "e6d38834-6308-4072-a2db-4c0bb353f967",
+  "name": "Sunflower Seeds",
+  "slug": "sunflower-seeds",
+  "description": "Light, nutty sunflower seeds that add crunch to bakes, salads and breakfast bowls.",
+  "shortDescription": "Light, nutty sunflower seeds.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/sunflower-seeds.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Dried Fruits & Seeds",
+   "slug": "dried-fruits-and-seeds"
+  },
+  "variants": [
+   {
+    "id": "2e9c26a7-c26b-40a3-8773-bc786f584dc3",
+    "sku": "TCH-DF-SUNFLOWERSEEDS-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 125,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "77855655-719c-4304-9ce7-763d661984d7",
+    "sku": "TCH-DF-SUNFLOWERSEEDS-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 250,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "e0f3bcc9-d92b-4b16-9922-6009b991d0aa",
+    "sku": "TCH-DF-SUNFLOWERSEEDS-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 500,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/sweet-basil-seeds-sabja.webp",
+    "type": "image",
+    "alt": "Sweet Basil Seeds (Sabja) by The Crunchy Heart"
+   }
+  ],
+  "id": "37411cf1-1afe-49d1-8368-7c84ff2efd17",
+  "name": "Sweet Basil Seeds (Sabja)",
+  "slug": "sweet-basil-seeds-sabja",
+  "description": "Naturally cooling edible sweet basil seeds with fast gelatinous bloom. Ideal for summer lemonades, falooda, and gut health.",
+  "shortDescription": "Cooling Tukmaria / Sabja seeds for falooda & drinks.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/sweet-basil-seeds-sabja.webp",
+  "category": {
+   "id": "3e99cb44-dc3c-498b-b5a8-e848c250d7e7",
+   "name": "Seeds & Superfoods",
+   "slug": "seeds-and-superfoods"
+  },
+  "subcategory": {
+   "name": "Single Seeds",
+   "slug": "single-seeds"
+  },
+  "variants": [
+   {
+    "id": "690c21ce-74b4-40e8-b24a-a204c88f9852",
+    "sku": "TCH-SED-SABJA-200G",
+    "name": "200g Pouch",
+    "weightGrams": 200,
+    "flavor": null,
+    "mrp": 110,
+    "sellingPrice": 88,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "cd1c5938-51be-467a-963f-b5393b04b959",
+    "sku": "TCH-SED-SABJA-500G",
+    "name": "500g Pack",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 275,
+    "sellingPrice": 220,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/turmeric-powder.webp",
+    "type": "image",
+    "alt": "Turmeric Powder (Haldi) by The Crunchy Heart"
+   }
+  ],
+  "id": "ccf411d2-3b69-4311-972c-325a55460b27",
+  "name": "Turmeric Powder (Haldi)",
+  "slug": "turmeric-powder",
+  "description": "Finely ground turmeric with a vibrant golden colour and a warm, earthy aroma. An everyday essential for dals, curries and golden milk.",
+  "shortDescription": "Bright golden turmeric with a warm, earthy aroma.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/turmeric-powder.webp",
+  "category": {
+   "id": "39dde269-2e8d-4b5c-a3cd-430c7fee330f",
+   "name": "Spices",
+   "slug": "spices"
+  },
+  "subcategory": {
+   "name": "Ground Spices & Blends",
+   "slug": "ground-and-blends"
+  },
+  "variants": [
+   {
+    "id": "925bed35-8b0f-4c7c-88c1-b14c4b37927f",
+    "sku": "TCH-SP-TURMERICPOWDER-100",
+    "name": "100g",
+    "weightGrams": 100,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 32,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "b2f43705-293f-4989-a83d-89e5206dc374",
+    "sku": "TCH-SP-TURMERICPOWDER-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 80,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "ac8f5cfe-4847-4689-bf4e-6db157e7caf5",
+    "sku": "TCH-SP-TURMERICPOWDER-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 160,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "cb454074-57cf-4721-94cd-08dcdf7af7cc",
+    "sku": "TCH-SP-TURMERICPOWDER-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 320,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/walnut-chilean.webp",
+    "type": "image",
+    "alt": "Walnut Chilean by The Crunchy Heart"
+   }
+  ],
+  "id": "9155af7f-9395-413b-b1b0-7ab181ba0514",
+  "name": "Walnut Chilean",
+  "slug": "walnut-chilean",
+  "description": "Chilean walnut kernels are light in colour with a mild, slightly sweet flavour. Great for baking, salads, breakfast bowls and desserts.",
+  "shortDescription": "Light, mild walnut kernels.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/walnut-chilean.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Walnuts",
+   "slug": "walnuts"
+  },
+  "variants": [
+   {
+    "id": "af7ccaea-e2ad-44e6-9037-175604187b66",
+    "sku": "TCH-DF-WALNUTCHILEAN-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 600,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "96712a87-9f23-4bf0-a416-504769ddbbee",
+    "sku": "TCH-DF-WALNUTCHILEAN-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1200,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "fa267545-f95c-44e0-b2ee-b0c9245d7af3",
+    "sku": "TCH-DF-WALNUTCHILEAN-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 2400,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/walnut-kashmiri.webp",
+    "type": "image",
+    "alt": "Walnut Kashmiri by The Crunchy Heart"
+   }
+  ],
+  "id": "06efbdf8-b7a7-4376-8dcf-b9611ac22c1f",
+  "name": "Walnut Kashmiri",
+  "slug": "walnut-kashmiri",
+  "description": "Kashmiri walnuts have a rich, earthy flavour and a naturally darker kernel. A traditional favourite for sweets, chutneys and everyday nutrition.",
+  "shortDescription": "Rich, earthy Kashmiri walnuts.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/walnut-kashmiri.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Walnuts",
+   "slug": "walnuts"
+  },
+  "variants": [
+   {
+    "id": "e9112575-cc08-4c8f-9ba1-e54399160196",
+    "sku": "TCH-DF-WALNUTKASHMIRI-250",
+    "name": "250g",
+    "weightGrams": 250,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 400,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "087de7f7-3c43-48fb-92eb-0c6ae405ac81",
+    "sku": "TCH-DF-WALNUTKASHMIRI-500",
+    "name": "500g",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 800,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   },
+   {
+    "id": "d2e087f4-0a4b-48b8-954c-2442ec054304",
+    "sku": "TCH-DF-WALNUTKASHMIRI-1000",
+    "name": "1kg",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 0,
+    "sellingPrice": 1600,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 20,
+     "quantityReserved": 0,
+     "availableQuantity": 20
+    }
+   }
+  ]
+ },
+ {
+  "media": [
+   {
+    "url": "assets/products/whole-in-shell-walnut.webp",
+    "type": "image",
+    "alt": "Whole In-Shell Kashmiri Walnut by The Crunchy Heart"
+   }
+  ],
+  "id": "2c627480-a84c-4758-b734-8fce280bff9f",
+  "name": "Whole In-Shell Kashmiri Walnut",
+  "slug": "whole-in-shell-walnut",
+  "description": "Sun-dried paper-shell Kashmiri walnuts preserved in their natural protective hard shell. Fresh, rich in natural omega-3 oils.",
+  "shortDescription": "Uncracked organic Kashmiri walnuts packed in shell.",
+  "labelDetails": null,
+  "brand": "The Crunchy Heart",
+  "featured": false,
+  "imageUrl": "assets/products/whole-in-shell-walnut.webp",
+  "category": {
+   "id": "657c4b8d-0a53-40c9-b6bd-811b22460455",
+   "name": "Dry Fruits",
+   "slug": "dry-fruits"
+  },
+  "subcategory": {
+   "name": "Walnuts",
+   "slug": "walnuts"
+  },
+  "variants": [
+   {
+    "id": "dfa6c059-7a79-4a87-89d5-e69ec8f84cb1",
+    "sku": "TCH-WAL-SHELL-500G",
+    "name": "500g Mesh Bag",
+    "weightGrams": 500,
+    "flavor": null,
+    "mrp": 550,
+    "sellingPrice": 450,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   },
+   {
+    "id": "236cc367-6203-4804-8ff6-d2a0b4795df4",
+    "sku": "TCH-WAL-SHELL-1KG",
+    "name": "1kg Jute Sack",
+    "weightGrams": 1000,
+    "flavor": null,
+    "mrp": 1100,
+    "sellingPrice": 900,
+    "taxRate": 5,
+    "badge": null,
+    "tone": "sand",
+    "inventory": {
+     "quantityOnHand": 25,
+     "quantityReserved": 0,
+     "availableQuantity": 25
+    }
+   }
+  ]
+ }
+]
