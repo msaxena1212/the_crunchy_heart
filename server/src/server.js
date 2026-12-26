@@ -6,6 +6,7 @@ import orderRoutes from './routes/order.routes.js';
 import paymentRoutes from './routes/payment.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import customerAuthRoutes from './routes/customer-auth.routes.js';
+import { categorySlugsFor } from './utils/category-groups.js';
 import socialIngestRoutes from './routes/social-ingest.routes.js';
 import telegramRoutes from './routes/telegram.routes.js';
 import { cashfreeWebhook } from './controllers/payment.controller.js';
@@ -330,7 +331,7 @@ app.get('/api/products', async (req, res, next) => {
     const categoryFilter =
       typeof req.query.category === 'string' &&
         req.query.category.trim()
-        ? req.query.category.trim()
+        ? categorySlugsFor(req.query.category.trim())
         : null;
 
     let featuredFilter = null;
@@ -417,8 +418,8 @@ app.get('/api/products', async (req, res, next) => {
           AND v.is_active = true
 
           AND (
-              $1::text IS NULL
-              OR c.slug = $1::text
+              $1::text[] IS NULL
+              OR c.slug = ANY($1::text[])
           )
 
           AND (

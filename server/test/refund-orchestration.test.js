@@ -542,7 +542,7 @@ describe('Durable refund orchestration', () => {
         assert.equal((await refundRow(refundId)).status, 'manual_review');
     });
 
-    test('24. Refunded orders are not affected by the refund: order status is unchanged', async () => {
+    test('24. A full refund marks the order as refunded and leaves its order status alone', async () => {
         const fx = await createPaidOrder();
         const refundId = await approvedRefund(fx);
         await processRefund({
@@ -552,7 +552,7 @@ describe('Durable refund orchestration', () => {
 
         const order = await query(`SELECT status, payment_status FROM orders WHERE id = $1`, [fx.orderId]);
         assert.equal(order.rows[0].status, 'confirmed');
-        assert.equal(order.rows[0].payment_status, 'paid');
+        assert.equal(order.rows[0].payment_status, 'refunded');
     });
 
     test('25. Provider reference already attached to another refund goes to manual review, never attached twice', async () => {

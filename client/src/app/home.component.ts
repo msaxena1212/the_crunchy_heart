@@ -824,11 +824,11 @@ export class HomeComponent
     image: string;
     count: number;
   }> {
-    const count = (slug: string): number =>
-      new Set(this.products.filter(p => p.category?.slug === slug).map(p => p.id)).size;
+    const count = (...slugs: string[]): number =>
+      new Set(this.products.filter(p => slugs.includes(p.category?.slug ?? '')).map(p => p.id)).size;
 
     const dry = count('dry-fruits');
-    const spices = count('spices');
+    const spices = count('spices', 'whole-spices', 'ground-spices', 'blended-masalas');
 
     return [
       {
@@ -862,7 +862,7 @@ export class HomeComponent
         route: '/category/seeds-superfoods',
         available: true,
         image: 'assets/categories/seeds-superfoods.webp',
-        count: count('seeds-superfoods')
+        count: count('seeds-and-superfoods')
       },
       {
         key: 'spices',
@@ -884,7 +884,7 @@ export class HomeComponent
         route: '/category/grains-millets',
         available: true,
         image: 'assets/categories/grains-millets.webp',
-        count: count('grains-millets')
+        count: count('grains-and-millets')
       },
       {
         key: 'gifting',
@@ -895,7 +895,7 @@ export class HomeComponent
         route: '/category/festive-gifting',
         available: true,
         image: 'assets/festive-box.webp',
-        count: count('festive-gifting')
+        count: count('festive-gifting', 'gifting-and-hampers')
       }
     ];
   }

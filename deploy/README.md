@@ -59,6 +59,9 @@ Edit the settings, then restart: `nano /etc/thecrunchyheart/api.env && systemctl
 - **Cashfree:** use the test keys first, with `CASHFREE_ENVIRONMENT=sandbox`. Change to the live keys and `production` before launch.
 - **Email:** create a mailbox for the domain, then set `SMTP_USER`, `SMTP_PASSWORD`, `OPS_ALERT_EMAIL_FROM`,
   `OPS_ALERT_EMAIL_TO` and `OPS_ALERTS_ENABLED=true`.
+- **Login codes:** create an MSG91 account and get an OTP template approved (Indian rules require DLT registration).
+  The template must contain `##OTP##`. Then set `LOGIN_CODE_PROVIDER=msg91`, `MSG91_AUTH_KEY` and `MSG91_TEMPLATE_ID`,
+  and sign in with your own phone before launch.
 - **Refunds and payment checks:** set `REFUND_WORKER_ENABLED=true` and `RECONCILIATION_WORKER_ENABLED=true` once test payments work.
 
 ## 5. Launch

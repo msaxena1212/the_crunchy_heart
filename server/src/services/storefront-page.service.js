@@ -1,6 +1,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { query } from '../db/pool.js';
 import { getReviewSummary } from './review.service.js';
+import { storedCategorySlug } from '../utils/category-groups.js';
 
 /*
 |--------------------------------------------------------------------------
@@ -144,7 +145,8 @@ async function productPage(slug, wantedSku, siteUrl) {
     return { title, description, canonical, image, type: 'product', jsonLd };
 }
 
-async function categoryPage(slug, siteUrl) {
+async function categoryPage(requestedSlug, siteUrl) {
+    const slug = storedCategorySlug(requestedSlug);
     const { rows } = await query(`SELECT name, description FROM categories WHERE slug = $1 AND is_active = TRUE`, [slug]);
     const [name, blurb] = rows.length ? [rows[0].name, rows[0].description] : GROUP_CATEGORIES[slug] ?? [];
     if (!name) return null;
