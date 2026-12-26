@@ -249,6 +249,8 @@ export interface CatalogItem {
   product: Product;
   variants: ProductVariant[];
   selected: ProductVariant;
+  // The flavour this card represents (flavor from the variant used for grouping)
+  flavour: string | null;
 }
 
 type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'name';
@@ -352,29 +354,48 @@ export class CategoryComponent implements OnInit {
       });
   }
 
-  /** The API returns one row per pack size; this folds them into one card per product. */
+  /** The API returns one row per pack size; this folds them into one card per product.
+   * Products with different flavours are split into separate cards (a flavour is a distinctive
+   * combination that creates a separate product view).
+   */
   private group(rows: Product[]): CatalogItem[] {
-    const byId = new Map<string, CatalogItem>();
+    const byKey = new Map<string, CatalogItem>();
 
     for (const row of rows) {
       if (!row.variant) {
         continue;
       }
-      const existing = byId.get(row.id);
+
+      // Create key: productId + flavor (for non-flavoured products, just use productId)
+      // This ensures Peri Peri 100g and Tomato 100g are in separate groups
+      const flavor = row.variant.flavor;
+      const key = flavor ? `${row.id}_${flavor}` : row.id;
+
+      const existing = byKey.get(key);
       if (existing) {
         existing.variants.push(row.variant);
       } else {
-        byId.set(row.id, { product: row, variants: [row.variant], selected: row.variant });
+        byKey.set(key, {
+          product: row,
+          variants: [row.variant],
+          selected: row.variant,
+          flavour: row.variant.flavor
+        });
       }
     }
 
-    for (const item of byId.values()) {
+    const items: CatalogItem[] = [];
+    for (const item of byKey.values()) {
+      // Sort variants by weight
       item.variants.sort((a, b) => (a.weightGrams ?? 0) - (b.weightGrams ?? 0));
+
       // Preselect the smallest pack that is in stock, so the card opens on something buyable.
       item.selected = item.variants.find(v => this.inStock(v)) ?? item.variants[0];
+
+      items.push(item);
     }
 
-    return Array.from(byId.values());
+    return items;
   }
 
   private setMetadata(): void {
@@ -459,7 +480,19 @@ export class CategoryComponent implements OnInit {
   }
 
   weightLabel(variant: ProductVariant): string {
-    return variant.name || (variant.weightGrams && variant.weightGrams >= 1000 ? `${variant.weightGrams / 1000}kg` : `${variant.weightGrams}g`);
+    // Show the pack size label (weight-based). A pack named after its flavour shows its weight instead.
+    const name = variant.name === variant.flavor ? '' : variant.name;
+    return name || (variant.weightGrams && variant.weightGrams >= 1000 ? `${variant.weightGrams / 1000}kg` : `${variant.weightGrams}g`);
+  }
+
+  /** Returns true if a variant has a flavor (is a flavoured item). */
+  isFlavoured(variant: ProductVariant): boolean {
+    return !!variant.flavor;
+  }
+
+  /** Returns pack size variants for this item. */
+  packSizeVariants(item: CatalogItem): ProductVariant[] {
+    return [...item.variants].sort((a, b) => (a.weightGrams ?? 0) - (b.weightGrams ?? 0));
   }
 
   /** Whole-rupee price per kilogram for a pack, or null for packs without a weight. */
@@ -479,7 +512,7 @@ export class CategoryComponent implements OnInit {
   }
 
   imageFor(item: CatalogItem): string {
-    return item.product.imageUrl || 'assets/hero-image.webp';
+    return this.cartService.flavourImage(item.selected) ?? (item.product.imageUrl || 'assets/hero-image.webp');
   }
 
   select(item: CatalogItem, variant: ProductVariant): void {
@@ -493,13 +526,17 @@ export class CategoryComponent implements OnInit {
 
     this.cartService.addToCart({ product: item.product, variant: item.selected, quantity: 1 });
 
-    this.added[item.product.id] = true;
-    setTimeout(() => (this.added[item.product.id] = false), 1600);
+    this.added[this.cardKey(item)] = true;
+    setTimeout(() => (this.added[this.cardKey(item)] = false), 1600);
   }
 
-  trackItem(_: number, item: CatalogItem): string {
-    return item.product.id;
+  /** Stable key for one card: product + flavour, so flavour cards of the same product stay apart. */
+  cardKey(item: CatalogItem): string {
+    return item.flavour ? `${item.product.id}_${item.flavour}` : item.product.id;
   }
+
+  /** One card per product and flavour. An arrow function, because Angular calls trackBy without `this`. */
+  readonly trackItem = (_: number, item: CatalogItem): string => this.cardKey(item);
 
   clearFilters(): void {
     this.activeFamily = 'all';
