@@ -26,6 +26,8 @@ const media = await import('../src/services/product-media.service.js');
 const { getRelatedProducts, setProductPairs } = await import('../src/services/related-products.service.js');
 const { renderHead, createStorefrontPageHandler } = await import('../src/services/storefront-page.service.js');
 
+const { categorySlugsFor } = await import('../src/utils/category-groups.js');
+
 const rand = () => Math.random().toString(36).slice(2, 9);
 const one = async (sql, params) => (await query(sql, params)).rows[0];
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(32)]);
@@ -244,6 +246,15 @@ describe('Phase 2 storefront', () => {
 
         const missing = createStorefrontPageHandler({ indexPath: path.join(tmp, 'gone.html'), siteUrl: 'https://x.test' });
         assert.equal((await callPage(missing, { path: '/faq' })).status, 503);
+    });
+
+    test('menu links reach the stored categories', () => {
+        assert.deepEqual(categorySlugsFor('seeds-superfoods'), ['seeds-and-superfoods']);
+        assert.deepEqual(categorySlugsFor('grains-millets'), ['grains-and-millets']);
+        assert.ok(categorySlugsFor('spices').includes('whole-spices'));
+        assert.ok(categorySlugsFor('festive-gifting').includes('gifting-and-hampers'));
+        assert.deepEqual(categorySlugsFor('dry-fruits'), ['dry-fruits']);
+        assert.deepEqual(categorySlugsFor('constructor'), ['constructor']);
     });
 
     test('"$" and quotes in product text survive unchanged', () => {
