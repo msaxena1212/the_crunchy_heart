@@ -208,13 +208,13 @@ export async function settlePaymentSuccess(client, {
         }
 
         // CONC-01: Cross-attempt duplicate settlement guard.
-        // If the order has already been settled by a sibling payment attempt:
+        // If the order has already been settled by a sibling payment attempt (or was settled, sent and returned):
         // - Do NOT deduct inventory again.
         // - Do NOT reconfirm or re-fulfil the order.
         // - Truthfully record that THIS payment was successfully captured at the gateway.
         // - Set gateway_status = 'PAID_DUPLICATE_ORDER_SETTLED'.
         // - Create or reuse a durable refund-review record (status: pending) for the duplicate payment.
-        if (order.payment_status === 'paid' || order.status === 'confirmed') {
+        if (order.payment_status === 'paid' || order.status === 'confirmed' || order.status === 'returned') {
             await client.query(
                 `
                 UPDATE payments
@@ -606,6 +606,7 @@ export async function markPaymentFailed({
                 updated_at = NOW()
             WHERE id = $1
               AND payment_status <> 'paid'
+              AND status <> 'returned'
             `,
             [payment.order_id]
         );

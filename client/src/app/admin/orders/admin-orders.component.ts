@@ -141,7 +141,7 @@ export class AdminOrdersComponent implements OnInit {
       case 'confirmed': return 'badge-confirmed';
       case 'paid': return 'badge-paid';
       case 'pending': return 'badge-pending';
-      case 'cancelled': return 'badge-cancelled';
+      case 'cancelled': case 'returned': return 'badge-cancelled';
       default: return 'badge-default';
     }
   }

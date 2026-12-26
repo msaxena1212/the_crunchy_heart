@@ -67,10 +67,10 @@
         </div>
       </div>
 
-      <!-- Confirmation for "Mark as delivered" and "Cash received" -->
+      <!-- Confirmation for "Mark as delivered", "Cash received" and "Money given back" -->
       <div *ngIf="pendingStep" class="modal-backdrop">
         <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="step-title">
-          <h3 class="modal-title" id="step-title">{{ pendingStep === 'deliver' ? 'Mark as delivered?' : 'Record cash received?' }}</h3>
+          <h3 class="modal-title" id="step-title">{{ pendingStep === 'deliver' ? 'Mark as delivered?' : pendingStep === 'cash' ? 'Record cash received?' : 'Record money given back?' }}</h3>
           <p class="modal-text" *ngIf="pendingStep === 'deliver'">
             Order <strong>{{ orderNumber }}</strong> will show as delivered to the customer, who can then review it.
           </p>
@@ -78,11 +78,43 @@
             Confirm that you have the full <strong>₹{{ detail?.order?.totalAmount | number:'1.2-2' }}</strong> for order
             <strong>{{ orderNumber }}</strong>. It will then count as paid.
           </p>
+          <p class="modal-text" *ngIf="pendingStep === 'cash-back'">
+            Confirm that you have given <strong>₹{{ detail?.order?.totalAmount | number:'1.2-2' }}</strong> back to the customer of order
+            <strong>{{ orderNumber }}</strong>. This only records it. It does not send any money.
+          </p>
           <p class="modal-text">This cannot be undone.</p>
           <div class="modal-actions">
             <button type="button" (click)="pendingStep = null" class="btn-cancel" [disabled]="isSavingStep">Not yet</button>
             <button type="button" (click)="confirmStep()" class="btn-confirm-dispatch" [disabled]="isSavingStep">
-              {{ isSavingStep ? 'Saving...' : (pendingStep === 'deliver' ? 'Yes, delivered' : 'Yes, cash received') }}
+              {{ isSavingStep ? 'Saving...' : (pendingStep === 'deliver' ? 'Yes, delivered' : pendingStep === 'cash' ? 'Yes, cash received' : 'Yes, given back') }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation for a parcel that came back -->
+      <div *ngIf="showReturnConfirm" class="modal-backdrop">
+        <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="return-title">
+          <h3 class="modal-title" id="return-title">Did this parcel come back?</h3>
+          <p class="modal-text">
+            Use this once order <strong>{{ orderNumber }}</strong> is back with you. It covers the whole order.
+          </p>
+          <label class="modal-text" for="return-reason">Why did it come back?</label>
+          <select id="return-reason" [(ngModel)]="returnReason" class="cancel-reason-input">
+            <option value="" disabled>Choose a reason</option>
+            <option *ngFor="let reason of returnReasons" [value]="reason">{{ reason }}</option>
+          </select>
+          <fieldset class="return-stock">
+            <legend class="modal-text">Can the packs be sold again?</legend>
+            <label><input type="radio" name="return-stock" [value]="true" [(ngModel)]="returnRestock" /> Yes, sealed and in good condition. Put them back in stock</label>
+            <label><input type="radio" name="return-stock" [value]="false" [(ngModel)]="returnRestock" /> No, opened, damaged or missing. Don't put them back</label>
+          </fieldset>
+          <div class="modal-callout">{{ returnMoneyNote }}</div>
+          <p class="modal-text">This cannot be undone.</p>
+          <div class="modal-actions">
+            <button type="button" (click)="showReturnConfirm = false" class="btn-cancel" [disabled]="isSavingStep">Not yet</button>
+            <button type="button" (click)="confirmReturn()" class="btn-danger" [disabled]="isSavingStep || !returnReason || returnRestock === null">
+              {{ isSavingStep ? 'Saving...' : 'Yes, mark as returned' }}
             </button>
           </div>
         </div>
@@ -131,7 +163,7 @@
                 {{ detail.order.status | uppercase }}
               </span>
               <span class="badge" [ngClass]="getPaymentBadgeClass(detail.order.paymentStatus)">
-                {{ detail.order.paymentStatus | uppercase }}
+                {{ detail.order.paymentStatus.replace('_', ' ') | uppercase }}
               </span>
             </div>
 
@@ -160,6 +192,12 @@
             </div>
             <div class="dispatch-action-area" *ngIf="canRecordCash">
               <button type="button" (click)="promptStep('cash')" class="btn-primary-dispatch">Cash received</button>
+            </div>
+            <div class="dispatch-action-area" *ngIf="canReturn">
+              <button type="button" (click)="promptReturn()" class="btn-danger-outline">Parcel came back</button>
+            </div>
+            <div class="dispatch-action-area" *ngIf="canRecordCashBack">
+              <button type="button" (click)="promptStep('cash-back')" class="btn-primary-dispatch">Money given back</button>
             </div>
             <div class="dispatched-notice" *ngIf="detail.order.status === 'dispatched' || detail.order.status === 'delivered'">
               <span class="text-dispatched">✓ Order has been {{ detail.order.status }}</span>

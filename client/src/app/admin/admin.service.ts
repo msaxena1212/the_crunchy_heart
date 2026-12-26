@@ -681,6 +681,18 @@ export class AdminService {
       {}, { withCredentials: true, headers: this.getCsrfHeaders() });
   }
 
+  /** The parcel came back. `restock` says whether the packs can be sold again. */
+  markOrderReturned(orderNumber: string, reason: string, restock: boolean): Observable<any> {
+    return this.http.post<any>(`${this.api}/orders/${encodeURIComponent(orderNumber)}/return`,
+      { reason, restock }, { withCredentials: true, headers: this.getCsrfHeaders() });
+  }
+
+  /** Records that a returned Cash on Delivery customer has their money back. */
+  recordCashRefunded(orderNumber: string): Observable<any> {
+    return this.http.post<any>(`${this.api}/orders/${encodeURIComponent(orderNumber)}/cash-refunded`,
+      {}, { withCredentials: true, headers: this.getCsrfHeaders() });
+  }
+
   getPendingRefunds(params: { page?: number; limit?: number } = {}): Observable<AdminPendingRefundsResponse> {
     let httpParams = new HttpParams();
     if (params.page) httpParams = httpParams.set('page', params.page.toString());

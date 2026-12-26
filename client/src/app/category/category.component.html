@@ -110,13 +110,21 @@
 
             <p class="cat-desc" *ngIf="item.product.shortDescription">{{ item.product.shortDescription }}</p>
 
-            <div class="cat-sizes" role="radiogroup" [attr.aria-label]="'Pack size for ' + item.product.name">
-              <button *ngFor="let v of item.variants" type="button" role="radio" class="cat-size"
-                      [class.is-selected]="item.selected.id === v.id" [class.is-out]="!inStock(v)"
-                      [attr.aria-checked]="item.selected.id === v.id"
-                      (click)="select(item, v)">
-                {{ weightLabel(v) }}
-              </button>
+            <!-- Flavour label for flavoured products (shows which flavour this card is for) -->
+            <div class="cat-flavour-label" *ngIf="item.flavour">
+              <span class="cat-label-text">{{ item.flavour }}</span>
+            </div>
+
+            <!-- Pack size variants -->
+            <div class="cat-pack-sizes">
+              <div class="cat-sizes" role="radiogroup" [attr.aria-label]="'Pack size for ' + item.product.name">
+                <button *ngFor="let v of item.variants" type="button" role="radio" class="cat-size"
+                        [class.is-selected]="item.selected.id === v.id" [class.is-out]="!inStock(v)"
+                        [attr.aria-checked]="item.selected.id === v.id"
+                        (click)="select(item, v)">
+                  {{ weightLabel(v) }}
+                </button>
+              </div>
             </div>
 
             <div class="cat-price-row">
@@ -127,10 +135,10 @@
 
             <span class="cat-stock" *ngIf="stockNote(item.selected)">{{ stockNote(item.selected) }}</span>
 
-            <button type="button" class="cat-add" [class.is-added]="added[item.product.id]"
+            <button type="button" class="cat-add" [class.is-added]="added[cardKey(item)]"
                     [disabled]="!inStock(item.selected)" (click)="add(item)">
               <ng-container *ngIf="inStock(item.selected); else soldOut">
-                {{ added[item.product.id] ? '✓ Added to cart' : 'Add to cart' }}
+                {{ added[cardKey(item)] ? '✓ Added to cart' : 'Add to cart' }}
               </ng-container>
               <ng-template #soldOut>Sold out</ng-template>
             </button>

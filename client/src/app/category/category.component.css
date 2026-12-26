@@ -366,6 +366,21 @@ select:focus-visible {
   -webkit-box-orient: vertical;
 }
 
+.cat-flavour-label {
+  margin-top: 4px;
+}
+
+.cat-label-text {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c-sand);
+  color: #7a5c22;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
 .cat-sizes {
   display: flex;
   flex-wrap: wrap;

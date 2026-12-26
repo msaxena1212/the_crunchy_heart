@@ -922,3 +922,42 @@ export async function releaseOrderInventoryReservations(
 
     return releases;
 }
+
+/**
+ * Puts a returned order's packs back on sale, using what dispatch actually deducted.
+ * The caller holds the order lock and allows a return only once.
+ * @returns {Promise<number>} packs put back
+ */
+export async function restockReturnedOrder(client, { orderId, orderNumber }) {
+    const sold = await client.query(
+        `SELECT variant_id, SUM(quantity)::int AS quantity
+           FROM inventory_transactions
+          WHERE reference_type = 'ORDER' AND reference_id = $1 AND transaction_type = 'SALE_DEDUCTION'
+          GROUP BY variant_id
+          ORDER BY variant_id`,
+        [String(orderId)]
+    );
+    if (!sold.rows.length) {
+        throw Object.assign(
+            new Error(`No stock was recorded as leaving for order ${orderNumber}, so none can be put back automatically. Choose "No" for selling the packs again, then correct the stock in Inventory.`),
+            { statusCode: 409, code: 'NO_STOCK_RECORD' }
+        );
+    }
+
+    let units = 0;
+    for (const { variant_id: variantId, quantity } of sold.rows) {
+        await client.query(
+            `INSERT INTO inventory (variant_id, quantity_on_hand) VALUES ($1, $2)
+             ON CONFLICT (variant_id) DO UPDATE
+                SET quantity_on_hand = inventory.quantity_on_hand + EXCLUDED.quantity_on_hand, updated_at = NOW()`,
+            [variantId, quantity]
+        );
+        await client.query(
+            `INSERT INTO inventory_transactions (variant_id, transaction_type, quantity, reference_type, reference_id, notes)
+             VALUES ($1, 'RETURN_RESTOCK', $2, 'ORDER', $3, $4)`,
+            [variantId, quantity, String(orderId), `Returned with order ${orderNumber}`]
+        );
+        units += quantity;
+    }
+    return units;
+}

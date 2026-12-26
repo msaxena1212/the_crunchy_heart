@@ -1,5 +1,5 @@
 // Run: node --test test/order-fulfilment.test.js  (local crunchy_heart_test database only)
-import { test, describe, after } from 'node:test';
+import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
@@ -13,7 +13,10 @@ process.env.DATABASE_URL_UNPOOLED = DB;
 process.env.NODE_ENV = 'test';
 
 const { pool, query } = await import('../src/db/pool.js');
-const { markOrderDelivered, recordCashReceived } = await import('../src/services/order-fulfilment.service.js');
+const { markOrderDelivered, markOrderReturned, recordCashReceived, recordCashRefunded } = await import('../src/services/order-fulfilment.service.js');
+const { deductOrderInventory } = await import('../src/services/inventory.service.js');
+const { markPaymentSuccess, markPaymentFailed } = await import('../src/services/payment.service.js');
+const { withTransaction } = await import('../src/db/transaction.js');
 
 const made = [];
 async function order({ method = 'COD', status = 'dispatched', paid = 'pending' } = {}) {
@@ -78,6 +81,121 @@ describe('Delivered and cash received', () => {
         await assert.rejects(recordCashReceived({ orderNumber: o.number }), code('NOT_COD_ORDER'));
         assert.equal((await markOrderDelivered({ orderNumber: o.number })).status, 'delivered');
         assert.equal((await read(o.id)).gateway, 'PAID');
+    });
+
+    describe('Returned parcels', () => {
+        const REASON = 'Customer refused the parcel';
+        let category;
+        let variants;
+        before(async () => {
+            const tag = crypto.randomBytes(5).toString('hex');
+            category = (await query(`INSERT INTO categories (name, slug) VALUES ($1, $1) RETURNING id`, [`ret-${tag}`])).rows[0].id;
+            const product = (await query(`INSERT INTO products (category_id, name, slug) VALUES ($1, 'Return test', $2) RETURNING id`, [category, `ret-${tag}`])).rows[0].id;
+            variants = (await query(
+                `INSERT INTO product_variants (product_id, sku, variant_name) VALUES ($1, $2, '100g'), ($1, $3, '250g') RETURNING id`,
+                [product, `R1-${tag}`, `R2-${tag}`])).rows.map(r => r.id);
+            for (const id of variants) await query('INSERT INTO inventory (variant_id, quantity_on_hand) VALUES ($1, 10)', [id]);
+        });
+        after(async () => {
+            await query('DELETE FROM refunds WHERE order_id = ANY($1)', [made]);
+            await query('DELETE FROM products WHERE category_id = $1', [category]);
+            await query('DELETE FROM categories WHERE id = $1', [category]);
+        });
+        const stock = async () => (await query(
+            'SELECT quantity_on_hand AS n FROM inventory WHERE variant_id = ANY($1) ORDER BY array_position($1, variant_id)', [variants])).rows.map(r => r.n);
+        /** An order whose 2 + 1 packs have left the shelf. */
+        async function sent(options) {
+            const o = await order(options);
+            await withTransaction(client => deductOrderInventory(client, {
+                orderId: o.id, items: [{ variantId: variants[0], quantity: 2 }, { variantId: variants[1], quantity: 1 }] }));
+            return o;
+        }
+        const refundsOf = async id => (await query('SELECT amount::float, status FROM refunds WHERE order_id = $1', [id])).rows;
+
+        test('7. A refused COD parcel goes back in stock, with nothing to refund', async () => {
+            const full = await stock();
+            const o = await sent();
+            assert.deepEqual(await stock(), [full[0] - 2, full[1] - 1]);
+            const result = await markOrderReturned({ orderNumber: o.number, reason: REASON, restock: true });
+            assert.deepEqual(result, { orderNumber: o.number, status: 'returned', paymentStatus: 'pending', restockedUnits: 3, refundId: null });
+            assert.deepEqual(await stock(), full);
+            assert.deepEqual(await refundsOf(o.id), []);
+            await assert.rejects(recordCashReceived({ orderNumber: o.number }), code('ORDER_NOT_DISPATCHED'));
+            await assert.rejects(recordCashRefunded({ orderNumber: o.number }), code('NO_CASH_TO_REFUND'));
+            await assert.rejects(markOrderDelivered({ orderNumber: o.number }), code('ORDER_NOT_DISPATCHED'));
+        });
+
+        test('8. Damaged packs stay out of stock', async () => {
+            const o = await sent();
+            const gone = await stock();
+            assert.equal((await markOrderReturned({ orderNumber: o.number, reason: 'Damaged on the way', restock: false })).restockedUnits, 0);
+            assert.deepEqual(await stock(), gone);
+        });
+
+        test('9. Two clicks at once restock only once', async () => {
+            const full = await stock();
+            const o = await sent();
+            const again = () => markOrderReturned({ orderNumber: o.number, reason: REASON, restock: true });
+            const results = await Promise.allSettled([again(), again()]);
+            assert.deepEqual(results.map(r => r.status).sort(), ['fulfilled', 'rejected']);
+            assert.equal(results.find(r => r.status === 'rejected').reason.code, 'ALREADY_RETURNED');
+            assert.deepEqual(await stock(), full);
+        });
+
+        test('10. Collected cash is owed back, then recorded as given back once', async () => {
+            const o = await sent();
+            await markOrderDelivered({ orderNumber: o.number });
+            await recordCashReceived({ orderNumber: o.number });
+            assert.equal((await markOrderReturned({ orderNumber: o.number, reason: 'Customer sent it back', restock: true })).paymentStatus, 'refund_pending');
+            assert.equal((await recordCashRefunded({ orderNumber: o.number })).paymentStatus, 'refunded');
+            await assert.rejects(recordCashRefunded({ orderNumber: o.number }), code('CASH_ALREADY_REFUNDED'));
+            assert.deepEqual(await read(o.id), { status: 'returned', payment_status: 'refunded', pay: 'refunded', gateway: 'COD_REFUNDED',
+                history: ['delivered', 'cash_received', 'returned', 'cash_refunded'] });
+        });
+
+        test('11. A paid online order gets one refund, waiting for approval', async () => {
+            const o = await sent({ method: 'ONLINE', paid: 'paid' });
+            const result = await markOrderReturned({ orderNumber: o.number, reason: REASON, restock: true });
+            assert.equal(result.paymentStatus, 'refund_pending');
+            assert.ok(result.refundId);
+            assert.deepEqual(await refundsOf(o.id), [{ amount: 348, status: 'pending' }]);
+            await assert.rejects(recordCashRefunded({ orderNumber: o.number }), code('NOT_COD_ORDER'));
+        });
+
+        test('12. If the stock cannot be put back, nothing changes, not even the refund', async () => {
+            const o = await order({ method: 'ONLINE', paid: 'paid' }); // no record of stock leaving
+            await assert.rejects(markOrderReturned({ orderNumber: o.number, reason: REASON, restock: true }), code('NO_STOCK_RECORD'));
+            assert.deepEqual([(await read(o.id)).status, (await read(o.id)).payment_status, await refundsOf(o.id)], ['dispatched', 'paid', []]);
+        });
+
+        test('13. A reason and a stock choice are required, and only sent orders can return', async () => {
+            const o = await sent();
+            await assert.rejects(async () => markOrderReturned({ orderNumber: o.number, reason: ' ', restock: true }), code('RETURN_REASON_REQUIRED'));
+            for (const restock of [undefined, 'false', 1]) {
+                await assert.rejects(async () => markOrderReturned({ orderNumber: o.number, reason: REASON, restock }), code('RESTOCK_CHOICE_REQUIRED'));
+            }
+            for (const status of ['confirmed', 'cancelled']) {
+                const other = await order({ status });
+                await assert.rejects(markOrderReturned({ orderNumber: other.number, reason: REASON, restock: false }), code('ORDER_NOT_DISPATCHED'));
+            }
+        });
+
+        test('14. A late payment message never reopens a returned order', async () => {
+            const o = await sent({ method: 'ONLINE', paid: 'paid' });
+            await markOrderReturned({ orderNumber: o.number, reason: REASON, restock: true });
+            const before = await stock();
+            const attempt = async () => {
+                const providerOrderId = `late-${crypto.randomBytes(5).toString('hex')}`;
+                await query(`INSERT INTO payments (order_id, provider, provider_order_id, amount, status) VALUES ($1, 'cashfree', $2, 348, 'pending')`, [o.id, providerOrderId]);
+                return providerOrderId;
+            };
+            await markPaymentFailed({ providerOrderId: await attempt() });
+            assert.equal((await markPaymentSuccess({ providerOrderId: await attempt() })).duplicateSettlement, true);
+            const now = (await query('SELECT status, payment_status FROM orders WHERE id = $1', [o.id])).rows[0];
+            assert.deepEqual(now, { status: 'returned', payment_status: 'refund_pending' });
+            assert.deepEqual(await stock(), before);
+            assert.equal((await refundsOf(o.id)).length, 2);
+        });
     });
 
     test('6. An unknown order gives 404', async () => {

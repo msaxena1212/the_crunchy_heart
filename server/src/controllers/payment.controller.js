@@ -126,7 +126,7 @@ export async function getPaymentStatus(
         // 3a. If the order is still unpaid, ask Cashfree directly and settle a
         // confirmed payment now, so the page does not wait on the webhook.
         let syncResult = null;
-        if (order.payment_method === 'ONLINE' && order.order_payment_status !== 'paid' && order.order_status !== 'cancelled') {
+        if (order.payment_method === 'ONLINE' && order.order_payment_status !== 'paid' && !['cancelled', 'returned'].includes(order.order_status)) {
             try {
                 syncResult = await syncOrderPaymentsWithGateway(order.id);
             } catch (syncError) {

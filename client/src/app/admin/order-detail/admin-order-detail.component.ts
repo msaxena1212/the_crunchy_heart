@@ -143,9 +143,71 @@ export class AdminOrderDetailComponent implements OnInit {
     });
   }
 
-  /** The step waiting for a yes: 'deliver' or 'cash'. */
-  pendingStep: 'deliver' | 'cash' | null = null;
+  /** The step waiting for a yes. */
+  pendingStep: 'deliver' | 'cash' | 'cash-back' | null = null;
   isSavingStep = false;
+
+  readonly returnReasons = [
+    'Customer refused the parcel',
+    'Courier could not deliver it',
+    'Damaged on the way',
+    'Customer sent it back',
+    'Other',
+  ];
+  showReturnConfirm = false;
+  returnReason = '';
+  /** Null until the admin chooses, so stock never changes by accident. */
+  returnRestock: boolean | null = null;
+
+  get canReturn(): boolean {
+    return ['dispatched', 'delivered'].includes(this.detail?.order.status ?? '');
+  }
+
+  /** A returned COD order whose cash was already collected: the shop owes it back. */
+  get canRecordCashBack(): boolean {
+    const o = this.detail?.order;
+    return !!o && o.paymentMethod === 'COD' && o.status === 'returned' && o.paymentStatus === 'refund_pending';
+  }
+
+  /** What happens to the money when this order is returned. */
+  get returnMoneyNote(): string {
+    const o = this.detail?.order;
+    if (o?.paymentStatus !== 'paid') return 'Nothing was paid, so there is nothing to refund.';
+    return o.paymentMethod === 'ONLINE'
+      ? 'The customer paid online. A refund will wait in Refund reviews for you to check and approve.'
+      : 'You have recorded cash for this order. You will need to give it back to the customer.';
+  }
+
+  promptReturn(): void {
+    this.actionError = '';
+    this.actionMessage = '';
+    this.returnReason = '';
+    this.returnRestock = null;
+    this.showReturnConfirm = true;
+  }
+
+  confirmReturn(): void {
+    if (this.isSavingStep || !this.returnReason || this.returnRestock === null) return;
+    this.isSavingStep = true;
+    const finish = () => {
+      this.isSavingStep = false;
+      this.showReturnConfirm = false;
+      this.loadOrderDetail(this.orderNumber); // clears old messages, so set the new one after
+    };
+    this.adminService.markOrderReturned(this.orderNumber, this.returnReason, this.returnRestock).subscribe({
+      next: (res) => {
+        finish();
+        const n = res?.restockedUnits ?? 0;
+        this.actionMessage = `Order ${this.orderNumber} is marked as returned. `
+          + (n ? `${n} ${n === 1 ? 'pack is' : 'packs are'} back in stock.` : 'Nothing was put back in stock.')
+          + (res?.refundId ? ' Its refund is waiting in Refund reviews.' : '');
+      },
+      error: (err) => {
+        finish();
+        this.actionError = err.error?.message || err.error?.error?.message || 'Could not update the order. Please try again.';
+      }
+    });
+  }
 
   get canDeliver(): boolean {
     return this.detail?.order.status === 'dispatched';
@@ -157,7 +219,7 @@ export class AdminOrderDetailComponent implements OnInit {
     return !!o && o.paymentMethod === 'COD' && o.paymentStatus !== 'paid' && ['dispatched', 'delivered'].includes(o.status);
   }
 
-  promptStep(step: 'deliver' | 'cash'): void {
+  promptStep(step: 'deliver' | 'cash' | 'cash-back'): void {
     this.actionError = '';
     this.actionMessage = '';
     this.pendingStep = step;
@@ -169,7 +231,9 @@ export class AdminOrderDetailComponent implements OnInit {
     this.isSavingStep = true;
     const request = step === 'deliver'
       ? this.adminService.markOrderDelivered(this.orderNumber)
-      : this.adminService.recordCashReceived(this.orderNumber);
+      : step === 'cash'
+        ? this.adminService.recordCashReceived(this.orderNumber)
+        : this.adminService.recordCashRefunded(this.orderNumber);
     const finish = () => {
       this.isSavingStep = false;
       this.pendingStep = null;
@@ -180,7 +244,9 @@ export class AdminOrderDetailComponent implements OnInit {
         finish();
         this.actionMessage = step === 'deliver'
           ? `Order ${this.orderNumber} is marked as delivered.`
-          : `Cash for order ${this.orderNumber} is recorded. It now counts as paid.`;
+          : step === 'cash'
+            ? `Cash for order ${this.orderNumber} is recorded. It now counts as paid.`
+            : `Order ${this.orderNumber} is recorded as refunded.`;
       },
       error: (err) => {
         finish();
@@ -251,7 +317,7 @@ export class AdminOrderDetailComponent implements OnInit {
       case 'confirmed': return 'badge-confirmed';
       case 'dispatched': return 'badge-dispatched';
       case 'delivered': return 'badge-delivered';
-      case 'cancelled': return 'badge-cancelled';
+      case 'cancelled': case 'returned': return 'badge-cancelled';
       case 'exception_stock_shortage': return 'badge-stock-shortage';
       case 'pending': return 'badge-pending';
       default: return 'badge-default';

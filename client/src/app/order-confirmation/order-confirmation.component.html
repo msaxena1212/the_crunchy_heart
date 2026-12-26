@@ -53,9 +53,10 @@
       <div class="status-banner" [ngClass]="getStatusBadgeClass()">
         <div class="banner-icon-wrap">
           <span *ngIf="isStockShortage() || isDuplicatePaymentSettled()">⚠</span>
-          <span *ngIf="!isStockShortage() && !isDuplicatePaymentSettled() && !isCancelled() && (isDispatched() || orderDetails.order.status === 'confirmed' || orderDetails.order.paymentStatus === 'paid')">✓</span>
+          <span *ngIf="!isStockShortage() && !isDuplicatePaymentSettled() && !isCancelled() && !isReturned() && (isDispatched() || orderDetails.order.status === 'confirmed' || orderDetails.order.paymentStatus === 'paid')">✓</span>
           <span *ngIf="isAmbiguousTimeout() || (!isStockShortage() && orderDetails.order.status === 'pending')">⏳</span>
           <span *ngIf="isCancelled()">✕</span>
+          <span *ngIf="isReturned()">↩</span>
           <span *ngIf="orderDetails.order.status === 'failed' || orderDetails.order.paymentStatus === 'failed'">✕</span>
         </div>
         <div class="banner-text">

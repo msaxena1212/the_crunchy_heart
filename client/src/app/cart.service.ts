@@ -346,6 +346,7 @@ export class CartService {
           variant.weightGrams,
 
         image:
+          this.flavourImage(variant) ??
           product.imageUrl ??
           this.getVariantImage(
             variant
@@ -806,6 +807,12 @@ export class CartService {
   }
 
 
+  /** The jar for this flavour. All flavours share one product, so its own picture shows only one of them. */
+  flavourImage(variant: ProductVariant): string | null {
+    return variant.flavor ? this.getVariantImage(variant) : null;
+  }
+
+
   /* =======================================================
      VARIANT IMAGE MAPPING
      ======================================================= */
@@ -861,7 +868,10 @@ export class CartService {
         'assets/pudina.webp',
 
       'TCH-FLV-BIHARI':
-        'assets/bihari-chat.webp'
+        'assets/bihari-chat.webp',
+
+      'TCH-FLV-CHEESE':
+        'assets/cheese-herbs.webp'
 
     };
 

@@ -43,7 +43,7 @@ export async function dashboardSummary({ actor }) {
                 WHERE payment_status = 'paid' AND created_at > NOW() - INTERVAL '30 days'
             ), 0) AS paid_revenue_30d,
             COUNT(*) FILTER (
-                WHERE payment_method = 'ONLINE' AND payment_status <> 'paid' AND status <> 'cancelled'
+                WHERE payment_method = 'ONLINE' AND payment_status <> 'paid' AND status NOT IN ('cancelled', 'returned')
             )::int AS awaiting_online_payment
          FROM orders`
     );
