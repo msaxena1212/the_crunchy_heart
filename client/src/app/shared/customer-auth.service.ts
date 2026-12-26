@@ -76,8 +76,8 @@ export class CustomerAuthService {
     this.loginModalSubject.next({ isOpen: false });
   }
 
-  requestOtp(phone: string, channel: 'sms' | 'whatsapp' = 'sms'): Observable<{ success: boolean; message?: string }> {
-    return this.http.post<{ success: boolean; message?: string }>(`${getApiBaseUrl()}/auth/customer/otp/request`, {
+  requestOtp(phone: string, channel: 'sms' | 'whatsapp' = 'sms'): Observable<{ success: boolean; message?: string; mockCode?: string }> {
+    return this.http.post<{ success: boolean; message?: string; mockCode?: string }>(`${getApiBaseUrl()}/auth/customer/otp/request`, {
       phone,
       channel,
       purpose: 'LOGIN'

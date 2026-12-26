@@ -77,7 +77,8 @@ import { ScrollLockService } from '../scroll-lock.service';
               inputmode="numeric"
               pattern="[0-9]*"
               maxlength="6"
-              placeholder="111111"
+              placeholder="6-digit code"
+              autocomplete="one-time-code"
               [(ngModel)]="otp"
               name="otp"
               (input)="onOtpInput($event)"
@@ -86,7 +87,7 @@ import { ScrollLockService } from '../scroll-lock.service';
               [disabled]="isLoading"
               required />
             <span class="field-hint test-code-hint">
-              Enter numeric 6-digit code. <strong>(Test OTP: 111111)</strong>
+              Enter numeric 6-digit code. <strong *ngIf="testCode">(Test OTP: {{ testCode }})</strong>
             </span>
           </div>
 
@@ -441,6 +442,8 @@ export class CustomerLoginModalComponent implements OnInit, OnDestroy {
 
   phone = '';
   otp = '';
+  /** Only sent by a shop that is still in test mode. */
+  testCode = '';
 
   isLoading = false;
   errorMessage = '';
@@ -506,7 +509,8 @@ export class CustomerLoginModalComponent implements OnInit, OnDestroy {
         if (res.success) {
           this.step = 'otp';
           this.startCountdown(30);
-          this.successMessage = res.message || 'OTP sent successfully! Use 111111 for testing.';
+          this.successMessage = res.message || 'OTP sent successfully!';
+          this.testCode = res.mockCode ?? '';
         } else {
           this.errorMessage = res.message || 'Failed to send OTP. Please try again.';
         }
@@ -537,7 +541,7 @@ export class CustomerLoginModalComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.isLoading = false;
-        this.errorMessage = err.error?.message || 'Invalid OTP code. Please enter 111111.';
+        this.errorMessage = err.error?.message || 'That code did not work. Please try again.';
       }
     });
   }

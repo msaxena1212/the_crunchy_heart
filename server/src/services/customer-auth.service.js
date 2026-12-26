@@ -1,9 +1,12 @@
 import crypto from 'node:crypto';
 import { query } from '../db/pool.js';
 import { withTransaction } from '../db/transaction.js';
+import { TEST_LOGIN_CODE, isTestLogin, newLoginCode, sendLoginCode } from './login-code.service.js';
 
 export const OTP_EXPIRY_MINUTES = 10;
 export const OTP_MAX_ATTEMPTS = 3;
+export const OTP_MAX_PER_HOUR = 5;
+export const OTP_RESEND_SECONDS = 25; // The website offers "Resend" after 30 seconds.
 export const SESSION_DURATION_DAYS = 30;
 
 function hashOtp(phone, otp) {
@@ -24,43 +27,71 @@ export function normalizePhone(phone) {
     throw new Error('Please enter a valid 10-digit mobile number.');
 }
 
+const failure = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
+
 /**
- * Requests an OTP for a given mobile number and channel (sms/whatsapp).
- * In development/test mode, prints OTP to console or returns mock '123456'.
+ * Sends a login code to a mobile number. In test mode nothing is sent and the code is always the test code.
  */
-export async function sendCustomerOtp({ phone, channel = 'sms', purpose = 'LOGIN' }) {
+export async function sendCustomerOtp({ phone, channel = 'sms', purpose = 'LOGIN', send = sendLoginCode }) {
     const cleanPhone = normalizePhone(phone);
-    const validChannels = ['sms', 'whatsapp'];
-    const chosenChannel = validChannels.includes(channel) ? channel : 'sms';
+    const testMode = isTestLogin();
+    if (!testMode && !/^[6-9]/.test(cleanPhone)) {
+        throw failure('Please enter a valid 10-digit mobile number.');
+    }
 
-    // Generate 6-digit numeric OTP (configured to 111111 as requested)
-    const otp = '111111';
-
-    const otpHash = hashOtp(cleanPhone, otp);
+    // Real codes go out by SMS only.
+    const chosenChannel = testMode && channel === 'whatsapp' ? 'whatsapp' : 'sms';
+    const otp = testMode ? TEST_LOGIN_CODE : newLoginCode();
     const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
 
-    // Invalidate prior active OTPs for this phone
-    await query(
-        `UPDATE customer_otps
-         SET consumed_at = NOW()
-         WHERE phone = $1 AND consumed_at IS NULL`,
-        [cleanPhone]
-    );
+    const otpId = await withTransaction(async (client) => {
+        // One request at a time per number, so simultaneous requests cannot pass the limits.
+        await client.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [`customer_otp:${cleanPhone}`]);
 
-    await query(
-        `INSERT INTO customer_otps (phone, otp_hash, purpose, channel, expires_at)
-         VALUES ($1, $2, $3, $4, $5)`,
-        [cleanPhone, otpHash, purpose, chosenChannel, expiresAt]
-    );
+        if (!testMode) {
+            const recent = (await client.query(
+                `SELECT COUNT(*)::int AS sent,
+                        COALESCE(bool_or(created_at > NOW() - make_interval(secs => $2)), false) AS just_sent
+                 FROM customer_otps
+                 WHERE phone = $1 AND created_at > NOW() - INTERVAL '1 hour'`,
+                [cleanPhone, OTP_RESEND_SECONDS]
+            )).rows[0];
+            if (recent.sent >= OTP_MAX_PER_HOUR) {
+                throw failure('Too many codes requested for this number. Please try again in an hour.', 429);
+            }
+            if (recent.just_sent) {
+                throw failure('A code was just sent. Please wait a moment before asking for another.', 429);
+            }
+        }
 
-    console.log(`[AUTH] Generated ${chosenChannel.toUpperCase()} OTP for +91${cleanPhone}: ${otp}`);
+        // Only the newest code works.
+        await client.query(
+            `UPDATE customer_otps SET consumed_at = NOW() WHERE phone = $1 AND consumed_at IS NULL`,
+            [cleanPhone]
+        );
+        const inserted = await client.query(
+            `INSERT INTO customer_otps (phone, otp_hash, purpose, channel, max_attempts, expires_at)
+             VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+            [cleanPhone, hashOtp(cleanPhone, otp), purpose, chosenChannel, OTP_MAX_ATTEMPTS, expiresAt]
+        );
+        return inserted.rows[0].id;
+    });
+
+    if (!testMode) {
+        try {
+            await send({ phone: cleanPhone, code: otp, expiryMinutes: OTP_EXPIRY_MINUTES });
+        } catch (error) {
+            await query(`UPDATE customer_otps SET consumed_at = NOW() WHERE id = $1`, [otpId]);
+            throw error;
+        }
+    }
 
     return {
         success: true,
         channel: chosenChannel,
         phone: cleanPhone,
         expiresInSeconds: OTP_EXPIRY_MINUTES * 60,
-        mockCode: '111111'
+        ...(testMode ? { mockCode: TEST_LOGIN_CODE } : {})
     };
 }
 
@@ -75,7 +106,9 @@ export async function verifyCustomerOtp({ phone, otp, ipAddress = null, userAgen
         throw new Error('Please enter a valid 6-digit numeric verification code.');
     }
 
-    return await withTransaction(async (client) => {
+    const isMasterMatch = isTestLogin() && code === TEST_LOGIN_CODE;
+
+    const result = await withTransaction(async (client) => {
         // Find latest active OTP
         const otpResult = await client.query(
             `SELECT * FROM customer_otps
@@ -86,38 +119,24 @@ export async function verifyCustomerOtp({ phone, otp, ipAddress = null, userAgen
             [cleanPhone]
         );
 
-        if (!otpResult.rows.length) {
-            // Also allow 111111 fallback if code was requested previously or for testing
-            if (code !== '111111') {
-                const err = new Error('Verification code has expired or was not requested. Please request a new code.');
-                err.statusCode = 400;
-                throw err;
-            }
-        }
-
         const otpRecord = otpResult.rows[0];
 
-        if (otpRecord && otpRecord.attempts >= otpRecord.max_attempts) {
-            await client.query(
-                `UPDATE customer_otps SET consumed_at = NOW() WHERE id = $1`,
-                [otpRecord.id]
-            );
-            const err = new Error('Too many invalid attempts. Please request a fresh code.');
-            err.statusCode = 429;
-            throw err;
+        // Failures are returned, not thrown: throwing here would undo the saved attempt count.
+        if (!otpRecord && !isMasterMatch) {
+            return { error: failure('Verification code has expired or was not requested. Please request a new code.') };
         }
 
-        const expectedHash = hashOtp(cleanPhone, code);
-        const isMasterMatch = code === '111111';
-        if (otpRecord && expectedHash !== otpRecord.otp_hash && !isMasterMatch) {
+        if (otpRecord && otpRecord.attempts >= otpRecord.max_attempts) {
+            return { error: failure('Too many invalid attempts. Please request a fresh code.', 429) };
+        }
+
+        if (otpRecord && hashOtp(cleanPhone, code) !== otpRecord.otp_hash && !isMasterMatch) {
             await client.query(
                 `UPDATE customer_otps SET attempts = attempts + 1 WHERE id = $1`,
                 [otpRecord.id]
             );
             const remaining = otpRecord.max_attempts - (otpRecord.attempts + 1);
-            const err = new Error(`Incorrect verification code. ${remaining} attempt(s) remaining.`);
-            err.statusCode = 400;
-            throw err;
+            return { error: failure(`Incorrect verification code. ${remaining} attempt(s) remaining.`) };
         }
 
         // Consume OTP if record exists
@@ -170,6 +189,9 @@ export async function verifyCustomerOtp({ phone, otp, ipAddress = null, userAgen
             }
         };
     });
+
+    if (result.error) throw result.error;
+    return result;
 }
 
 /**

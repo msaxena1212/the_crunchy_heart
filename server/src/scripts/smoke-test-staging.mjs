@@ -54,12 +54,16 @@ async function runSmokeTest() {
     console.log('OTP Send response:', otpSend);
     if (!otpSend.success) throw new Error('OTP send failed: ' + JSON.stringify(otpSend));
 
-    // 5. OTP Verify with 111111 master code
-    console.log('\n[5/5] Testing OTP Verify with 111111 master code (/api/auth/customer/otp/verify)...');
+    // 5. Sign in with the test code. A shop that sends real codes does not return one.
+    if (!otpSend.mockCode) {
+        console.log('\n[5/5] Skipped: this shop sends real login codes.');
+        return;
+    }
+    console.log('\n[5/5] Testing OTP Verify with the test code (/api/auth/customer/otp/verify)...');
     const otpVerifyRes = await fetch(`${BASE_URL}/api/auth/customer/otp/verify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: '9876543210', otp: '111111' })
+        body: JSON.stringify({ phone: '9876543210', otp: otpSend.mockCode })
     });
     const otpVerify = await otpVerifyRes.json();
     console.log('OTP Verify response:', {

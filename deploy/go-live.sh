@@ -6,7 +6,8 @@ ENV_FILE=/etc/thecrunchyheart/api.env
 BLOCKED=
 block() { echo "NOT READY: $1"; BLOCKED=1; }
 
-grep -rq "111111" /var/www/thecrunchyheart-api/current/src && block "customers can still sign in to any account with the test code 111111."
+grep -q '^LOGIN_CODE_PROVIDER=msg91[[:space:]]*$' "$ENV_FILE" || block "customers can still sign in to any account with the test code 111111 (LOGIN_CODE_PROVIDER in $ENV_FILE)."
+{ grep -q '^MSG91_AUTH_KEY=.' "$ENV_FILE" && grep -q '^MSG91_TEMPLATE_ID=.' "$ENV_FILE"; } || block "the MSG91 key or template is missing in $ENV_FILE."
 grep -q '^CASHFREE_ENVIRONMENT=production' "$ENV_FILE" || block "Cashfree is still in test mode (CASHFREE_ENVIRONMENT in $ENV_FILE)."
 grep -q '^CASHFREE_CLIENT_SECRET=.' "$ENV_FILE" || block "the Cashfree keys are missing in $ENV_FILE."
 grep -q '^SMTP_PASSWORD=.' "$ENV_FILE" || block "email is not set up (SMTP settings in $ENV_FILE)."
